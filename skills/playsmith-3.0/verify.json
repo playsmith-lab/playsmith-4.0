@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-03T15:54:53.713Z",
+  "baseSeed": 42,
+  "runsTarget": 27,
+  "briefA": "(内置 final 规格 · neon-requiem)",
+  "specHashA": "92938d38",
+  "specHashC": "38b97c2e",
+  "sameParamsMatch": true,
+  "differentBriefDiffers": true,
+  "sampleA": [
+    "chaos|104|b500809c",
+    "chaos|11|00b70bef",
+    "chaos|135|7053c76a"
+  ],
+  "sampleB": [
+    "chaos|104|b500809c",
+    "chaos|11|00b70bef",
+    "chaos|135|7053c76a"
+  ]
+}
