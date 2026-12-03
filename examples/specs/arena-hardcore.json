@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "note": "规格样例（schema 参考件），字段口径见 skills/playsmith-3.0/references/spec-fields.md。",
+    "briefClass": "高压长局竞技场：多波次、冲锋 / 分裂 / 首领齐备，150 秒一局，用来压难度带、成长曲线与 1 秒爆发公平这几条闸门。",
+    "expectedGates": ["01 编译通过", "04 核心交互可完成", "06 同种子可复现", "07 难度带内", "08 成长曲线不塌", "09 TTK 与命中率达标", "10 1 秒爆发公平"],
+    "scope": "arena 品类；闸门判据见 references/gates.md。难度带 / 命中率阈值以 scripts/gates.mjs 实际代码为准。"
+  },
+  "specVersion": "1.0",
+  "meta": {
+    "id": "hardcore-onslaught",
+    "title": "HARDCORE ONSLAUGHT",
+    "cn": "强袭重围",
+    "genre": "arena",
+    "tagline": "撑过每一波合围。",
+    "author": "PLAYSMITH",
+    "seed": 42,
+    "duration": 150,
+    "winOnBoss": true,
+    "difficulty": "hard",
+    "palette": "neon",
+    "power": 0.7
+  },
+  "player": {
+    "hp": 55,
+    "speed": 300,
+    "radius": 13,
+    "iframe": 0.51,
+    "armor": 0,
+    "dash": { "cd": 1.6, "time": 0.16, "iframe": 0.24, "speed": 980 },
+    "weapon": { "name": "PULSE", "damage": 8, "rate": 8, "speed": 980, "spread": 2.2, "count": 1, "pierce": 0, "life": 0.9 }
+  },
+  "enemies": {
+    "drone": { "hp": 30, "speed": 152, "radius": 13, "dmg": 12, "xp": 1 },
+    "weaver": { "hp": 46, "speed": 92, "radius": 15, "dmg": 10, "xp": 2, "fire": { "rate": 1.9, "speed": 320, "dmg": 8, "count": 3, "spread": 16 } },
+    "charger": { "hp": 78, "speed": 96, "radius": 17, "dmg": 28, "xp": 3, "charge": { "range": 380, "windup": 0.55, "speed": 760, "time": 0.36 } },
+    "splitter": { "hp": 62, "speed": 82, "radius": 20, "dmg": 14, "xp": 3 },
+    "mite": { "hp": 14, "speed": 168, "radius": 9, "dmg": 6, "xp": 1 },
+    "warden": { "hp": 3400, "speed": 56, "radius": 46, "dmg": 24, "xp": 20, "boss": true }
+  },
+  "economy": { "drop": 0.55, "magnet": 110, "heal": 0.06 },
+  "juice": { "shake": 1, "hitstop": 1, "bloom": 0.9 },
+  "waves": [
+    { "at": 0, "count": 9, "types": ["drone"], "hp": 0.9, "speed": 0.9, "gap": 0.7 },
+    { "at": 17, "count": 17, "types": ["drone", "weaver"], "hp": 1, "speed": 1, "gap": 0.38 },
+    { "at": 34, "count": 23, "types": ["drone", "weaver", "charger"], "hp": 1.05, "speed": 1.03, "gap": 0.34 },
+    { "at": 53, "count": 26, "types": ["weaver", "charger", "splitter"], "hp": 1.14, "speed": 1.05, "gap": 0.3 },
+    { "at": 72, "count": 32, "types": ["drone", "weaver", "charger", "splitter"], "hp": 1.32, "speed": 1.08, "gap": 0.26 },
+    { "at": 92, "count": 29, "types": ["drone", "weaver", "charger", "mite"], "hp": 1.5, "speed": 1.12, "gap": 0.24 },
+    { "at": 110, "count": 18, "types": ["warden", "charger", "splitter"], "hp": 1.6, "speed": 1.14, "gap": 0.28 }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "note": "塔防品类的设计规格样例；结构对应 tools/model-loop.mjs 采集的设计面（title/genre/loop/verbs/metrics/nonGoals/firstMinute），不是 arena 编译规格。",
+    "briefClass": "三条路线塔防：5 波、两种塔、漏怪扣命、单局 3 分钟。",
+    "expectedGates": ["TD-01 波次推进（无卡波）", "TD-02 漏怪扣命（扣得动、有下限、不回血）", "TD-03 经济 / 成长曲线", "TD-04 防御开火生效"],
+    "scope": "塔防验收由 scripts/gates-td.mjs 对 examples/templates/towerline.html 跑 4 条专属判据；arena 的 10 条闸门不覆盖塔防，不能拿 arena 全绿冒充塔防验收。"
+  },
+  "title": "三路守塔",
+  "genre": "tower-defense",
+  "loop": [
+    "看三路出怪路线，判断压力点",
+    "在路口建塔或升级现有塔",
+    "漏怪扣命，守住终点生命",
+    "随波次调整塔位与火力"
+  ],
+  "verbs": ["建造", "升级", "防御", "防守"],
+  "metrics": [
+    { "name": "波数", "target": "5 波", "why": "局时与节奏的上限" },
+    { "name": "塔类型", "target": "2 种", "why": "近程减速 + 远程输出的基本搭配" },
+    { "name": "漏怪扣命", "target": "每次 −1 命", "why": "漏怪必须有可观察的代价" },
+    { "name": "单局时长", "target": "180 秒", "why": "三分钟一局，不拖长" }
+  ],
+  "nonGoals": ["不出联机对战", "不出剧情分支", "不做塔的合成升级树"],
+  "firstMinute": "第一分钟先在主路口放一座基础塔，清掉前两波小怪；攒下的金币补第二座塔覆盖另一条路线，观察哪一路先漏怪再调整。"
+}

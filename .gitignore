@@ -1,5 +1,19 @@
+# 依赖
 node_modules/
-verify-out/
+
+# 日志
 *.log
+
+# 离线运行产物（脚本临时输出；evidence/ 下已归档的 td-verdict.md/.json 不受影响）
+trace.json
+verdict.md
+verify.json
+
+# 临时 out/ 目录（各技能包内的 out/README.md 已被跟踪，不会被忽略）
+out/
+**/out/
+verify-out/
+
+# 系统 / 编辑器杂项
 .DS_Store
 Thumbs.db
