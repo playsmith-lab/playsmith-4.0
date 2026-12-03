@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ORBIT BULLET · 弹幕生存模板 / PLAYSMITH</title>
+<style>
+  :root{--cyan:#79f7ff;--mint:#b7ff6b;--gold:#ffd93d;--red:#ff5a4e;--line:#22323d;--dim:#7f909e}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05080a;color:#dfeaf2;font-family:"Cascadia Mono",Consolas,monospace;overflow:hidden}
+  #shell{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+  header,footer{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:11px;letter-spacing:.08em;color:var(--dim);background:#080d11;border-bottom:1px solid var(--line)}
+  footer{border-top:1px solid var(--line);border-bottom:0}
+  header b{color:var(--cyan);letter-spacing:.14em}
+  #stage{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#0a1620,#04070a 70%)}
+  canvas{display:block;width:min(100%,calc((100vh - 90px) * 1.7778));height:auto;max-height:calc(100vh - 90px);box-shadow:0 0 0 1px #17232d,0 24px 70px rgba(0,0,0,.6)}
+  #hud{position:absolute;inset:0;pointer-events:none;font-size:11px}
+  .tl{position:absolute;left:14px;top:12px}.tr{position:absolute;right:14px;top:12px;text-align:right}
+  .bl{position:absolute;left:14px;bottom:10px;color:#617484}.br{position:absolute;right:14px;bottom:10px;color:#617484;text-align:right}
+  .big{font-size:18px;color:var(--cyan);letter-spacing:.18em}
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,86vw);background:rgba(8,14,19,.95);border:1px solid #24404f;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .card.hidden{display:none}.card h1{margin:0 0 6px;font-size:26px;color:var(--cyan);letter-spacing:.16em}
+  .card p{margin:6px 0;font-size:12px;line-height:1.75;color:#9fb1c0}.card kbd{border:1px solid #2b4254;padding:1px 5px;color:#dfeaf2}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;font-size:12px;padding:9px 13px;border:1px solid #2b4d60;background:#0e1a23;color:var(--cyan);cursor:pointer;letter-spacing:.08em}
+  button:hover{background:#122635;border-color:var(--cyan)}button.primary{background:var(--mint);color:#07120a;border-color:var(--mint);font-weight:700}
+</style>
+</head>
+<body>
+<div id="shell">
+  <header><span><b>ORBIT BULLET</b> · 弹幕生存模板</span><span>PLAYSMITH / TEMPLATE <span style="color:var(--mint)">BH-01</span></span></header>
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <div id="hud">
+      <div class="tl"><div class="big" id="hTime">60.0s</div><div style="color:#617484">seed <span id="hSeed">1</span></div></div>
+      <div class="tr"><div id="hHp">HP 3/3</div><div id="hScore" style="color:#617484">0</div></div>
+      <div class="bl">WASD 移动 · 自动开火 · R 重开 · N 换种子</div>
+      <div class="br" id="hState">READY</div>
+    </div>
+    <div class="card" id="menu">
+      <h1>ORBIT BULLET</h1>
+      <p>弹幕生存模板：环形弹幕、追踪弹、三命、60 秒。自动模式用“离最近子弹最远”的贪心策略，用来验证 NPC 移动策略是否可复现。</p>
+      <p><kbd>WASD</kbd> 移动 · 自动开火 · 活过 60 秒</p>
+      <div class="row"><button class="primary" id="btnStart">开始 ENTER</button><button id="btnAuto">自动演示</button></div>
+    </div>
+    <div class="card hidden" id="over">
+      <h1 id="overTitle">END</h1>
+      <p id="overNote"></p>
+      <div class="row"><button class="primary" id="btnAgain">同种子 R</button><button id="btnNew">换种子 N</button></div>
+    </div>
+  </div>
+  <footer><span>单文件 · 零依赖 · __PS_PROBE__ 可驱动</span><span id="hFps">60 fps</span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const CV=document.getElementById("cv"), X=CV.getContext("2d");
+const W=960,H=540,DT=1/60,CX=W/2,CY=H/2;
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function hashTrace(tr){ let h=2166136261>>>0; for(const n of tr){ h^=n; h=Math.imul(h,16777619);} return ("0000000"+((h>>>0).toString(16))).slice(-8).toUpperCase(); }
+
+let S={seed:1,rng:null,t:0,tick:0,phase:"menu",x:CX,y:CY,hp:3,timeLeft:60,kills:0,score:0,enemies:[],bullets:[],auto:false,fireCd:0,spawnCd:0,trace:[],msg:"",msgT:0};
+function reset(seed){
+  S.seed=seed>>>0; S.rng=mulberry32(S.seed); S.t=0; S.tick=0; S.x=CX; S.y=CY; S.hp=3; S.timeLeft=60;
+  S.kills=0; S.score=0; S.enemies=[]; S.bullets=[]; S.auto=false; S.fireCd=0; S.spawnCd=0.5; S.trace=[]; S.msg=""; S.msgT=0; S.phase="menu";
+}
+function start(){ reset(S.seed); S.phase="play"; document.getElementById("menu").classList.add("hidden"); }
+function spawnEnemy(){
+  const r=S.rng(), side=Math.floor(r*4), sp=70+S.rng()*40;
+  let x,y;
+  if(side===0){ x=S.rng()*W; y=-20; } else if(side===1){ x=W+20; y=S.rng()*H; }
+  else if(side===2){ x=S.rng()*W; y=H+20; } else { x=-20; y=S.rng()*H; }
+  S.enemies.push({x,y,hp:18+S.t*0.25,max:18+S.t*0.25,speed:sp,type:S.rng()<0.3?"tracker":"drifter",fireCd:0.8});
+}
+function shootAtNearest(){
+  let best=null,bd=1e9;
+  for(const e of S.enemies){ const d=Math.hypot(e.x-S.x,e.y-S.y); if(d<bd){bd=d;best=e;} }
+  if(!best) return;
+  const a=Math.atan2(best.y-S.y,best.x-S.x);
+  S.bullets.push({x:S.x,y:S.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:4,hostile:false,life:1.4});
+  S.fireCd=0.16;
+}
+function step(){
+  S.t+=DT; S.tick++;
+  if(S.phase!=="play") return;
+  if(S.msgT>0)S.msgT-=DT;
+  S.timeLeft-=DT;
+  // 自动策略：远离最近子弹，同时保持移动
+  let ax=0,ay=0;
+  if(S.auto){
+    let near=null,nd=1e9;
+    for(const b of S.bullets){ if(!b.hostile) continue; const d=Math.hypot(b.x-S.x,b.y-S.y); if(d<nd){nd=d;near=b;} }
+    if(near && nd<170){ ax=Math.sign(S.x-near.x); ay=Math.sign(S.y-near.y); }
+    else { ax=Math.cos(S.t*1.3)>0?1:-1; ay=Math.sin(S.t*0.9)>0?1:-1; }
+  } else {
+    if(KEYS["a"]||KEYS["arrowleft"])ax=-1; if(KEYS["d"]||KEYS["arrowright"])ax=1;
+    if(KEYS["w"]||KEYS["arrowup"])ay=-1; if(KEYS["s"]||KEYS["arrowdown"])ay=1;
+  }
+  const sp=300; const len=Math.hypot(ax,ay)||1;
+  S.x=Math.max(18,Math.min(W-18,S.x+ax/len*sp*DT));
+  S.y=Math.max(18,Math.min(H-18,S.y+ay/len*sp*DT));
+
+  S.fireCd-=DT; if(S.fireCd<=0) shootAtNearest();
+  S.spawnCd-=DT;
+  if(S.spawnCd<=0){ spawnEnemy(); S.spawnCd=Math.max(0.22,0.9-S.t*0.012); }
+
+  for(const e of S.enemies){
+    const a=Math.atan2(S.y-e.y,S.x-e.x);
+    e.x+=Math.cos(a)*e.speed*DT; e.y+=Math.sin(a)*e.speed*DT;
+    e.fireCd-=DT;
+    if(e.fireCd<=0 && e.type==="tracker"){
+      e.fireCd=1.6;
+      const aa=Math.atan2(S.y-e.y,S.x-e.x);
+      S.bullets.push({x:e.x,y:e.y,vx:Math.cos(aa)*180,vy:Math.sin(aa)*180,r:5,hostile:true,life:4});
+    } else if(e.fireCd<=0){
+      e.fireCd=2.0;
+      for(let k=0;k<8;k++){ const ang=k/8*Math.PI*2; S.bullets.push({x:e.x,y:e.y,vx:Math.cos(ang)*140,vy:Math.sin(ang)*140,r:4,hostile:true,life:4}); }
+    }
+  }
+  for(const b of S.bullets){ b.x+=b.vx*DT; b.y+=b.vy*DT; b.life-=DT; }
+  // 命中
+  for(const b of S.bullets){
+    if(b.hostile && b.life>0 && Math.hypot(b.x-S.x,b.y-S.y)<18){ b.life=0; S.hp--; S.msg="中弹"; S.msgT=0.8; }
+    else if(!b.hostile && b.life>0){
+      for(const e of S.enemies){ if(Math.hypot(b.x-e.x,b.y-e.y)<16){ b.life=0; e.hp-=12; break; } }
+    }
+  }
+  for(const e of S.enemies){ if(e.hp<=0){ e.dead=true; S.kills++; S.score+=15; } }
+  S.enemies=S.enemies.filter(e=>!e.dead);
+  S.bullets=S.bullets.filter(b=>b.life>0 && b.x>-40&&b.x<W+40&&b.y>-40&&b.y<H+40);
+  if(S.hp<=0){ S.phase="lose"; }
+  if(S.timeLeft<=0){ S.timeLeft=0; S.phase="win"; }
+  if(S.tick%12===0) S.trace.push((Math.round(S.x)*7+Math.round(S.y)*11+S.hp*97+S.enemies.length*13+S.tick)%65536);
+  updateHud();
+}
+function updateHud(){
+  document.getElementById("hTime").textContent=Math.max(0,S.timeLeft).toFixed(1)+"s";
+  document.getElementById("hSeed").textContent=S.seed;
+  document.getElementById("hHp").textContent="HP "+Math.max(0,S.hp)+"/3";
+  document.getElementById("hScore").textContent="score "+S.score+" · kills "+S.kills;
+  document.getElementById("hState").textContent=S.phase.toUpperCase()+(S.msgT>0?" · "+S.msg:"");
+  const over=document.getElementById("over");
+  if(S.phase==="win"||S.phase==="lose"){
+    over.classList.remove("hidden");
+    document.getElementById("overTitle").textContent=S.phase==="win"?"撑住了":"被击落";
+    document.getElementById("overNote").textContent="survive "+Math.max(0,S.timeLeft).toFixed(1)+"s left · kills "+S.kills+" · score "+S.score;
+  } else over.classList.add("hidden");
+}
+function draw(){
+  X.clearRect(0,0,W,H);
+  X.fillStyle="#050a0e"; X.fillRect(0,0,W,H);
+  X.strokeStyle="rgba(121,247,255,.07)";
+  for(let r=80;r<420;r+=60){ X.beginPath(); X.arc(CX,CY,r,0,7); X.stroke(); }
+  for(const e of S.enemies){
+    X.fillStyle=e.type==="tracker"?"#ff5a4e":"#ff9f43";
+    X.beginPath(); X.arc(e.x,e.y,14,0,7); X.fill();
+    X.fillStyle="#1a0a08"; X.beginPath(); X.arc(e.x,e.y,6,0,7); X.fill();
+  }
+  for(const b of S.bullets){
+    X.fillStyle=b.hostile?"#ff5a4e":"#79f7ff";
+    X.beginPath(); X.arc(b.x,b.y,b.r,0,7); X.fill();
+  }
+  // 玩家
+  X.fillStyle="#b7ff6b"; X.beginPath(); X.arc(S.x,S.y,15,0,7); X.fill();
+  X.fillStyle="#07120a"; X.beginPath(); X.arc(S.x,S.y,6,0,7); X.fill();
+  if(S.msgT>0){ X.fillStyle="rgba(255,217,61,.9)"; X.font="16px Consolas"; X.fillText(S.msg,16,28); }
+}
+let last=performance.now(),acc=0,frames=0,fpsT=0;
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now; acc+=dt; frames++; fpsT+=dt;
+  while(acc>=DT){ step(); acc-=DT; }
+  draw();
+  if(fpsT>=1){ document.getElementById("hFps").textContent=frames+" fps"; frames=0; fpsT=0; }
+  requestAnimationFrame(frame);
+}
+const KEYS={};
+addEventListener("keydown",e=>{ KEYS[e.key.toLowerCase()]=true;
+  if(e.key.toLowerCase()==="r"&&(S.phase==="win"||S.phase==="lose")) start();
+  if(e.key.toLowerCase()==="n"){ S.seed=(S.seed*1664525+1013904223)>>>0; start(); }
+  if(e.key==="Enter"&&S.phase==="menu") start();
+});
+addEventListener("keyup",e=>{ KEYS[e.key.toLowerCase()]=false; });
+document.getElementById("btnStart").onclick=start;
+document.getElementById("btnAuto").onclick=()=>{ start(); S.auto=true; };
+document.getElementById("btnAgain").onclick=start;
+document.getElementById("btnNew").onclick=()=>{ S.seed=(S.seed*1664525+1013904223)>>>0; start(); };
+
+window.__PS_PROBE__={
+  version:"1.0.0",
+  seed:()=>S.seed,
+  state:()=>({t:+S.t.toFixed(3),tick:S.tick,phase:S.phase,hp:S.hp,timeLeft:+S.timeLeft.toFixed(2),kills:S.kills,score:S.score,enemies:S.enemies.length,bullets:S.bullets.length,hash:hashTrace(S.trace)}),
+  step:(n=1)=>{ for(let i=0;i<n;i++) step(); return window.__PS_PROBE__.state(); },
+  setInput:(input={})=>{ if(typeof input.auto==="boolean")S.auto=input.auto; return true; },
+  reset:(seed=S.seed)=>{ reset(seed); S.phase="play"; S.auto=true; document.getElementById("menu").classList.add("hidden"); document.getElementById("over").classList.add("hidden"); return true; }
+};
+reset(1); updateHud(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

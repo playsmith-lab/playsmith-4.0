@@ -1,0 +1,353 @@
+[
+  {
+    "id": "G-01",
+    "name": "phaser-scene-boot-order",
+    "file": "G-01-scene-boot-order.md",
+    "channels": [
+      "look",
+      "listen",
+      "probe"
+    ],
+    "errors": [
+      "Cannot read properties of undefined (reading 'add')"
+    ],
+    "verify": "node tools/probe.mjs --expect entities>0",
+    "criterion": "entities > 0",
+    "source": "页面原有（F-01 / CASE 01）",
+    "automated": true
+  },
+  {
+    "id": "G-02",
+    "name": "phaser-arcade-physics",
+    "file": "G-02-arcade-physics-mount.md",
+    "channels": [
+      "listen",
+      "probe"
+    ],
+    "errors": [
+      "collider is not a function"
+    ],
+    "verify": "npm run test:physics -- --expect collider>0",
+    "criterion": "collider 计数 > 0",
+    "source": "页面原有（F-19 / CASE 02）",
+    "automated": true
+  },
+  {
+    "id": "G-03",
+    "name": "type-signal",
+    "file": "G-03-type-signal.md",
+    "channels": [
+      "listen"
+    ],
+    "errors": [
+      "Invalid call. Nonexistent function"
+    ],
+    "verify": "检查项：被调类型已声明、信号已连接、调用前对象已实例化",
+    "criterion": "不再出现 Nonexistent function 类报错，目标方法可正常调用",
+    "source": "页面推导（5260 错误码对照）",
+    "automated": true
+  },
+  {
+    "id": "G-04",
+    "name": "three-color-space-and-env",
+    "file": "G-04-color-space-decode.md",
+    "channels": [
+      "look",
+      "listen"
+    ],
+    "errors": [
+      "Texture marked for update but no image data"
+    ],
+    "verify": "renderer.info.memory.textures === 6 && metalPixel > 0",
+    "criterion": "纹理数量对得上，且金属像素 > 0",
+    "source": "页面原有（F-07 / CASE 04）",
+    "automated": true
+  },
+  {
+    "id": "G-05",
+    "name": "three-color-space-and-env",
+    "file": "G-05-color-space-warn.md",
+    "channels": [
+      "look",
+      "listen"
+    ],
+    "errors": [
+      "colorSpace warning"
+    ],
+    "verify": "检查项：法线 / 贴图按正确色彩空间读入，材质输入通道与贴图类型匹配",
+    "criterion": "高光出现，colorSpace 警告消失",
+    "source": "页面原有（F-12）",
+    "automated": true
+  },
+  {
+    "id": "G-06",
+    "name": "asset-decode",
+    "file": "G-06-asset-decode.md",
+    "channels": [
+      "look"
+    ],
+    "errors": [],
+    "verify": "检查项：贴图路径与解码完成状态确认，资源没有加载失败或被截断",
+    "criterion": "贴图完整显示，无纯黑块、无色带",
+    "source": "页面推导（5253 列举症状）",
+    "automated": false
+  },
+  {
+    "id": "G-07",
+    "name": "asset-experience",
+    "file": "G-07-asset-experience.md",
+    "channels": [
+      "look",
+      "probe"
+    ],
+    "errors": [],
+    "verify": "检查项：加载态可见，画质档位可选，动态表现能被运行起来看到",
+    "criterion": "三项补齐，不再是“截图好看、进去难受”",
+    "source": "页面推导（3214）",
+    "automated": false
+  },
+  {
+    "id": "G-08",
+    "name": "arcade-physics",
+    "file": "G-08-arcade-physics-collider.md",
+    "channels": [
+      "listen",
+      "probe"
+    ],
+    "errors": [],
+    "verify": "检查项：碰撞体尺寸与贴图 / 主体对齐，图层与碰撞分组正确",
+    "criterion": "overlap count > 0，角色不再穿墙",
+    "source": "页面推导（F-19 同一根因表现）",
+    "automated": false
+  },
+  {
+    "id": "G-09",
+    "name": "camera-collision",
+    "file": "G-09-camera-collision.md",
+    "channels": [
+      "listen",
+      "probe"
+    ],
+    "errors": [],
+    "verify": "检查项：相机有碰撞约束、移动阻尼、回正与重置视角；俯仰范围受限",
+    "criterion": "相机不穿墙，转向顺滑，可一键回到正面视角",
+    "source": "页面推导（3213、3443）",
+    "automated": false
+  },
+  {
+    "id": "G-10",
+    "name": "perf-batch-and-atlas",
+    "file": "G-10-perf-batch-atlas.md",
+    "channels": [
+      "probe",
+      "listen",
+      "ask"
+    ],
+    "errors": [],
+    "verify": "npm run perf -- --budget 60fps --drawcalls 200",
+    "criterion": "帧率回到 60fps，draw calls 降到 200 以内",
+    "source": "页面原有（F-26 / CASE 03）",
+    "automated": true
+  },
+  {
+    "id": "G-11",
+    "name": "perf-alloc",
+    "file": "G-11-perf-alloc.md",
+    "channels": [
+      "probe"
+    ],
+    "errors": [],
+    "verify": "检查项：帧循环内不 new 临时向量 / 对象，复用已有实例",
+    "criterion": "GC 回落，帧分配稳定",
+    "source": "页面推导（F-26 根因表现）",
+    "automated": false
+  },
+  {
+    "id": "G-12",
+    "name": "perf-atlas-size",
+    "file": "G-12-perf-atlas-size.md",
+    "channels": [
+      "listen",
+      "probe"
+    ],
+    "errors": [
+      "WARN texture atlas 4096×4096"
+    ],
+    "verify": "检查项：图集拆分或降档，纹理尺寸按设备能力取舍",
+    "criterion": "图集警告消失，draw calls 下降",
+    "source": "页面推导（6559 警告样本）",
+    "automated": true
+  },
+  {
+    "id": "G-13",
+    "name": "perf-device",
+    "file": "G-13-perf-device.md",
+    "channels": [
+      "probe"
+    ],
+    "errors": [],
+    "verify": "检查项：有加载进度反馈，画质档位可选，像素比设上限",
+    "criterion": "普通设备也能进入并保持可读帧率",
+    "source": "页面推导（3223）",
+    "automated": false
+  },
+  {
+    "id": "G-14",
+    "name": "ui-safe-area",
+    "file": "G-14-ui-safe-area.md",
+    "channels": [
+      "look"
+    ],
+    "errors": [],
+    "verify": "检查项：容器落在 safe-area 内，无横向溢出，触控目标不贴边",
+    "criterion": "侧边黑边消失，容器不超出画布",
+    "source": "页面原有（F-33）",
+    "automated": false
+  },
+  {
+    "id": "G-15",
+    "name": "input-direction",
+    "file": "G-15-input-direction.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：输入轴映射与位移方向一致，反转开关不接反",
+    "criterion": "核心操作方向与输入一致，不再反向",
+    "source": "页面推导（CASE 01 方向反了）",
+    "automated": false
+  },
+  {
+    "id": "G-16",
+    "name": "z-fighting",
+    "file": "G-16-z-fighting.md",
+    "channels": [
+      "look",
+      "listen"
+    ],
+    "errors": [],
+    "verify": "检查项：重叠面拉开深度或调整渲染顺序，消除同深度竞争",
+    "criterion": "连续走动 / 转动不再闪烁",
+    "source": "页面推导（CASE 02 场景闪烁）",
+    "automated": false
+  },
+  {
+    "id": "G-17",
+    "name": "completeness-flow",
+    "file": "G-17-completeness-flow.md",
+    "channels": [
+      "probe",
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：暂停可中断流程，重开不丢进度，死亡到可操作 ≤ 3s",
+    "criterion": "流程闭环可用，失败后能快速再来一局",
+    "source": "页面推导（3189、3440）",
+    "automated": false
+  },
+  {
+    "id": "G-18",
+    "name": "interaction-feedback",
+    "file": "G-18-interaction-feedback.md",
+    "channels": [
+      "look",
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：每一步都有回应：按压态、处理进度、完成 / 失败反馈",
+    "criterion": "操作后用户不需要猜“到底动没动”",
+    "source": "页面推导（3239、3445）",
+    "automated": false
+  },
+  {
+    "id": "G-19",
+    "name": "edge-states",
+    "file": "G-19-edge-states.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：loading / empty / error / success 四态都有下一步，报错不止一句话",
+    "criterion": "任何异常路径都能继续操作，不会死在错误页",
+    "source": "页面推导（3238、3444）",
+    "automated": false
+  },
+  {
+    "id": "G-20",
+    "name": "trust-notice",
+    "file": "G-20-trust-notice.md",
+    "channels": [
+      "manual"
+    ],
+    "errors": [],
+    "verify": "检查项：本地处理 / 上传行为 / 画质取舍三条说清楚",
+    "criterion": "隐私与预期在界面或说明里可查到",
+    "source": "页面推导（3248）",
+    "automated": false
+  },
+  {
+    "id": "G-21",
+    "name": "click-through",
+    "file": "G-21-click-through.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：拦截层与按钮命中区正确，无事件穿透",
+    "criterion": "按钮可点，点击不穿透到下层",
+    "source": "页面推导（3199、2803）",
+    "automated": false
+  },
+  {
+    "id": "G-22",
+    "name": "accessibility",
+    "file": "G-22-accessibility.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：键盘焦点可见，减少动态效果可用，手机无横向滚动",
+    "criterion": "键盘可达、窄屏不溢出、动态可降级",
+    "source": "页面推导（3249）",
+    "automated": false
+  },
+  {
+    "id": "G-23",
+    "name": "touch-target",
+    "file": "G-23-touch-target.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：触控目标 44×44，间距 8px，留 safe-area 内边距",
+    "criterion": "拇指不易点错，目标不贴边",
+    "source": "页面推导（3446）",
+    "automated": false
+  },
+  {
+    "id": "G-24",
+    "name": "game-feel",
+    "file": "G-24-game-feel.md",
+    "channels": [
+      "interact"
+    ],
+    "errors": [],
+    "verify": "检查项：按玩法选用命中反馈，不无脑堆满",
+    "criterion": "命中有可感反馈，不是只有伤害结算",
+    "source": "页面推导（3196）",
+    "automated": false
+  },
+  {
+    "id": "G-25",
+    "name": "pacing",
+    "file": "G-25-pacing.md",
+    "channels": [
+      "manual"
+    ],
+    "errors": [],
+    "verify": "检查项：有敌群波次、精英压力、升级三选一、难度曲线",
+    "criterion": "一局有起承转合，能带出重复游玩的动力",
+    "source": "页面推导（3197）",
+    "automated": false
+  }
+]

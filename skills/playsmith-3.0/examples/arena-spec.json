@@ -1,0 +1,46 @@
+{
+  "specVersion": "1.0",
+  "meta": {
+    "id": "neon-requiem",
+    "title": "NEON REQUIEM",
+    "cn": "霓虹安魂曲",
+    "genre": "arena",
+    "tagline": "在坍缩的霓虹城里，活过每一波回声。",
+    "author": "PLAYSMITH",
+    "seed": 42,
+    "duration": 150,
+    "winOnBoss": false,
+    "difficulty": "standard",
+    "palette": "neon",
+    "power": 0.578
+  },
+  "player": {
+    "hp": 61,
+    "speed": 300,
+    "radius": 13,
+    "iframe": 0.51,
+    "armor": 0,
+    "dash": { "cd": 1.6, "time": 0.16, "iframe": 0.24, "speed": 980 },
+    "weapon": { "name": "PULSE", "damage": 8, "rate": 8, "speed": 980, "spread": 2.2, "count": 1, "pierce": 0, "life": 0.9 }
+  },
+  "enemies": {
+    "drone": { "hp": 30, "speed": 152, "radius": 13, "dmg": 12, "xp": 1 },
+    "weaver": { "hp": 46, "speed": 92, "radius": 15, "dmg": 10, "xp": 2, "fire": { "rate": 1.9, "speed": 320, "dmg": 8, "count": 3, "spread": 16 } },
+    "charger": { "hp": 78, "speed": 96, "radius": 17, "dmg": 28, "xp": 3, "charge": { "range": 380, "windup": 0.55, "speed": 760, "time": 0.36 } },
+    "splitter": { "hp": 62, "speed": 82, "radius": 20, "dmg": 14, "xp": 3 },
+    "mite": { "hp": 14, "speed": 168, "radius": 9, "dmg": 6, "xp": 1 },
+    "warden": { "hp": 3400, "speed": 56, "radius": 46, "dmg": 24, "xp": 20, "boss": true }
+  },
+  "economy": { "drop": 0.55, "magnet": 110, "heal": 0.06 },
+  "juice": { "shake": 1, "hitstop": 1, "bloom": 0.9 },
+  "waves": [
+    { "at": 0, "count": 9, "types": ["drone"], "hp": 0.9, "speed": 0.9, "gap": 0.7 },
+    { "at": 17, "count": 17, "types": ["drone", "weaver"], "hp": 1, "speed": 1, "gap": 0.38 },
+    { "at": 34, "count": 23, "types": ["drone", "weaver", "charger"], "hp": 1.05, "speed": 1.03, "gap": 0.34 },
+    { "at": 53, "count": 26, "types": ["weaver", "charger", "splitter"], "hp": 1.14, "speed": 1.05, "gap": 0.3 },
+    { "at": 72, "count": 32, "types": ["drone", "weaver", "charger", "splitter"], "hp": 1.32, "speed": 1.08, "gap": 0.26 },
+    { "at": 92, "count": 29, "types": ["drone", "weaver", "charger"], "hp": 1.5, "speed": 1.12, "gap": 0.24 },
+    { "at": 110, "count": 23, "types": ["splitter", "charger", "weaver"], "hp": 1.6, "speed": 1.14, "gap": 0.28 },
+    { "at": 128, "count": 16, "types": ["drone", "weaver", "charger"], "hp": 1.08, "speed": 1.04, "gap": 0.2 }
+  ]
+}

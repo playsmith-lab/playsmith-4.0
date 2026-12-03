@@ -1,0 +1,1 @@
+WARN texture atlas 4096×4096 ×3

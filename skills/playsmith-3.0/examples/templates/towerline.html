@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TOWERLINE · 塔防模板 / PLAYSMITH</title>
+<style>
+  :root{--ink:#070b0e;--panel:#0d141a;--line:#22323d;--cyan:#79f7ff;--mint:#b7ff6b;--red:#ff5a4e;--gold:#ffd93d;--dim:#7f909e}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05080a;color:#dfeaf2;font-family:"Cascadia Mono",Consolas,monospace;overflow:hidden}
+  #shell{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+  header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;font-size:11px;letter-spacing:.08em;color:var(--dim);background:#080d11;border-bottom:1px solid var(--line)}
+  footer{border-top:1px solid var(--line);border-bottom:0}
+  header b{color:var(--cyan);letter-spacing:.14em}
+  #stage{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#0a141c,#04070a 70%)}
+  canvas{display:block;width:min(100%,calc((100vh - 90px) * 1.7778));height:auto;max-height:calc(100vh - 90px);box-shadow:0 0 0 1px #17232d,0 24px 70px rgba(0,0,0,.6)}
+  #hud{position:absolute;inset:0;pointer-events:none;font-size:11px}
+  #hud .tl{position:absolute;left:14px;top:12px}.tr{position:absolute;right:14px;top:12px;text-align:right}
+  .bl{position:absolute;left:14px;bottom:10px;color:#617484}.br{position:absolute;right:14px;bottom:10px;color:#617484;text-align:right}
+  .big{font-size:18px;color:var(--cyan);letter-spacing:.18em}
+  .bar{width:200px;height:7px;border:1px solid #29414f;background:#081016;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan))}
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,86vw);background:rgba(8,14,19,.95);border:1px solid #24404f;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .card.hidden{display:none}.card h1{margin:0 0 6px;font-size:26px;color:var(--cyan);letter-spacing:.16em}
+  .card p{margin:6px 0;font-size:12px;line-height:1.75;color:#9fb1c0}.card kbd{border:1px solid #2b4254;padding:1px 5px;color:#dfeaf2}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;font-size:12px;padding:9px 13px;border:1px solid #2b4d60;background:#0e1a23;color:var(--cyan);cursor:pointer;letter-spacing:.08em}
+  button:hover{background:#122635;border-color:var(--cyan)}button.primary{background:var(--mint);color:#07120a;border-color:var(--mint);font-weight:700}
+</style>
+</head>
+<body>
+<div id="shell">
+  <header><span><b>TOWERLINE</b> · 塔防模板</span><span>PLAYSMITH / TEMPLATE <span style="color:var(--mint)">TD-01</span></span></header>
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <div id="hud">
+      <div class="tl"><div class="big" id="hWave">WAVE 01 / 5</div><div style="color:#617484">seed <span id="hSeed">1</span></div><div class="bar"><i id="hHp"></i></div></div>
+      <div class="tr"><div id="hGold">G 150</div><div id="hScore" style="color:#617484">0</div></div>
+      <div class="bl">数字键 1/2 选塔 · 点击空地建造 · R 重开 · N 换种子</div>
+      <div class="br" id="hState">READY</div>
+    </div>
+    <div class="card" id="menu">
+      <h1>TOWERLINE</h1>
+      <p>一条路，五波敌人。炮塔打单体，霜塔减速。塔防模板演示“波次 / 经济 / 摆放”三件事怎么在单文件里闭环。</p>
+      <p><kbd>1</kbd> 炮塔 50 · <kbd>2</kbd> 霜塔 70 · <kbd>点击</kbd> 空地建造 · <kbd>空格</kbd> 下一波</p>
+      <div class="row"><button class="primary" id="btnStart">开始 ENTER</button><button id="btnAuto">自动演示</button></div>
+    </div>
+    <div class="card hidden" id="over">
+      <h1 id="overTitle">END</h1>
+      <p id="overNote"></p>
+      <div class="row"><button class="primary" id="btnAgain">同种子 R</button><button id="btnNew">换种子 N</button></div>
+    </div>
+  </div>
+  <footer><span>单文件 · 零依赖 · __PS_PROBE__ 可驱动</span><span id="hFps">60 fps</span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const CV = document.getElementById("cv"), X = CV.getContext("2d");
+const W = 960, H = 540, CELL = 60, COLS = 16, ROWS = 9, DT = 1/60;
+
+// 固定路径（格子坐标，中心点连成折线）
+const PATH = [[-1,4],[2,4],[2,1],[6,1],[6,7],[10,7],[10,3],[13,3],[13,6],[16,6]];
+function pathPoints(){ return PATH.map(([c,r]) => ({x:c*CELL+CELL/2, y:r*CELL+CELL/2})); }
+const PP = pathPoints();
+const PATH_SET = new Set();
+for(let i=0;i<PP.length-1;i++){
+  const a=PP[i], b=PP[i+1];
+  const dx=Math.sign(b.x-a.x), dy=Math.sign(b.y-a.y);
+  let x=a.x,y=a.y;
+  while(true){
+    const c=Math.floor(x/CELL), r=Math.floor(y/CELL);
+    PATH_SET.add(c+","+r);
+    if((dx&&Math.abs(x-b.x)<1)||(dy&&Math.abs(y-b.y)<1)) break;
+    x+=dx*CELL; y+=dy*CELL;
+  }
+}
+PATH_SET.add(Math.floor(PP[PP.length-1].x/CELL)+","+Math.floor(PP[PP.length-1].y/CELL));
+
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function hashTrace(tr){ let h=2166136261>>>0; for(const n of tr){ h^=n; h=Math.imul(h,16777619); } return ("0000000"+((h>>>0).toString(16))).slice(-8).toUpperCase(); }
+
+let S = { seed:1, t:0, tick:0, phase:"menu", wave:0, lives:10, gold:150, score:0, enemies:[], towers:[], shots:[], spawnLeft:0, spawnTimer:0, waveTimer:0, auto:false, trace:[], msg:"", msgT:0 };
+
+function reset(seed){
+  S.seed = seed>>>0;
+  S.rng = mulberry32(S.seed);
+  S.t=0; S.tick=0; S.wave=0; S.lives=10; S.gold=150; S.score=0;
+  S.enemies=[]; S.towers=[]; S.shots=[]; S.spawnLeft=0; S.spawnTimer=0; S.waveTimer=0; S.auto=false; S.trace=[]; S.msg=""; S.msgT=0;
+  S.phase="menu";
+  buildAutoPlan();
+}
+let AUTO_PLAN = [];
+function buildAutoPlan(){
+  const spots = [];
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    if(PATH_SET.has(c+","+r)) continue;
+    // 靠近路径的格子优先
+    let d=99;
+    for(const k of PATH_SET){ const [pc,pr]=k.split(",").map(Number); d=Math.min(d, Math.abs(pc-c)+Math.abs(pr-r)); }
+    if(d<=2) spots.push({c,r,d});
+  }
+  spots.sort((a,b)=> a.d-b.d || a.r-b.r || a.c-b.c);
+  AUTO_PLAN = spots.slice(0, 12);
+}
+
+function towerAt(c,r){ return S.towers.find(t=>t.c===c&&t.r===r); }
+function tryBuild(c,r,type){
+  if(c<0||r<0||c>=COLS||r>=ROWS) return false;
+  if(PATH_SET.has(c+","+r) || towerAt(c,r)) return false;
+  const cost = type==="frost"?70:50;
+  if(S.gold < cost) { flash("金币不够"); return false; }
+  S.gold -= cost;
+  S.towers.push({c,r,type,cd:0,range:type==="frost"?120:150,dmg:type==="frost"?8:22,slow:type==="frost"?0.55:1});
+  return true;
+}
+function flash(m){ S.msg=m; S.msgT=1.2; }
+
+function start(){ reset(S.seed); S.phase="play"; document.getElementById("menu").classList.add("hidden"); nextWave(); }
+
+function nextWave(){
+  if(S.wave>=5){ S.phase="win"; S.msg="全部波次清空"; return; }
+  S.wave++;
+  S.spawnLeft = 6 + S.wave*2;
+  S.spawnTimer = 0;
+  S.waveTimer = 0;
+  S.msg = "WAVE "+S.wave; S.msgT = 1.0;
+}
+
+function makeEnemy(){
+  const hp = Math.round((40 + S.wave*18) * (0.9 + S.rng()*0.2));
+  S.enemies.push({seg:0, d:0, x:PP[0].x, y:PP[0].y, hp, max:hp, speed:34+S.wave*3+S.rng()*6, slowT:0, alive:true});
+}
+function segLen(i){ return Math.hypot(PP[i+1].x-PP[i].x, PP[i+1].y-PP[i].y); }
+
+function updateEnemy(e, dt){
+  if(e.slowT>0){ e.slowT-=dt; }
+  const sp = e.speed * (e.slowT>0?0.55:1);
+  e.d += sp*dt;
+  while(e.seg < PP.length-1){
+    const L = segLen(e.seg);
+    if(e.d <= L) break;
+    e.d -= L; e.seg++;
+  }
+  if(e.seg >= PP.length-1){ e.alive=false; S.lives--; flash("漏怪 -1"); return; }
+  const a=PP[e.seg], b=PP[e.seg+1], L=segLen(e.seg), k=e.d/L;
+  e.x = a.x+(b.x-a.x)*k; e.y = a.y+(b.y-a.y)*k;
+}
+
+function step(){
+  S.t += DT; S.tick++;
+  if(S.phase!=="play") return;
+  if(S.msgT>0) S.msgT-=DT;
+
+  // 自动模式：按计划建塔 + 开波
+  if(S.auto){
+    for(const p of AUTO_PLAN){
+      if(!towerAt(p.c,p.r) && S.gold >= (S.towers.length%3===2?70:50)){
+        tryBuild(p.c,p.r, S.towers.length%3===2?"frost":"gun");
+      }
+    }
+    if(S.spawnLeft===0 && S.enemies.length===0) nextWave();
+  }
+
+  if(S.spawnLeft>0){
+    S.spawnTimer -= DT;
+    if(S.spawnTimer<=0){ makeEnemy(); S.spawnLeft--; S.spawnTimer = Math.max(0.28, 0.9 - S.wave*0.08); }
+  }
+
+  for(const e of S.enemies){ if(e.alive) updateEnemy(e, DT); }
+  S.enemies = S.enemies.filter(e=>e.alive);
+
+  for(const t of S.towers){
+    t.cd -= DT;
+    if(t.cd>0) continue;
+    const tx=t.c*CELL+CELL/2, ty=t.r*CELL+CELL/2;
+    let best=null, bd=1e9;
+    for(const e of S.enemies){
+      const d=Math.hypot(e.x-tx,e.y-ty);
+      if(d<=t.range && d<bd){ bd=d; best=e; }
+    }
+    if(best){
+      t.cd = t.type==="frost"?0.8:0.55;
+      S.shots.push({x1:tx,y1:ty,x2:best.x,y2:best.y,life:0.12,type:t.type});
+      best.hp -= t.dmg;
+      if(t.type==="frost") best.slowT = 1.4;
+      if(best.hp<=0){ best.alive=false; S.score += 10; S.gold += 8; }
+    }
+  }
+  for(const s of S.shots) s.life -= DT;
+  S.shots = S.shots.filter(s=>s.life>0);
+
+  if(S.wave>=5 && S.spawnLeft===0 && S.enemies.length===0 && S.phase==="play"){ S.phase="win"; }
+
+  if(S.lives<=0){ S.phase="lose"; }
+  if(S.tick%12===0) S.trace.push((S.enemies.length*31+S.gold*7+S.wave*13+S.tick)%65536);
+  updateHud();
+}
+
+function updateHud(){
+  document.getElementById("hWave").textContent = "WAVE "+Math.max(1,S.wave)+" / 5";
+  document.getElementById("hSeed").textContent = S.seed;
+  document.getElementById("hGold").textContent = "G "+S.gold;
+  document.getElementById("hScore").textContent = S.score;
+  document.getElementById("hHp").style.width = Math.max(0,S.lives*10)+"%";
+  document.getElementById("hState").textContent = S.phase.toUpperCase()+(S.msgT>0?" · "+S.msg:"");
+  const over=document.getElementById("over");
+  if(S.phase==="win"||S.phase==="lose"){
+    over.classList.remove("hidden");
+    document.getElementById("overTitle").textContent = S.phase==="win"?"守住了":"失守";
+    document.getElementById("overNote").textContent = "wave "+S.wave+" · score "+S.score+" · lives "+S.lives;
+  } else over.classList.add("hidden");
+}
+
+function draw(){
+  X.clearRect(0,0,W,H);
+  X.fillStyle="#071016"; X.fillRect(0,0,W,H);
+  // 路径
+  X.strokeStyle="#1c3644"; X.lineWidth=54; X.lineJoin="round"; X.lineCap="round";
+  X.beginPath(); PP.forEach((p,i)=> i?X.lineTo(p.x,p.y):X.moveTo(p.x,p.y)); X.stroke();
+  X.strokeStyle="#2b5361"; X.lineWidth=2; X.stroke();
+  // 网格
+  X.strokeStyle="rgba(121,247,255,.05)";
+  for(let c=0;c<=COLS;c++){ X.beginPath(); X.moveTo(c*CELL,0); X.lineTo(c*CELL,H); X.stroke(); }
+  for(let r=0;r<=ROWS;r++){ X.beginPath(); X.moveTo(0,r*CELL); X.lineTo(W,r*CELL); X.stroke(); }
+  // 塔
+  for(const t of S.towers){
+    const x=t.c*CELL+CELL/2, y=t.r*CELL+CELL/2;
+    X.fillStyle = t.type==="frost"?"#79f7ff":"#b7ff6b";
+    X.beginPath(); X.arc(x,y,16,0,7); X.fill();
+    X.fillStyle="#06110a"; X.beginPath(); X.arc(x,y,7,0,7); X.fill();
+    X.strokeStyle=t.type==="frost"?"rgba(121,247,255,.25)":"rgba(183,255,107,.22)";
+    X.beginPath(); X.arc(x,y,t.range,0,7); X.stroke();
+  }
+  // 敌人
+  for(const e of S.enemies){
+    X.fillStyle="#ff5a4e"; X.beginPath(); X.arc(e.x,e.y,12,0,7); X.fill();
+    X.fillStyle="#ffd93d"; X.fillRect(e.x-14,e.y-20,28,4);
+    X.fillStyle="#b7ff6b"; X.fillRect(e.x-14,e.y-20,28*(e.hp/e.max),4);
+  }
+  // 弹道
+  for(const s of S.shots){
+    X.strokeStyle = s.type==="frost"?"#79f7ff":"#b7ff6b"; X.lineWidth=2;
+    X.beginPath(); X.moveTo(s.x1,s.y1); X.lineTo(s.x2,s.y2); X.stroke();
+  }
+  // 提示
+  if(S.msgT>0){ X.fillStyle="rgba(255,217,61,.9)"; X.font="16px Consolas"; X.fillText(S.msg, 16, 28); }
+}
+
+let last=performance.now(), acc=0, frames=0, fpsT=0;
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now; acc+=dt; frames++; fpsT+=dt;
+  while(acc>=DT){ step(); acc-=DT; }
+  draw();
+  if(fpsT>=1){ document.getElementById("hFps").textContent=frames+" fps"; frames=0; fpsT=0; }
+  requestAnimationFrame(frame);
+}
+
+CV.addEventListener("click", (ev)=>{
+  if(S.phase!=="play") return;
+  const r=CV.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width*W, y=(ev.clientY-r.top)/r.height*H;
+  const c=Math.floor(x/CELL), rr=Math.floor(y/CELL);
+  tryBuild(c,rr, KEYS["2"]?"frost":"gun");
+});
+const KEYS={};
+addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase(); KEYS[k]=true;
+  if(k==="r"&&(S.phase==="lose"||S.phase==="win")) start();
+  if(k==="n"){ S.seed=(S.seed*1664525+1013904223)>>>0; start(); }
+  if(k===" "&&S.phase==="play"&&S.spawnLeft===0&&S.enemies.length===0) nextWave();
+  if(k==="enter"&&S.phase==="menu") start();
+});
+addEventListener("keyup",e=>{ KEYS[e.key.toLowerCase()]=false; });
+document.getElementById("btnStart").onclick=start;
+document.getElementById("btnAuto").onclick=()=>{ start(); S.auto=true; };
+document.getElementById("btnAgain").onclick=start;
+document.getElementById("btnNew").onclick=()=>{ S.seed=(S.seed*1664525+1013904223)>>>0; start(); };
+
+window.__PS_PROBE__ = {
+  version:"1.0.0",
+  seed:()=>S.seed,
+  state:()=>({t:+S.t.toFixed(3),tick:S.tick,phase:S.phase,wave:S.wave,lives:S.lives,gold:S.gold,score:S.score,enemies:S.enemies.length,towers:S.towers.length,hash:hashTrace(S.trace)}),
+  step:(n=1)=>{ for(let i=0;i<n;i++) step(); return window.__PS_PROBE__.state(); },
+  setInput:(input={})=>{ if(typeof input.auto==="boolean") S.auto=input.auto; if(typeof input.build==="object"&&input.build) tryBuild(input.build.c,input.build.r,input.build.type||"gun"); return true; },
+  reset:(seed=S.seed)=>{ reset(seed); S.phase="play"; S.auto=true; document.getElementById("menu").classList.add("hidden"); document.getElementById("over").classList.add("hidden"); nextWave(); return true; }
+};
+
+reset(1); updateHud(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

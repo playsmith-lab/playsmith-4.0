@@ -1,0 +1,155 @@
+{
+  "schema": "playsmith.model-loop/1",
+  "startedAt": "2026-12-01T17:18:15.151Z",
+  "endpoint": "http://127.0.0.1:8080/v1",
+  "model": "qwen2.5-0.5b",
+  "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+  "briefHash": "8ae0d959",
+  "rounds": [
+    {
+      "round": 1,
+      "status": 200,
+      "ms": 5170,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"title\\\": \\\"Survival\\\",\\n  \\\"genre\\\": \\\"survival\\\",\\n  \\\"loop\\\": [\\n    \\\"玩家开始\\\",\\n    \\\"玩家选择关卡\\\",\\n    \\\"玩家进入关卡\\\",\\n    \\\"玩家探索关卡\\\",\\n    \\\"玩家发现敌对方\\\",\\n    \\\"玩家使用武器攻击敌方\\\",\\n    \\\"玩家击败敌方\\\",\\n    \\\"玩家结束关卡\\\",\\n    \\\"玩家获得胜利\\\",\\n    \\\"玩家获得奖励\\\"\\n  ],\\n  \\\"verbs\\\": [\\n    \\\"玩家选择关卡\\\",\\n    \\\"进入关卡\\\",\\n    \\\"探索关卡\\\",\\n    \\\"发现敌对方\\\",\\n    \\\"使用武器攻击敌方\\\",\\n    \\\"击败敌方\\\",\\n    \\\"结束关卡\\\",\\n    \\\"获得胜利\\\",\\n    \\\"获得奖励\\\"\\n  ],\\n  \\\"metrics\\\": [\\n    {\\n      \\\"name\\\": \\\"胜利\\\",\\n      \\\"target\\\": \\\"玩家\\\"\\n    },\\n    {\\n      \\\"name\\\": \\\"奖励\\\",\\n      \\\"target\\\": \\\"玩家\\\"\\n    }\\n  ],\\n  \\\"nonGoals\\\": [\\n    \\\"玩家探索关卡\\\",\\n    \\\"玩家发现敌对方\\\",\\n    \\\"玩家使用武器攻击敌方\\\"\\n  ],\\n  \\\"firstMinute\\\": \\\"玩家开始探索关卡\\\"\\n}\"}}],\"created\":1796145500,\"model\":\"models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12900-441d04598\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":250,\"prompt_tokens\":227,\"total_tokens\":477,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Dl3BxSfeycoC5vsJfJ4qUs2frQtf2Wvb\",\"timings\":{\"cache_n\":0,\"prompt_n\":227,\"prompt_ms\":812.291,\"prompt_per_token_ms\":3.5783744493392073,\"prompt_per_second\":279.4565001951271,\"predicted_n\":250,\"predicted_ms\":4311.164,\"predicted_per_token_ms\":17.313911646586345,\"predicted_per_second\":57.75702339321817}}",
+      "url": "http://127.0.0.1:8080/v1/chat/completions",
+      "attempt": 1,
+      "parsed": {
+        "title": "Survival",
+        "genre": "survival",
+        "loop": [
+          "玩家开始",
+          "玩家选择关卡",
+          "玩家进入关卡",
+          "玩家探索关卡",
+          "玩家发现敌对方",
+          "玩家使用武器攻击敌方",
+          "玩家击败敌方",
+          "玩家结束关卡",
+          "玩家获得胜利",
+          "玩家获得奖励"
+        ],
+        "verbs": [
+          "玩家选择关卡",
+          "进入关卡",
+          "探索关卡",
+          "发现敌对方",
+          "使用武器攻击敌方",
+          "击败敌方",
+          "结束关卡",
+          "获得胜利",
+          "获得奖励"
+        ],
+        "metrics": [
+          {
+            "name": "胜利",
+            "target": "玩家"
+          },
+          {
+            "name": "奖励",
+            "target": "玩家"
+          }
+        ],
+        "nonGoals": [
+          "玩家探索关卡",
+          "玩家发现敌对方",
+          "玩家使用武器攻击敌方"
+        ],
+        "firstMinute": "玩家开始探索关卡"
+      },
+      "errors": [
+        "genre does not match brief: survival",
+        "verb invalid: 玩家选择关卡",
+        "metric invalid: {\"name\":\"胜利\",\"target\":\"玩家\"}",
+        "metric invalid: {\"name\":\"奖励\",\"target\":\"玩家\"}",
+        "firstMinute too short"
+      ]
+    },
+    {
+      "round": 2,
+      "status": 200,
+      "ms": 3096,
+      "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"title\\\": \\\"Survival\\\",\\n  \\\"genre\\\": \\\"survival\\\",\\n  \\\"loop\\\": [\\n    \\\"玩家选择关卡\\\",\\n    \\\"玩家在关卡内完成战斗\\\",\\n    \\\"玩家在关卡内获得胜利\\\"\\n  ],\\n  \\\"verbs\\\": [\\n    \\\"玩家选择关卡\\\",\\n    \\\"玩家在关卡内完成战斗\\\",\\n    \\\"玩家在关卡内获得胜利\\\"\\n  ],\\n  \\\"metrics\\\": [\\n    {\\n      \\\"name\\\": \\\"胜利\\\",\\n      \\\"target\\\": \\\"玩家\\\"\\n    },\\n    {\\n      \\\"name\\\": \\\"奖励\\\",\\n      \\\"target\\\": \\\"玩家\\\"\\n    }\\n  ],\\n  \\\"nonGoals\\\": [\\n    \\\"玩家选择关卡\\\"\\n  ],\\n  \\\"firstMinute\\\": \\\"玩家在关卡内完成战斗\\\"\\n}\"}}],\"created\":1796145503,\"model\":\"models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b12900-441d04598\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":164,\"prompt_tokens\":290,\"total_tokens\":454,\"prompt_tokens_details\":{\"cached_tokens\":222}},\"id\":\"chatcmpl-Pz7SgCL5f0qqSIhoRdTwHV85x78fF3jw\",\"timings\":{\"cache_n\":222,\"prompt_n\":68,\"prompt_ms\":302.236,\"prompt_per_token_ms\":4.444647058823529,\"prompt_per_second\":224.98974311465213,\"predicted_n\":164,\"predicted_ms\":2786.518,\"predicted_per_token_ms\":17.09520245398773,\"predicted_per_second\":58.49594368311993}}",
+      "url": "http://127.0.0.1:8080/v1/chat/completions",
+      "attempt": 1,
+      "parsed": {
+        "title": "Survival",
+        "genre": "survival",
+        "loop": [
+          "玩家选择关卡",
+          "玩家在关卡内完成战斗",
+          "玩家在关卡内获得胜利"
+        ],
+        "verbs": [
+          "玩家选择关卡",
+          "玩家在关卡内完成战斗",
+          "玩家在关卡内获得胜利"
+        ],
+        "metrics": [
+          {
+            "name": "胜利",
+            "target": "玩家"
+          },
+          {
+            "name": "奖励",
+            "target": "玩家"
+          }
+        ],
+        "nonGoals": [
+          "玩家选择关卡"
+        ],
+        "firstMinute": "玩家在关卡内完成战斗"
+      },
+      "errors": [
+        "genre does not match brief: survival",
+        "verb invalid: 玩家选择关卡",
+        "verb invalid: 玩家在关卡内完成战斗",
+        "verb invalid: 玩家在关卡内获得胜利",
+        "metric invalid: {\"name\":\"胜利\",\"target\":\"玩家\"}",
+        "metric invalid: {\"name\":\"奖励\",\"target\":\"玩家\"}",
+        "nonGoals needs >=2",
+        "firstMinute too short"
+      ]
+    }
+  ],
+  "verdict": "FAIL",
+  "spec": {
+    "title": "Survival",
+    "genre": "survival",
+    "loop": [
+      "玩家选择关卡",
+      "玩家在关卡内完成战斗",
+      "玩家在关卡内获得胜利"
+    ],
+    "verbs": [
+      "玩家选择关卡",
+      "玩家在关卡内完成战斗",
+      "玩家在关卡内获得胜利"
+    ],
+    "metrics": [
+      {
+        "name": "胜利",
+        "target": "玩家"
+      },
+      {
+        "name": "奖励",
+        "target": "玩家"
+      }
+    ],
+    "nonGoals": [
+      "玩家选择关卡"
+    ],
+    "firstMinute": "玩家在关卡内完成战斗"
+  },
+  "finalErrors": [
+    "genre does not match brief: survival",
+    "verb invalid: 玩家选择关卡",
+    "verb invalid: 玩家在关卡内完成战斗",
+    "verb invalid: 玩家在关卡内获得胜利",
+    "metric invalid: {\"name\":\"胜利\",\"target\":\"玩家\"}",
+    "metric invalid: {\"name\":\"奖励\",\"target\":\"玩家\"}",
+    "nonGoals needs >=2",
+    "firstMinute too short"
+  ],
+  "finishedAt": "2026-12-01T17:18:23.419Z",
+  "totalMs": 8266
+}

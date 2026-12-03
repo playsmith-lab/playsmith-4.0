@@ -1,0 +1,52 @@
+{
+  "status": "not_run",
+  "reason": "本机无 GGUF 权重与 llama-server",
+  "checked": "127.0.0.1:8080 / 8081 端口与本地 llama.cpp 路径",
+  "note": "本文件不包含任何本轮实测的成功率数字；历史本地证据见 evidence/model-inloop-local-05b.json 与 model-inloop-local-15b.json（2026-12-01 跑过，当前环境不可复跑）",
+  "estimate": {
+    "basis": "基于历史同 brief 对照样本的估算，非本轮实测。样本 n=2，2026-12-01 于本地 llama.cpp 端点跑同一句 brief，q4_k_m 量化。",
+    "probe_brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+    "observed": [
+      {
+        "params": "0.5B",
+        "model": "qwen2.5-0.5b-instruct-q4_k_m",
+        "rounds": 2,
+        "verdict": "FAIL",
+        "latency_ms": 8266,
+        "failure_mode": "genre 判成 survival；verb 写成整句而非动作；metric.target 填文字；nonGoals 少于 2 条；firstMinute 过短",
+        "detail": "两轮均未纠正 genre 与字段格式，第二轮错误数从 5 增至 8"
+      },
+      {
+        "params": "1.5B",
+        "model": "qwen2.5-1.5b-instruct-q4_k_m",
+        "rounds": 1,
+        "verdict": "PASS",
+        "latency_ms": 9097,
+        "failure_mode": "无",
+        "detail": "一轮通过，genre=tower-defense，metrics 带数值"
+      }
+    ],
+    "projection": [
+      {
+        "params": "0.5B",
+        "first_pass": "0-15%",
+        "repair_rounds": "2-4",
+        "note": "两轮均未收敛，需编译器兜底或人工改字段；适合当'填写器'而非'决策器'"
+      },
+      {
+        "params": "1.5B",
+        "first_pass": "50-70%",
+        "repair_rounds": "0-1",
+        "note": "同 brief 一轮通过；主要风险在长 brief 的字段完整性"
+      },
+      {
+        "params": "3B",
+        "first_pass": "70-85%",
+        "repair_rounds": "0-1",
+        "note": "未测，按参数规模外推，置信度低"
+      }
+    ],
+    "confidence": "低（n=2，单一 brief，单一量化档）",
+    "how_to_raise": "补 20 次以上同 brief 批量，或换三个不同品类 brief 各跑 20 次；脚本见 scripts/model-bench.mjs"
+  }
+}

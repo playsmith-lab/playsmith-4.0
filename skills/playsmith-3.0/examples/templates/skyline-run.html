@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SKYLINE RUN · 平台跳跃模板 / PLAYSMITH</title>
+<style>
+  :root{--cyan:#79f7ff;--mint:#b7ff6b;--gold:#ffd93d;--red:#ff5a4e;--line:#22323d;--dim:#7f909e}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05080a;color:#dfeaf2;font-family:"Cascadia Mono",Consolas,monospace;overflow:hidden}
+  #shell{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+  header,footer{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:11px;letter-spacing:.08em;color:var(--dim);background:#080d11;border-bottom:1px solid var(--line)}
+  footer{border-top:1px solid var(--line);border-bottom:0}
+  header b{color:var(--cyan);letter-spacing:.14em}
+  #stage{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#0a1620,#04070a 70%)}
+  canvas{display:block;width:min(100%,calc((100vh - 90px) * 1.7778));height:auto;max-height:calc(100vh - 90px);box-shadow:0 0 0 1px #17232d,0 24px 70px rgba(0,0,0,.6)}
+  #hud{position:absolute;inset:0;pointer-events:none;font-size:11px}
+  .tl{position:absolute;left:14px;top:12px}.tr{position:absolute;right:14px;top:12px;text-align:right}
+  .bl{position:absolute;left:14px;bottom:10px;color:#617484}.br{position:absolute;right:14px;bottom:10px;color:#617484;text-align:right}
+  .big{font-size:18px;color:var(--cyan);letter-spacing:.18em}
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,86vw);background:rgba(8,14,19,.95);border:1px solid #24404f;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .card.hidden{display:none}.card h1{margin:0 0 6px;font-size:26px;color:var(--cyan);letter-spacing:.16em}
+  .card p{margin:6px 0;font-size:12px;line-height:1.75;color:#9fb1c0}.card kbd{border:1px solid #2b4254;padding:1px 5px;color:#dfeaf2}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;font-size:12px;padding:9px 13px;border:1px solid #2b4d60;background:#0e1a23;color:var(--cyan);cursor:pointer;letter-spacing:.08em}
+  button:hover{background:#122635;border-color:var(--cyan)}button.primary{background:var(--mint);color:#07120a;border-color:var(--mint);font-weight:700}
+</style>
+</head>
+<body>
+<div id="shell">
+  <header><span><b>SKYLINE RUN</b> · 平台跳跃模板</span><span>PLAYSMITH / TEMPLATE <span style="color:var(--mint)">PL-01</span></span></header>
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <div id="hud">
+      <div class="tl"><div class="big" id="hDist">0 / 3400 m</div><div style="color:#617484">seed <span id="hSeed">1</span></div></div>
+      <div class="tr"><div id="hCoin">◆ 0</div><div id="hScore" style="color:#617484">0</div></div>
+      <div class="bl">← → 移动 · 空格 跳 · R 重开 · N 换种子</div>
+      <div class="br" id="hState">READY</div>
+    </div>
+    <div class="card" id="menu">
+      <h1>SKYLINE RUN</h1>
+      <p>横版跳跃模板：重力、落地判定、缺口、金币与终点。自动模式会自己判断“前面有没有地”，用来验证 NPC 行为能不能被逐帧复跑。</p>
+      <p><kbd>←</kbd><kbd>→</kbd> 移动 · <kbd>空格</kbd> 跳 · 落到终点即通关</p>
+      <div class="row"><button class="primary" id="btnStart">开始 ENTER</button><button id="btnAuto">自动演示</button></div>
+    </div>
+    <div class="card hidden" id="over">
+      <h1 id="overTitle">END</h1>
+      <p id="overNote"></p>
+      <div class="row"><button class="primary" id="btnAgain">同种子 R</button><button id="btnNew">换种子 N</button></div>
+    </div>
+  </div>
+  <footer><span>单文件 · 零依赖 · __PS_PROBE__ 可驱动</span><span id="hFps">60 fps</span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const CV=document.getElementById("cv"), X=CV.getContext("2d");
+const W=960,H=540,DT=1/60,WORLD=3600,GOAL=3400;
+function hashTrace(tr){ let h=2166136261>>>0; for(const n of tr){ h^=n; h=Math.imul(h,16777619);} return ("0000000"+((h>>>0).toString(16))).slice(-8).toUpperCase(); }
+
+const PLATFORMS = [
+  {x:0,y:470,w:640,h:70},
+  {x:720,y:470,w:420,h:70},
+  {x:1220,y:430,w:300,h:110},
+  {x:1600,y:470,w:380,h:70},
+  {x:2050,y:400,w:260,h:140},
+  {x:2380,y:460,w:300,h:80},
+  {x:2760,y:420,w:260,h:120},
+  {x:3100,y:470,w:500,h:70},
+  {x:360,y:360,w:150,h:18},
+  {x:900,y:330,w:140,h:18},
+  {x:1320,y:300,w:150,h:18},
+  {x:1740,y:320,w:160,h:18},
+  {x:2140,y:270,w:150,h:18},
+  {x:2480,y:300,w:160,h:18},
+  {x:2860,y:280,w:150,h:18}
+];
+const COINS = [];
+for(const p of PLATFORMS){ if(p.h<40) COINS.push({x:p.x+p.w/2,y:p.y-30,got:false}); }
+COINS.push({x:1500,y:360,got:false},{x:2250,y:330,got:false},{x:2950,y:340,got:false});
+
+let S={seed:1,t:0,tick:0,phase:"menu",x:60,y:400,vx:0,vy:0,onGround:false,coins:0,score:0,auto:false,trace:[],msg:"",msgT:0};
+function reset(seed){
+  S.seed=seed>>>0; S.t=0; S.tick=0; S.x=60; S.y=400; S.vx=0; S.vy=0; S.onGround=false;
+  S.wind=(S.seed%7)*6;
+  S.coins=0; S.score=0; S.auto=false; S.trace=[]; S.msg=""; S.msgT=0; S.phase="menu";
+  for(const c of COINS) c.got=false;
+}
+function targetUnder(px){
+  let best=null;
+  for(const p of PLATFORMS){ if(px>=p.x&&px<=p.x+p.w && p.y>=(S.y-4)){ if(!best||p.y<best.y) best=p; } }
+  return best;
+}
+function groundAhead(px, fromY){
+  let best=null;
+  for(const p of PLATFORMS){ if(px>=p.x&&px<=p.x+p.w && p.y>=fromY-30){ if(!best||p.y<best.y) best=p; } }
+  return best;
+}
+function start(){ reset(S.seed); S.phase="play"; document.getElementById("menu").classList.add("hidden"); }
+
+function step(){
+  S.t+=DT; S.tick++;
+  if(S.phase!=="play") return;
+  if(S.msgT>0) S.msgT-=DT;
+  const speed=260;
+  let ax=0;
+  if(S.auto){
+    ax=1;
+    const ahead=groundAhead(S.x+70,S.y);
+    const here=groundAhead(S.x,S.y);
+    if(S.onGround && (!ahead || (here && ahead.y>here.y+20))){ S.vy=-520; S.onGround=false; }
+  } else {
+    if(KEYS["arrowright"]||KEYS["d"]) ax=1;
+    if(KEYS["arrowleft"]||KEYS["a"]) ax=-1;
+    if((KEYS[" "]||KEYS["arrowup"]||KEYS["w"]) && S.onGround){ S.vy=-520; S.onGround=false; }
+  }
+  S.vx = ax*(speed + (S.wind||0));
+  S.vy += 1500*DT;
+  S.x += S.vx*DT;
+  S.y += S.vy*DT;
+  if(S.x<0) S.x=0;
+  if(S.x>WORLD-24) S.x=WORLD-24;
+
+  S.onGround=false;
+  for(const p of PLATFORMS){
+    if(S.x+22>p.x && S.x- (0) < p.x+p.w){
+      if(S.vy>=0 && S.y+0>=p.y && S.y - S.vy*DT <= p.y+6){
+        S.y=p.y; S.vy=0; S.onGround=true;
+      }
+    }
+  }
+  if(S.y>H+200){ S.phase="lose"; S.msg="掉下去了"; }
+  for(const c of COINS){ if(!c.got && Math.abs(c.x-S.x)<24 && Math.abs(c.y-S.y)<34){ c.got=true; S.coins++; S.score+=10; } }
+  if(S.x>=GOAL){ S.phase="win"; S.score+=100; }
+  if(S.tick%12===0) S.trace.push((Math.round(S.x)*7+S.coins*131+Math.round(S.y)*3+S.tick)%65536);
+  updateHud();
+}
+function updateHud(){
+  document.getElementById("hDist").textContent=Math.min(3400,Math.round(S.x))+" / 3400 m";
+  document.getElementById("hSeed").textContent=S.seed;
+  document.getElementById("hCoin").textContent="◆ "+S.coins;
+  document.getElementById("hScore").textContent=S.score;
+  document.getElementById("hState").textContent=S.phase.toUpperCase()+(S.msgT>0?" · "+S.msg:"");
+  const over=document.getElementById("over");
+  if(S.phase==="win"||S.phase==="lose"){
+    over.classList.remove("hidden");
+    document.getElementById("overTitle").textContent=S.phase==="win"?"到达终点":"失败";
+    document.getElementById("overNote").textContent="x "+Math.round(S.x)+" · coins "+S.coins+" · score "+S.score;
+  } else over.classList.add("hidden");
+}
+function draw(){
+  const cam=Math.max(0,Math.min(WORLD-W,S.x-320));
+  X.clearRect(0,0,W,H);
+  const g=X.createLinearGradient(0,0,0,H); g.addColorStop(0,"#08131c"); g.addColorStop(1,"#04070a");
+  X.fillStyle=g; X.fillRect(0,0,W,H);
+  // 远山
+  X.fillStyle="#0c1c26";
+  for(let i=0;i<9;i++){ const bx=((i*520-cam*0.3)%(W+520))-100; X.beginPath(); X.moveTo(bx,H); X.lineTo(bx+260,180+i*10); X.lineTo(bx+520,H); X.fill(); }
+  X.save(); X.translate(-cam,0);
+  for(const p of PLATFORMS){
+    X.fillStyle="#16262f"; X.fillRect(p.x,p.y,p.w,p.h);
+    X.fillStyle="#79f7ff"; X.fillRect(p.x,p.y,p.w,3);
+    X.fillStyle="rgba(121,247,255,.08)"; X.fillRect(p.x,p.y+3,p.w,6);
+  }
+  for(const c of COINS){ if(c.got) continue; X.fillStyle="#ffd93d"; X.beginPath(); X.arc(c.x,c.y,7,0,7); X.fill(); X.fillStyle="#7a5c00"; X.beginPath(); X.arc(c.x,c.y,3,0,7); X.fill(); }
+  // 终点
+  X.fillStyle="#b7ff6b"; X.fillRect(GOAL,300,8,170);
+  X.fillStyle="rgba(183,255,107,.25)"; X.fillRect(GOAL-30,300,68,170);
+  // 玩家
+  X.fillStyle="#ff5a4e"; X.fillRect(S.x-12,S.y-34,24,34);
+  X.fillStyle="#ffd93d"; X.fillRect(S.x-8,S.y-30,6,6);
+  X.restore();
+  if(S.msgT>0){ X.fillStyle="rgba(255,217,61,.9)"; X.font="16px Consolas"; X.fillText(S.msg,16,28); }
+}
+let last=performance.now(),acc=0,frames=0,fpsT=0;
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now; acc+=dt; frames++; fpsT+=dt;
+  while(acc>=DT){ step(); acc-=DT; }
+  draw();
+  if(fpsT>=1){ document.getElementById("hFps").textContent=frames+" fps"; frames=0; fpsT=0; }
+  requestAnimationFrame(frame);
+}
+const KEYS={};
+addEventListener("keydown",e=>{ KEYS[e.key.toLowerCase()]=true; if(e.key===" ")e.preventDefault();
+  if(e.key.toLowerCase()==="r"&&(S.phase==="win"||S.phase==="lose")) start();
+  if(e.key.toLowerCase()==="n"){ S.seed=(S.seed*1664525+1013904223)>>>0; start(); }
+  if(e.key==="Enter"&&S.phase==="menu") start();
+});
+addEventListener("keyup",e=>{ KEYS[e.key.toLowerCase()]=false; });
+document.getElementById("btnStart").onclick=start;
+document.getElementById("btnAuto").onclick=()=>{ start(); S.auto=true; };
+document.getElementById("btnAgain").onclick=start;
+document.getElementById("btnNew").onclick=()=>{ S.seed=(S.seed*1664525+1013904223)>>>0; start(); };
+
+window.__PS_PROBE__={
+  version:"1.0.0",
+  seed:()=>S.seed,
+  state:()=>({t:+S.t.toFixed(3),tick:S.tick,phase:S.phase,x:+S.x.toFixed(1),y:+S.y.toFixed(1),coins:S.coins,score:S.score,onGround:S.onGround,hash:hashTrace(S.trace)}),
+  step:(n=1)=>{ for(let i=0;i<n;i++) step(); return window.__PS_PROBE__.state(); },
+  setInput:(input={})=>{ if(typeof input.auto==="boolean")S.auto=input.auto; return true; },
+  reset:(seed=S.seed)=>{ reset(seed); S.phase="play"; S.auto=true; document.getElementById("menu").classList.add("hidden"); document.getElementById("over").classList.add("hidden"); return true; }
+};
+reset(1); updateHud(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
