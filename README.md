@@ -96,6 +96,7 @@ node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/ga
 - 发行版：**https://github.com/playsmith-lab/playsmith-3.0/releases/tag/v3.0.0** —— 三个 `.skill` 技能包 + 创作手记 docx + 成品单文件 HTML。
 - **CI 未运行**：`.github/workflows/verify.yml` 已在本地仓库中，但首轮上传时 token 缺少 workflow scope，该文件未进远端。因此本 README **不提供任何 CI 通过徽章**，远端也没有可引用的 Actions 运行记录——这一项按 `not_run` 记，不要当通过。
 - 复现口径以本地为准：`node scripts/verify-all.mjs`（7 PASS / 0 FAIL / 0 SKIP，exit 0）。等你自己有 workflow scope 时把该文件提交上去，CI 才会第一次真正跑。
+- 页面文案与仓库实物的已知差异（GAZE 卡片数 / 行数等）逐条列在 `docs/KNOWN-MISMATCHES.md`，页面冻结不改，仓库侧写真实数值。
 - 仓库名与技能包名已统一为 `playsmith-3.0`，克隆后目录结构与 `skills/playsmith-3.0/` 一致，可直接放进 Agent 技能目录。
 
 ## 许可与来源
