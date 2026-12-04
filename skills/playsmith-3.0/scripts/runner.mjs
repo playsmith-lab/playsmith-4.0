@@ -43,8 +43,19 @@ const has = (k) => args.includes(`--${k}`);
 
 const BASE_ALTERNATE_BRIEF = "慢节奏生存：敌人血厚但少，靠闪避和蓄力射击，五分钟一局";
 
-/** 解析 brief 到编译后规格；不传 brief 就用内置 final 规格（页面 100/100 那一跑）。 */
-function resolveSpec(brief) {
+/** 解析规格：--spec 直接读文件（用于标定后的规格复核），否则按 brief 现编译。 */
+function resolveSpec(brief, specPath = "") {
+  if (specPath) {
+    const spec = JSON.parse(readFileSync(resolve(specPath), "utf8"));
+    return {
+      brief: `(spec 文件 · ${specPath})`,
+      spec,
+      specHash: specHash(spec),
+      range: null,
+      intent: null,
+      source: "spec-file",
+    };
+  }
   if (!brief || !brief.trim()) {
     const spec = bundledFinalSpec();
     return {
@@ -138,8 +149,8 @@ function fingerprint(resolved, runs) {
   };
 }
 
-function runGridOnce(brief, baseSeed, runsTarget) {
-  const resolved = resolveSpec(brief);
+function runGridOnce(brief, baseSeed, runsTarget, specPath = "") {
+  const resolved = resolveSpec(brief, specPath);
   const seeds = seedList(baseSeed, Math.ceil(runsTarget / personas().length));
   const runs = playGrid(resolved.spec, seeds, runsTarget);
   return { resolved, seeds, runs };
@@ -165,10 +176,11 @@ function main() {
   const baseSeed = Number(get("seed", "42"));
   const runsTarget = Number(get("runs", "27"));
   const brief = get("brief", "");
+  const specPath = get("spec", "");
 
-  if (has("verify")) return verifyMode({ outDir, baseSeed, runsTarget, brief });
+  if (has("verify")) return verifyMode({ outDir, baseSeed, runsTarget, brief, specPath });
 
-  const { resolved, seeds, runs } = runGridOnce(brief, baseSeed, runsTarget);
+  const { resolved, seeds, runs } = runGridOnce(brief, baseSeed, runsTarget, specPath);
   const trace = buildTrace(resolved, seeds, runs, { seed: baseSeed, runsTarget });
   const tracePath = writeTrace(trace, outDir, "trace.json");
 
@@ -181,13 +193,13 @@ function main() {
   process.exit(exitCode);
 }
 
-function verifyMode({ outDir, baseSeed, runsTarget, brief }) {
+function verifyMode({ outDir, baseSeed, runsTarget, brief, specPath }) {
   console.log("[VERIFY] 第一轮：同 brief 同种子");
-  const a = runGridOnce(brief, baseSeed, runsTarget);
+  const a = runGridOnce(brief, baseSeed, runsTarget, specPath);
   const fpA = fingerprint(a.resolved, a.runs);
 
   console.log("[VERIFY] 第二轮：同 brief 同种子复跑");
-  const b = runGridOnce(brief, baseSeed, runsTarget);
+  const b = runGridOnce(brief, baseSeed, runsTarget, specPath);
   const fpB = fingerprint(b.resolved, b.runs);
 
   const sameParamsMatch = JSON.stringify(fpA) === JSON.stringify(fpB);

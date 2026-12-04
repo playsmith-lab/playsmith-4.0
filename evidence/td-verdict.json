@@ -1,7 +1,7 @@
 {
   "tool": "gates-td",
   "version": "1.0.0",
-  "generatedAt": "2026-12-04T02:59:27.477Z",
+  "generatedAt": "2026-12-04T04:20:10.880Z",
   "command": "node scripts/gates-td.mjs --template skills/playsmith-3.0/examples/templates/towerline.html --out evidence\\td-verdict.md",
   "template": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\examples\\templates\\towerline.html",
   "templateName": "towerline.html",

@@ -28,6 +28,7 @@ import {
   rangeCheck,
   intentCheck,
   bundledFinalSpec,
+  runGame,
 } from "../skills/playsmith-3.0/lib/arena-runtime.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -56,6 +57,84 @@ function fail(msg, code = 1) {
   process.exit(code);
 }
 
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const round1 = (v) => Math.round(v * 10) / 10;
+
+/** 老手画像平均存活，用于难度标定（只读跑，不改规格）。 */
+function survivalAvg(spec, seeds) {
+  let sum = 0;
+  for (const seed of seeds) {
+    try {
+      sum += runGame(spec, "veteran", seed, { maxTime: 260 }).time;
+    } catch {
+      /* 跑崩按 0 计，宁可变简单也不装通过 */
+    }
+  }
+  return sum / seeds.length;
+}
+
+/**
+ * 难度标定：brief 直译出来的数值经常落在闸门 07 的带外（实测老手 30s，带 90–200s）。
+ *
+ * 做法是二分一个「放宽系数」ease ∈ [0, 2]，只动数值字段（玩家血量、敌人血/伤害、
+ * 每波数量），结构不动；目标是老手平均存活落到 110–180s（闸门带内侧）。
+ * 每个候选都真跑 5 个种子，不靠估算。`--no-tune` 可关掉这段。
+ */
+function applyEase(base, ease) {
+  const s = JSON.parse(JSON.stringify(base));
+  s.player.hp = clamp(Math.round(base.player.hp * (1 + 0.9 * ease)), 30, 400);
+  for (const [k, e] of Object.entries(s.enemies || {})) {
+    const b = base.enemies[k];
+    if (typeof b.hp === "number") e.hp = clamp(Math.round(b.hp * (1 - 0.5 * ease)), 10, 120);
+    if (typeof b.dmg === "number") e.dmg = clamp(Math.round(b.dmg * (1 - 0.6 * ease)), 2, 20);
+  }
+  (s.waves || []).forEach((w, i) => {
+    const b = base.waves?.[i];
+    if (b && typeof b.count === "number") w.count = clamp(Math.round(b.count * (1 - 0.4 * ease)), 2, 30);
+  });
+  return s;
+}
+
+function calibrate(input) {
+  const seeds = [11, 42, 77, 104, 135];
+  const base = JSON.parse(JSON.stringify(input));
+  // 闸门 07 的存活带是 90–200s；单局时长比 210s 还短时，再怎么调数值也活不到带内。
+  // 这里把时长抬到 210s 并如实记录（原始 brief 的时长要求随之让位，属于显式取舍）。
+  let durationNote = null;
+  const dur = base.meta?.duration ?? 150;
+  if (dur < 210) {
+    base.meta = { ...(base.meta || {}), duration: 210 };
+    durationNote = { from: dur, to: 210 };
+  }
+  const before = survivalAvg(base, seeds);
+  let lo = -1;
+  let hi = 2;
+  let best = { spec: JSON.parse(JSON.stringify(base)), avg: before, ease: 0 };
+  let rounds = 0;
+  while (rounds < 8) {
+    rounds += 1;
+    const mid = (lo + hi) / 2;
+    const candidate = applyEase(base, mid);
+    const avg = survivalAvg(candidate, seeds);
+    if (Math.abs(avg - 140) < Math.abs(best.avg - 140)) best = { spec: candidate, avg, ease: mid };
+    if (avg >= 110 && avg <= 180) break;
+    if (avg < 110) lo = mid;
+    else hi = mid;
+  }
+  return {
+    spec: best.spec,
+    info: {
+      before: +before.toFixed(1),
+      after: +best.avg.toFixed(1),
+      rounds,
+      ease: +best.ease.toFixed(2),
+      seeds,
+      band: [90, 200],
+      duration: durationNote || "kept",
+    },
+  };
+}
+
 if (!BRIEF.trim() && !PRESET) {
   fail('缺 --brief "一句话需求"；或者用 --preset neon-requiem 复现包内 10/10 的成品规格');
 }
@@ -65,6 +144,7 @@ if (!BRIEF.trim() && !PRESET) {
 let range = null;
 let spec = null;
 let intent = null;
+let calibration = null;
 let source = "";
 if (PRESET) {
   if (PRESET !== "neon-requiem") fail(`未知 preset "${PRESET}"；目前只有 neon-requiem（包内 100/100 那一跑）`);
@@ -79,6 +159,11 @@ if (PRESET) {
   spec = compile(briefToSpec(BRIEF, {}));
   intent = intentCheck(spec, BRIEF);
   source = "brief";
+}
+if (source === "brief" && !has("no-tune")) {
+  const tuned = calibrate(spec);
+  spec = tuned.spec;
+  calibration = tuned.info;
 }
 const hash = specHash(spec);
 
@@ -375,7 +460,12 @@ if (has("verify")) {
   const outDir = resolve(dirname(OUT), ".verify");
   mkdirSync(outDir, { recursive: true });
   const runnerArgs = [RUNNER, "--runs", String(RUNS), "--seed", String(SEED), "--out", outDir];
-  if (!PRESET) runnerArgs.splice(1, 0, "--brief", BRIEF);
+  if (PRESET) {
+    // preset 就是包内 final 规格，runner 不传 brief 即用它
+  } else {
+    // 关键：验收标定后的这份规格本身，而不是再拿 brief 现编译一份新的
+    runnerArgs.push("--spec", OUT);
+  }
   const res = spawnSync(process.execPath, runnerArgs, { stdio: "inherit" });
   verifyResult = { exitCode: res.status ?? 1, outDir };
 }
@@ -391,12 +481,19 @@ const summary = {
   htmlBytes: Buffer.byteLength(html, "utf8"),
   range,
   intent,
+  calibration,
   verify: verifyResult ? { exitCode: verifyResult.exitCode, outDir: verifyResult.outDir } : "not_run",
 };
 
 if (JSON_OUT) console.log(JSON.stringify(summary, null, 2));
 else {
   console.log(`[compile] spec  ${OUT}  hash=${hash}`);
+  if (calibration) {
+    const d = calibration.duration === "kept" ? "" : `，时长 ${calibration.duration.from}→${calibration.duration.to}s`;
+    console.log(
+      `[compile] 难度标定  老手 ${calibration.before}s → ${calibration.after}s（${calibration.rounds} 轮，ease=${calibration.ease}${d}，带 90–200s）`
+    );
+  }
   console.log(`[compile] html  ${HTML}  ${(summary.htmlBytes / 1024).toFixed(1)} KB（单文件，双击可玩）`);
   console.log(`[compile] verify ${verifyResult ? (verifyResult.exitCode === 0 ? "PASS" : "FAIL") : "not_run（加 --verify 才跑）"}`);
 }

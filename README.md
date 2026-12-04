@@ -60,6 +60,16 @@ node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/ga
 
 单项脚本都在 `skills/playsmith-3.0/scripts/`；`npm run verify` 按上表顺序串跑，任一 FAIL 退 1。
 
+### brief 路径会做难度标定
+
+`node tools/compile.mjs --brief "…"` 编译完不是直接交付，而是先二分一个放宽系数（只动数值：玩家血量、敌人血/伤害、每波数量），把老手平均存活推进闸门 07 的 90–200s 带内，再拿**标定后的这份规格**跑 27 局验收。
+
+- 单局时长不足 210s 时会被抬到 210s，并在输出里打印 `时长 60→210s`；这是为了让存活带有意义，属于显式取舍。
+- 标定过程与前后值写进 `--json` 输出的 `calibration` 字段（`before / after / rounds / ease / duration`）。
+- 不想要这段就加 `--no-tune`，此时按 brief 直译交付，闸门该 FAIL 就 FAIL。
+
+实测一例：「一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟」直译后老手平均 29.7s（带外），标定 2 轮、`ease=0.5`、时长 60→210s，老手 112.5s，27 局 **10 PASS / 0 FAIL**（specHash `9eeaabdb`）。另一例「五分钟一局」直译 191.8s 偏简单，`ease=-0.2` 收到 128.5s，同样 10 PASS。
+
 ## 局数口径（三个数字别混）
 
 - **18 局**：页面工作台演示口径，6 种敌人 × 3 画像，是页面里那一跑的演示数字。

@@ -10,6 +10,7 @@
 - 新增 `.github/`：bug 报告 / 规格诉求两张 issue 模板、PR 模板、Node 18/20 矩阵的 `verify.yml`（CI 文件仅本地准备，未触发任何远端动作）。
 - 重写根 `README.md`：快速开始、仓库结构、验收矩阵、局数口径与覆盖边界；新增 `CONTRIBUTING.md`。
 - 新增 `tools/compile.mjs`：brief / `--preset neon-requiem` → `spec.json` → 单文件 HTML；`--verify` 直接调 runner 跑 27 局并过闸门。HTML 内联同一份 vendor 运行时，rookie 画像下同种子哈希与离线 `runGame` 逐位一致（seed 11/42/77：`b1752574` / `eb2608b7` / `6165a3f8`）。
+- `compile.mjs` 增加难度标定：二分放宽系数（只动数值字段），把老手平均存活推进闸门 07 的 90–200s 带内；单局时长不足 210s 时抬到 210s 并打印；`--no-tune` 可关。验收改为对**标定后的规格文件**跑（`runner.mjs` 新增 `--spec`），不再拿 brief 现编译另一份。
 - 新增 `tools/probe.mjs`：真正解析 `--expect <指标><比较符><数字>`，不认识的表达式非 0 退出；不再出现“参数被静默忽略”。
 - 新增 `tools/perf.mjs`：headless 仿真预算（fps / drawcalls）；浏览器真实帧率统一记 `not_run`，不拿仿真数冒充 GPU 帧率。
 - 新增 `examples/templates/headless-check.mjs`：三模板 × 双种子 6 次无浏览器冒烟，对应页面里那条命令。
