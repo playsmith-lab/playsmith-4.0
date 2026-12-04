@@ -92,6 +92,8 @@ node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/ga
 ## 远端仓库与 CI 状态
 
 - 公开仓库：**https://github.com/playsmith-lab/playsmith-3.0**（Public，默认分支 `main`）
+- 在线预览（GitHub Pages）：**https://playsmith-lab.github.io/playsmith-3.0/** —— 首页给三条入口：直接玩成品、打开工作台、下载 Release。
+- 发行版：**https://github.com/playsmith-lab/playsmith-3.0/releases/tag/v3.0.0** —— 三个 `.skill` 技能包 + 创作手记 docx + 成品单文件 HTML。
 - **CI 未运行**：`.github/workflows/verify.yml` 已在本地仓库中，但首轮上传时 token 缺少 workflow scope，该文件未进远端。因此本 README **不提供任何 CI 通过徽章**，远端也没有可引用的 Actions 运行记录——这一项按 `not_run` 记，不要当通过。
 - 复现口径以本地为准：`node scripts/verify-all.mjs`（7 PASS / 0 FAIL / 0 SKIP，exit 0）。等你自己有 workflow scope 时把该文件提交上去，CI 才会第一次真正跑。
 - 仓库名与技能包名已统一为 `playsmith-3.0`，克隆后目录结构与 `skills/playsmith-3.0/` 一致，可直接放进 Agent 技能目录。

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYSMITH · 玩匠</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#12305c,#05070d 60%);color:#e8f2ff;font:16px/1.7 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+  main{width:min(760px,92vw);padding:48px 0}
+  h1{font-size:44px;letter-spacing:.04em;margin:0 0 8px}
+  p.lead{color:#9fc0e8;margin:0 0 28px}
+  .cards{display:grid;gap:14px}
+  a.card{display:block;padding:18px 20px;border:1px solid rgba(120,180,255,.22);border-radius:14px;background:rgba(20,32,54,.6);color:inherit;text-decoration:none;transition:.15s}
+  a.card:hover{border-color:rgba(120,200,255,.55);background:rgba(30,48,78,.7);transform:translateY(-1px)}
+  .card b{display:block;font-size:17px;margin-bottom:2px}
+  .card span{color:#8fb2d8;font-size:14px}
+  footer{margin-top:26px;color:#5f7796;font-size:13px}
+  code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>PLAYSMITH · 玩匠</h1>
+  <p class="lead">一句话 → 声明式规格 → 多画像试玩 → 闸门 → 单文件游戏。零 npm 依赖，离线可跑。</p>
+  <div class="cards">
+    <a class="card" href="./demo/neon-requiem.html">
+      <b>直接玩成品</b>
+      <span>NEON REQUIEM · 由 compile.mjs 生成的单文件游戏（WASD / 鼠标 / 空格，3 秒不动自动接管）</span>
+    </a>
+    <a class="card" href="./page/index.html">
+      <b>打开工作台</b>
+      <span>page/index.html：规格编辑、试玩、闸门、导出报告，断网可开</span>
+    </a>
+    <a class="card" href="https://github.com/playsmith-lab/playsmith-3.0/releases/tag/v3.0.0">
+      <b>下载 v3.0.0</b>
+      <span>三个 .skill 技能包 + 创作手记 docx + 成品 HTML</span>
+    </a>
+    <a class="card" href="https://github.com/playsmith-lab/playsmith-3.0">
+      <b>源代码仓库</b>
+      <span>391 个文件：技能包、脚本、证据、文档；MIT</span>
+    </a>
+  </div>
+  <footer>复跑验收：<code>npm run verify</code>（7 PASS / 0 FAIL） · <code>node tools/compile.mjs --preset neon-requiem --verify</code>（10 PASS）</footer>
+</main>
+</body>
+</html>
