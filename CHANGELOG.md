@@ -8,6 +8,7 @@
 - 新增 `scripts/verify-all.mjs`：一条命令串跑离线验收（27 局试玩、可复现指纹、塔防闸门、行为探针、状态覆盖、实测台自检、gaze 自检），产物写系统临时目录，跑完清理；任一 FAIL 退 1。
 - 新增 `examples/specs/`：`arena-basic.json`、`arena-hardcore.json`、`tower-defense.json` 三份可对照字段表的规格样例，文件头 `_meta` 写明对应 brief 类型与预期闸门。
 - 新增 `.github/`：bug 报告 / 规格诉求两张 issue 模板、PR 模板、Node 18/20 矩阵的 `verify.yml`（CI 文件仅本地准备，未触发任何远端动作）。
+- CI 真正入库并跑绿：`verify.yml` 提交 `d92ce3c`（同时从 `.gitignore` 移除），Actions run 47267949195 中 `verify (18)` / `verify (20)` 均 success；文档里 `CI not_run` 的口径同步改为实测记录。
 - 重写根 `README.md`：快速开始、仓库结构、验收矩阵、局数口径与覆盖边界；新增 `CONTRIBUTING.md`。
 - 新增 `tools/compile.mjs`：brief / `--preset neon-requiem` → `spec.json` → 单文件 HTML；`--verify` 直接调 runner 跑 27 局并过闸门。HTML 内联同一份 vendor 运行时，rookie 画像下同种子哈希与离线 `runGame` 逐位一致（seed 11/42/77：`b1752574` / `eb2608b7` / `6165a3f8`）。
 - `compile.mjs` 增加难度标定：二分放宽系数（只动数值字段），把老手平均存活推进闸门 07 的 90–200s 带内；单局时长不足 210s 时抬到 210s 并打印；`--no-tune` 可关。验收改为对**标定后的规格文件**跑（`runner.mjs` 新增 `--spec`），不再拿 brief 现编译另一份。

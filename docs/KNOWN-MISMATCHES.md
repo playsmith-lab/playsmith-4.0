@@ -15,7 +15,7 @@
 
 ## 仍然不能算“通过”的
 
-- **CI**：`.github/workflows/verify.yml` 未入库（凭据缺 `workflow` scope），Actions 记 `not_run`。本地 `npm run verify` 7 PASS / 0 FAIL 不能替代远端 CI 记录。
+- **CI**：`.github/workflows/verify.yml` 已于 2026-12-04 入库（提交 `d92ce3c`），Actions run 47267949195 的 Node 18 / 20 两个矩阵均 success。这一项已从 `not_run` 变为有远端记录，其余未跑平台仍按各字段记 `not_run`。
 - **页面内联 10 条判据文本**：尚未同步到 `gates.mjs` 收紧后的阈值，差异见 `evidence/page-parity.md`（VERIFY.md V8，部分一致）。
 - **跨引擎**：Unity / UE / Godot / Three / Phaser 零工程文件，本仓库只交付“规格 → 单文件 HTML”。
 - **真人可玩性**：闸门只证明“不至于没法玩”，不证明“好玩”。

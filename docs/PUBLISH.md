@@ -17,10 +17,11 @@ git push -u origin main
 
 ## CI 的当前口径
 
-`.github/workflows/verify.yml` 在本地存在，但首轮上传时凭据没有 `workflow` scope，GitHub 拒绝接收该文件；为避免整次 push 失败，它已被移出跟踪并写进 `.gitignore`。
+`.github/workflows/verify.yml` 已入库（2026-12-04，授权后提交 `d92ce3c`，同时从 `.gitignore` 移除），远端 Actions 首次真实运行：
 
-- 因此 **CI 记 `not_run`**，README 不放任何"CI 通过"徽章，也不引用 Actions 运行记录。
-- 换一份带 `workflow` 权限的凭据后，把该文件重新 `git add -f` 提交，CI 才会第一次真正跑；跑绿之前不要在任何材料里写"有 CI"。
+- run [47267949195](https://github.com/playsmith-lab/playsmith-3.0/actions/runs/47267949195)：`verify (18)` 与 `verify (20)` 两个矩阵**均 success**，跑的是 `npm run verify`。
+- 本地与远端同一条命令、同一份仓库内容；Android/iOS 等未跑的平台仍按各自字段记 `not_run`，不要拿这条 CI 去替代。
+- 复现口径不变：`node scripts/verify-all.mjs` → 7 PASS / 0 FAIL / 0 SKIP。
 
 ## 没有凭据时怎么让别人复现
 
