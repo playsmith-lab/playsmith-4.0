@@ -324,6 +324,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · PLAYSMITH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%234cc9ff'/%3E%3C/svg%3E">
 <style>
   html,body{margin:0;height:100%;background:#05070d;color:#e8f2ff;font:14px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
