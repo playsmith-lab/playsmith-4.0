@@ -16,7 +16,8 @@
     "probe": "node skills/playsmith-3.0/scripts/behavior-probe.mjs",
     "coverage": "node skills/playsmith-3.0/scripts/behavior-coverage.mjs",
     "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest",
-    "test:physics": "node tools/physics-test.mjs"
+    "test:physics": "node tools/physics-test.mjs",
+    "test": "node tests/run-tests.mjs"
   },
   "dependencies": {},
   "keywords": [
