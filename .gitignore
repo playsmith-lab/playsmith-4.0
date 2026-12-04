@@ -17,3 +17,4 @@ verify-out/
 # 系统 / 编辑器杂项
 .DS_Store
 Thumbs.db
+.github/workflows/verify.yml
