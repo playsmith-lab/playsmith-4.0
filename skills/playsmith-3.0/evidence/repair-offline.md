@@ -1,4 +1,4 @@
-> **口径补记（2026-12-04）**：本文件记录的是 v1 判据（PASS 数不增即回滚）下的历史结果，FINAL `f0deefa2`。当前代码 `lib/repair-loop.mjs:549` 已改为连续分数判据 `after.score > best.score`（score = pass×100 − bandDistance），同一组补丁在现版本会得到不同判定；现版本的复跑结果以 `repair-verdict.md` 为准。本文件只作 v1 对照证据，不再代表当前行为。
+> **口径补记（2026-12-04）**：本文件记录的是 v1 判据（PASS 数不增即回滚）下的历史结果，FINAL `f0deefa2`。当前代码 `lib/repair-loop.mjs:549` 已改为连续分数判据 `after.score > best.score`（score = pass×100 − bandDistance），同一组补丁在现版本会得到不同判定；现版本的复跑结果见 `repair-offline-v2.md`（四轮全 ACCEPTED、FINAL `02829fd5`、07 仍 FAIL）。本文件只作 v1 对照证据，不再代表当前行为。
 # 有界修复闭环 · 离线复跑证据
 
 - 生成时间：2026-12-04T00:06:38+08:00
