@@ -11,7 +11,7 @@
 | V3 | 闸门自检 | `node scripts/gates.mjs --selftest`（同上） | 10 条判据逐条给出结论与阈值 | **通过**：难度带内（老手平均存活 180s，带 90–200s）；TTK/命中率（平均 42.7%，带 30–75%）；1 秒爆发（最大掉血 22，上限 40） | 标准输出 |
 | V4 | 塔防 4 闸门 | `node scripts/gates-td.mjs --template examples/templates/towerline.html`（同上） | 4 PASS | **通过**：`4 PASS / 0 FAIL / 0 SKIP`，TD-01…TD-04 全 PASS | `evidence/td-verdict.md`、`.json` |
 | V5 | 症状卡路由自检 | `python gaze.py --selftest`（`skills/gaze-2.0`） | 5 个故障样本命中预期卡 | **通过**：`自测结果：5/5 通过`（F-01→G-01、F-19→G-02、F-26→G-10、Godot 信号→G-03、贴图未解码→G-04） | 标准输出 |
-| V6 | 品类错配守卫 | `node scripts/gates.mjs --brief "做一个塔防，敌人沿路走"` | exit 2 并拒绝出具 PASS | **通过**：实跑 `[GATES] REJECT 品类错配：塔防 → 俯视角竞技场（没有路径网格与建造位）`，exit 2；换成竞技场 brief 则 exit 0 | 标准输出 / `verdict.md` 的 REJECT 段 |
+| V6 | 品类错配守卫 | `node scripts/gates.mjs --brief "做一个塔防，敌人沿路走"` | exit 2 并拒绝出具 PASS | **通过**：实跑 `[GATES] REJECT 品类错配：塔防 → 俯视角竞技场（没有路径网格与建造位）`，exit 2，报告默认落 `.verify/brief-gate.md`；换成竞技场 brief 则 exit 0 | 标准输出 / `.verify/brief-gate.md` |
 | V7 | 本地小模型在环实测 | `node tools/model-bench.mjs …` | 需要可用的 OpenAI 兼容端点 | **run（2026-12-03）**：qwen2.5-0.5b-instruct-q4_k_m（0.5B / q4_k_m，端点 `127.0.0.1:8082`），N=5：编译成功 **0/5**、闸门零 FAIL 0/0、平均修复 2.00 轮；历史 1.5B 两次真实运行见 `evidence/model-inloop-local-05b.json`、`-15b.json` | `skills/playsmith-3.0/evidence/model-bench-result.json` |
 | V8 | 页面内联判据与脚本一致性 | 人工对照 | 逐条列出差异 | **部分一致**：阈值已在 `scripts/gates.mjs` 收紧；页面内联的 10 条判据文本尚未同步到收紧后的数值，差异清单见 `evidence/page-parity.md` | `evidence/page-parity.md` |
 | V9 | 成品规格 → 单文件 → 闸门 | `node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify`（仓库根） | exit 0，10 PASS，specHash `92938d38` | **通过**：`[GATES] 10 PASS / 0 FAIL / 0 SKIP`；HTML 463.2 KB；exit 0 | `dist/spec.json`、`dist/game.html`、`dist/.verify/verdict.md` |
