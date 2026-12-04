@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 秒验货卡</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #555;
+    --line: #d9d9d9;
+    --bg: #ffffff;
+    --soft: #f4f4f2;
+    --p0: #b3261e;
+    --p1: #8a5a00;
+    --p2: #3d6b35;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+  }
+  .card { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--sub); font-size: 13px; margin: 0 0 18px; }
+  ol.steps { margin: 0 0 18px; padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+  ol.steps b { display: inline-block; min-width: 78px; }
+  .box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .box h2 { font-size: 15px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; }
+  .tag-p0 { color: var(--p0); font-weight: 600; }
+  .tag-p1 { color: var(--p1); font-weight: 600; }
+  .tag-p2 { color: var(--p2); font-weight: 600; }
+  .budget { font-size: 13px; color: var(--sub); }
+  .budget strong { color: var(--ink); }
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { margin: 6px 0; font-size: 13px; }
+  .blank { display: inline-block; min-width: 120px; border-bottom: 1px dashed var(--line); }
+  @media print {
+    body { padding: 0; }
+    .box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>30 秒验货卡</h1>
+  <p class="lead">先像用户一样用一次，再谈检查。不靠长测，不靠贴脸对比。</p>
+
+  <div class="box">
+    <h2>五步走一遍</h2>
+    <ol class="steps">
+      <li><b>OPEN 首屏</b> 有没有东西？能不能看懂？是不是巨大空屏？</li>
+      <li><b>CLICK 主操作</b> 有没有反应？反应对不对？有没有点击穿透？</li>
+      <li><b>MOVE 核心动作</b> 方向、移动、拖拽、输入，跟不跟手？</li>
+      <li><b>SCAN 控制台</b> 只数红色 error，不看 warning，不翻全量日志。</li>
+      <li><b>RESIZE 宽度</b> 缩到 390px，有没有横向滚动、重叠、溢出？</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>签名动作核对</h2>
+    <p style="font-size:13px;margin:0;">回执里那 1 个签名，在成品里指得到一个可见处吗？指不到就是没做。</p>
+  </div>
+
+  <div class="box">
+    <h2>问题分级</h2>
+    <table>
+      <thead>
+        <tr><th>级别</th><th>判定</th><th>处置</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tag-p0">P0 立刻修</td>
+          <td>主流程断、方向反、点不到、签名没出现</td>
+          <td>只重跑那一项检查，马上修</td>
+        </tr>
+        <tr>
+          <td class="tag-p1">P1 时间盒</td>
+          <td>皱眉但有 workaround：弹窗盖住关闭、移动端溢出、一个 error</td>
+          <td>进时间盒，到点就交</td>
+        </tr>
+        <tr>
+          <td class="tag-p2">P2 记缺口</td>
+          <td>只有贴脸才看得出：1px 间距、3% 颜色差、不完美缓动</td>
+          <td>写进已知缺口，不修</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box budget">
+    <strong>时间盒：</strong>小页面 2 分钟　·　3D / 交互页 10 分钟　·　复杂工具 20 分钟。
+    到点就交，不进第二次「我再看一眼」；没做完的写进已知缺口，不偷偷拖。
+  </div>
+
+  <div class="box">
+    <h2>验货结论</h2>
+    <ul class="checks">
+      <li>OPEN <span class="blank"></span>　CLICK <span class="blank"></span>　MOVE <span class="blank"></span>　SCAN <span class="blank"></span>　RESIZE <span class="blank"></span></li>
+      <li>P0：<span class="blank"></span></li>
+      <li>P1：<span class="blank"></span></li>
+      <li>P2 / 已知缺口：<span class="blank"></span></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

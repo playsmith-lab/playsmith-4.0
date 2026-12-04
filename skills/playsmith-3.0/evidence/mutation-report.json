@@ -1,0 +1,3783 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-03T16:16:39.262Z",
+    "skill": "playsmith-3.0",
+    "mother": {
+      "source": "bundled-final",
+      "brief": "(内置 final 规格 · neon-requiem)",
+      "specHash": "92938d38"
+    },
+    "runsPerMutant": 9,
+    "baseSeed": 42,
+    "threshold": 0.5,
+    "gateCli": "scripts/gates.mjs（判据未改）",
+    "captureDefinition": "被拦下 = 至少一条闸门 FAIL；PARTIAL/SKIP 单列，不计入 FAIL 捕获。",
+    "note": "变异施加在编译后规格的运行时值上；数字全部来自本次离线运行，未引用旧证据。"
+  },
+  "baseline": {
+    "id": "BASE",
+    "kind": "baseline",
+    "title": "基线（无变异）",
+    "why": "对照母本，预期 10 项 PASS。",
+    "specHash": "92938d38",
+    "grid": {
+      "personas": [
+        "rookie",
+        "veteran",
+        "chaos"
+      ],
+      "seeds": [
+        11,
+        42,
+        77
+      ],
+      "maxTime": 155
+    },
+    "gates": [
+      {
+        "n": 1,
+        "name": "编译通过",
+        "verdict": "PASS",
+        "evidence": "genre=arena, hash=92938d38"
+      },
+      {
+        "n": 2,
+        "name": "首屏非空",
+        "verdict": "PASS",
+        "evidence": "最短单局 61.27s"
+      },
+      {
+        "n": 3,
+        "name": "控制台无 error",
+        "verdict": "PASS",
+        "evidence": "0/9 局有 error"
+      },
+      {
+        "n": 4,
+        "name": "核心交互可完成",
+        "verdict": "PASS",
+        "evidence": "9/9 局产生击杀"
+      },
+      {
+        "n": 5,
+        "name": "无软锁",
+        "verdict": "PASS",
+        "evidence": "0 局软锁"
+      },
+      {
+        "n": 6,
+        "name": "同种子可复现",
+        "verdict": "PASS",
+        "evidence": "0 组同种子指纹分叉"
+      },
+      {
+        "n": 7,
+        "name": "难度带内",
+        "verdict": "PASS",
+        "evidence": "老手平均存活 133s（带 90–200s）"
+      },
+      {
+        "n": 8,
+        "name": "成长曲线不塌",
+        "verdict": "PASS",
+        "evidence": "按 kills ≥ wave−1 的粗判据"
+      },
+      {
+        "n": 9,
+        "name": "TTK 与命中率达标",
+        "verdict": "PASS",
+        "evidence": "平均命中率 51.9%（带 30–75%）"
+      },
+      {
+        "n": 10,
+        "name": "1 秒爆发公平",
+        "verdict": "PASS",
+        "evidence": "最大 1 秒掉血 27（上限 40）"
+      }
+    ],
+    "summary": {
+      "runs": 9,
+      "aliveKills": 9,
+      "avgAccuracy": 0.5193,
+      "veteranAvgTime": 133,
+      "worstMax1sDamage": 27,
+      "softlockRuns": 0,
+      "errorRuns": 0,
+      "statuses": {
+        "dead": 7,
+        "won": 2
+      },
+      "totalKills": 828,
+      "maxWave": 8
+    },
+    "fingerprint": [
+      "chaos|11|00b70bef",
+      "chaos|42|37645406",
+      "chaos|77|68b508eb",
+      "rookie|11|167c1a0d",
+      "rookie|42|80c22b58",
+      "rookie|77|05997349",
+      "veteran|11|2697ff47",
+      "veteran|42|1d8d7796",
+      "veteran|77|0e2a1d4d"
+    ],
+    "identicalToBaseline": false,
+    "blocked": false,
+    "caughtBy": [],
+    "skipped": [],
+    "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\BASE\\trace.json",
+    "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\BASE\\verdict.md"
+  },
+  "aggregate": {
+    "total": 23,
+    "blockedCount": 12,
+    "survivedCount": 11,
+    "failCaptureRate": 0.5217,
+    "threshold": 0.5,
+    "pass": true,
+    "byGate": {
+      "1": {
+        "name": "编译通过",
+        "caught": []
+      },
+      "2": {
+        "name": "首屏非空",
+        "caught": []
+      },
+      "3": {
+        "name": "控制台无 error",
+        "caught": []
+      },
+      "4": {
+        "name": "核心交互可完成",
+        "caught": [
+          "S02",
+          "S18"
+        ]
+      },
+      "5": {
+        "name": "无软锁",
+        "caught": []
+      },
+      "6": {
+        "name": "同种子可复现",
+        "caught": []
+      },
+      "7": {
+        "name": "难度带内",
+        "caught": [
+          "S01",
+          "S02",
+          "S04",
+          "S09",
+          "S10",
+          "S11",
+          "S16",
+          "S18",
+          "S19",
+          "S20",
+          "R02"
+        ]
+      },
+      "8": {
+        "name": "成长曲线不塌",
+        "caught": [
+          "S02",
+          "S18"
+        ]
+      },
+      "9": {
+        "name": "TTK 与命中率达标",
+        "caught": [
+          "S02",
+          "S03",
+          "S18",
+          "R02"
+        ]
+      },
+      "10": {
+        "name": "1 秒爆发公平",
+        "caught": []
+      }
+    }
+  },
+  "mutants": [
+    {
+      "id": "S01",
+      "kind": "spec",
+      "title": "玩家生命砍半",
+      "why": "player.hp 除以 2，玩家更脆，老手应更早阵亡。",
+      "specHash": "1ebf4d54",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=1ebf4d54"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 44.18s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 75s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 48.4%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4837,
+        "veteranAvgTime": 74.7,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 454,
+        "maxWave": 6
+      },
+      "fingerprint": [
+        "chaos|11|d2d79d37",
+        "chaos|42|6f0b85b6",
+        "chaos|77|64847f25",
+        "rookie|11|c49b0882",
+        "rookie|42|1ccf198b",
+        "rookie|77|f7d5615b",
+        "veteran|11|d61b6b48",
+        "veteran|42|945d52ab",
+        "veteran|77|554fea96"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S01\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S01\\verdict.md"
+    },
+    {
+      "id": "S02",
+      "kind": "spec",
+      "title": "武器伤害归零",
+      "why": "weapon.damage=0，打不死任何敌人，击杀应归零。",
+      "specHash": "a125fe40",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=a125fe40"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 51.92s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "FAIL",
+          "evidence": "0/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 54s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "FAIL",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "FAIL",
+          "evidence": "平均命中率 75.6%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 18（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 0,
+        "avgAccuracy": 0.7564,
+        "veteranAvgTime": 53.9,
+        "worstMax1sDamage": 18,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 0,
+        "maxWave": 4
+      },
+      "fingerprint": [
+        "chaos|11|27640b5c",
+        "chaos|42|f53da92d",
+        "chaos|77|165a43b3",
+        "rookie|11|a95ad4c8",
+        "rookie|42|8e97e323",
+        "rookie|77|f5e46398",
+        "veteran|11|45d1622c",
+        "veteran|42|29f5e43e",
+        "veteran|77|8b05da87"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "04 核心交互可完成",
+        "07 难度带内",
+        "08 成长曲线不塌",
+        "09 TTK 与命中率达标"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S02\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S02\\verdict.md"
+    },
+    {
+      "id": "S03",
+      "kind": "spec",
+      "title": "射速拉到上限施压",
+      "why": "weapon.rate=30 超出常规带，弹道过密、乱枪打鸟，命中率应跌出下限。",
+      "specHash": "3e1bdd21",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=3e1bdd21"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 123.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "FAIL",
+          "evidence": "平均命中率 28.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 17（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.2803,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 17,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 1,
+          "won": 8
+        },
+        "totalKills": 1667,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|5c117ab9",
+        "chaos|42|b17141be",
+        "chaos|77|65f940f7",
+        "rookie|11|a81c54b5",
+        "rookie|42|e558b5f8",
+        "rookie|77|f8b6d917",
+        "veteran|11|2e2629ce",
+        "veteran|42|56431223",
+        "veteran|77|7bb88011"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "09 TTK 与命中率达标"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S03\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S03\\verdict.md"
+    },
+    {
+      "id": "S04",
+      "kind": "spec",
+      "title": "敌人伤害翻倍",
+      "why": "全部敌人接触伤害与远程弹幕伤害 ×2，受压更狠、阵亡更早。",
+      "specHash": "c935dbc9",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=c935dbc9"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 44.18s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 75s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 47.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 30（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4704,
+        "veteranAvgTime": 74.7,
+        "worstMax1sDamage": 30,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 449,
+        "maxWave": 6
+      },
+      "fingerprint": [
+        "chaos|11|6f69a6f2",
+        "chaos|42|6f0b85b6",
+        "chaos|77|cea4f4d8",
+        "rookie|11|865f8f21",
+        "rookie|42|af92d9e5",
+        "rookie|77|a3cf2981",
+        "veteran|11|d61b6b48",
+        "veteran|42|945d52ab",
+        "veteran|77|554fea96"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S04\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S04\\verdict.md"
+    },
+    {
+      "id": "S05",
+      "kind": "spec",
+      "title": "每波敌人砍到 1 只",
+      "why": "waves[].count=1，场上几乎没怪，交互负载与击杀结构被抽空。",
+      "specHash": "b1589047",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=b1589047"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 150s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 30.5%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 6（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.3052,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 6,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "won": 9
+        },
+        "totalKills": 90,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|430804a4",
+        "chaos|42|764b89ea",
+        "chaos|77|c3aba955",
+        "rookie|11|3e2742bc",
+        "rookie|42|c30fe169",
+        "rookie|77|f624a50a",
+        "veteran|11|6f8c219f",
+        "veteran|42|934fd4fc",
+        "veteran|77|573c26c6"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S05\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S05\\verdict.md"
+    },
+    {
+      "id": "S06",
+      "kind": "spec",
+      "title": "首领血量拉到 6000",
+      "why": "warden.hp=6000，首领不可击杀；若常规局根本熬不到首领，该改动不可观察。",
+      "specHash": "30d7b4b1",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=30d7b4b1"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|00b70bef",
+        "chaos|42|37645406",
+        "chaos|77|68b508eb",
+        "rookie|11|167c1a0d",
+        "rookie|42|80c22b58",
+        "rookie|77|05997349",
+        "veteran|11|2697ff47",
+        "veteran|42|1d8d7796",
+        "veteran|77|0e2a1d4d"
+      ],
+      "identicalToBaseline": true,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S06\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S06\\verdict.md"
+    },
+    {
+      "id": "S07",
+      "kind": "spec",
+      "title": "脱战回复拉满",
+      "why": "economy.heal=1（回复比例拉满），玩家几乎不死；属让游戏更简单的方向。",
+      "specHash": "882b74ab",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=882b74ab"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|00b70bef",
+        "chaos|42|37645406",
+        "chaos|77|68b508eb",
+        "rookie|11|167c1a0d",
+        "rookie|42|80c22b58",
+        "rookie|77|05997349",
+        "veteran|11|2697ff47",
+        "veteran|42|1d8d7796",
+        "veteran|77|0e2a1d4d"
+      ],
+      "identicalToBaseline": true,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S07\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S07\\verdict.md"
+    },
+    {
+      "id": "S08",
+      "kind": "spec",
+      "title": "出怪间隔拉到 2 秒",
+      "why": "waves[].gap=2，场面变稀，节奏与击杀密度被拉低。",
+      "specHash": "160ce55a",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=160ce55a"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 69.75s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 40.5%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4048,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 900,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|65d52d31",
+        "chaos|42|8c6c9ce9",
+        "chaos|77|5a95d10b",
+        "rookie|11|1eb5522b",
+        "rookie|42|9db687fa",
+        "rookie|77|520106dc",
+        "veteran|11|63fffade",
+        "veteran|42|66d2bf8f",
+        "veteran|77|0cc2218b"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S08\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S08\\verdict.md"
+    },
+    {
+      "id": "S09",
+      "kind": "spec",
+      "title": "敌人血量翻倍",
+      "why": "全部敌人 hp ×2，打不动，TTK 拉长、命中率结构变形。",
+      "specHash": "e26814c0",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=e26814c0"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 47.02s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 70s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 72.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.7202,
+        "veteranAvgTime": 70.5,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 266,
+        "maxWave": 5
+      },
+      "fingerprint": [
+        "chaos|11|f379d897",
+        "chaos|42|66b8fbaa",
+        "chaos|77|df241e42",
+        "rookie|11|f3476932",
+        "rookie|42|2ef3e883",
+        "rookie|77|0124154f",
+        "veteran|11|d9db4ac1",
+        "veteran|42|52a9c733",
+        "veteran|77|41f656fe"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S09\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S09\\verdict.md"
+    },
+    {
+      "id": "S10",
+      "kind": "spec",
+      "title": "玩家移速归零",
+      "why": "player.speed=0，无法走位躲弹，原地挨打。",
+      "specHash": "0b463ae5",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=0b463ae5"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 48.92s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 79s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 48.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4809,
+        "veteranAvgTime": 78.5,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 459,
+        "maxWave": 5
+      },
+      "fingerprint": [
+        "chaos|11|eb757c52",
+        "chaos|42|58de4f36",
+        "chaos|77|9bdac2fd",
+        "rookie|11|ae1a738e",
+        "rookie|42|686ec9ad",
+        "rookie|77|7a1a3b9f",
+        "veteran|11|c3ec6447",
+        "veteran|42|f20f2b05",
+        "veteran|77|f80dd0ac"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S10\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S10\\verdict.md"
+    },
+    {
+      "id": "S11",
+      "kind": "spec",
+      "title": "弹道散布拉满",
+      "why": "weapon.spread=45，子弹满天飞，命中率应下降。",
+      "specHash": "976a4dcf",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=976a4dcf"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 56.93s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 84s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 48.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 22（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4802,
+        "veteranAvgTime": 83.8,
+        "worstMax1sDamage": 22,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 459,
+        "maxWave": 5
+      },
+      "fingerprint": [
+        "chaos|11|cc99b0b4",
+        "chaos|42|c768948f",
+        "chaos|77|53c4bfe8",
+        "rookie|11|ddc3813c",
+        "rookie|42|6ddddcbd",
+        "rookie|77|602442c5",
+        "veteran|11|514faa0f",
+        "veteran|42|b1c1d4f9",
+        "veteran|77|3804f314"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S11\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S11\\verdict.md"
+    },
+    {
+      "id": "S12",
+      "kind": "spec",
+      "title": "受击无敌时间归零",
+      "why": "player.iframe=0，同帧连续吃伤害，瞬时掉血应抬高。",
+      "specHash": "b4ec1ef9",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=b4ec1ef9"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 43.17s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 128s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 45.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 38（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4514,
+        "veteranAvgTime": 128.1,
+        "worstMax1sDamage": 38,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 655,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|cbeb8ccb",
+        "chaos|42|e1e36bd9",
+        "chaos|77|5bd9967a",
+        "rookie|11|35ac65ea",
+        "rookie|42|841ad653",
+        "rookie|77|efb53ed3",
+        "veteran|11|11f3570f",
+        "veteran|42|f4525d15",
+        "veteran|77|9dd00a29"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S12\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S12\\verdict.md"
+    },
+    {
+      "id": "S13",
+      "kind": "spec",
+      "title": "掉落率归零",
+      "why": "economy.drop=0，不掉经验/回复，成长曲线应走平。",
+      "specHash": "e9945050",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=e9945050"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|00b70bef",
+        "chaos|42|37645406",
+        "chaos|77|68b508eb",
+        "rookie|11|167c1a0d",
+        "rookie|42|80c22b58",
+        "rookie|77|05997349",
+        "veteran|11|2697ff47",
+        "veteran|42|1d8d7796",
+        "veteran|77|0e2a1d4d"
+      ],
+      "identicalToBaseline": true,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S13\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S13\\verdict.md"
+    },
+    {
+      "id": "S14",
+      "kind": "spec",
+      "title": "拾取半径归零",
+      "why": "economy.magnet=0，经验球拾不起来，经济成长断掉。",
+      "specHash": "23355716",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=23355716"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 55.32s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 139s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 57.8%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 21（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5776,
+        "veteranAvgTime": 139.3,
+        "worstMax1sDamage": 21,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 778,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|7804ecbd",
+        "chaos|42|991c248e",
+        "chaos|77|361b801f",
+        "rookie|11|ff6c182a",
+        "rookie|42|b4a2e5f8",
+        "rookie|77|386034a9",
+        "veteran|11|2aa12cc4",
+        "veteran|42|9c4b2f11",
+        "veteran|77|77fc3b3c"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S14\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S14\\verdict.md"
+    },
+    {
+      "id": "S15",
+      "kind": "spec",
+      "title": "护甲拉满",
+      "why": "player.armor=999，几乎不掉血；属让游戏更简单的方向（难度只压下限的盲区）。",
+      "specHash": "a0386e67",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=a0386e67"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 150s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 60.2%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 2（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.6017,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 2,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "won": 9
+        },
+        "totalKills": 1382,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|46e496b9",
+        "chaos|42|861dc6e9",
+        "chaos|77|53cde507",
+        "rookie|11|9f31e9e3",
+        "rookie|42|f4b866d3",
+        "rookie|77|e758702a",
+        "veteran|11|63a4dbae",
+        "veteran|42|a54d1be2",
+        "veteran|77|34dd51a7"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S15\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S15\\verdict.md"
+    },
+    {
+      "id": "S16",
+      "kind": "spec",
+      "title": "每波敌人数量翻倍",
+      "why": "waves[].count ×2，场面拥挤，受压与瞬时压力上升。",
+      "specHash": "c8cbc682",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=c8cbc682"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 44.07s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 73s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 66.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 21（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.6614,
+        "veteranAvgTime": 73.2,
+        "worstMax1sDamage": 21,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 543,
+        "maxWave": 5
+      },
+      "fingerprint": [
+        "chaos|11|2b5b26d1",
+        "chaos|42|08845635",
+        "chaos|77|8173b2de",
+        "rookie|11|e2319adc",
+        "rookie|42|571e934d",
+        "rookie|77|a3711250",
+        "veteran|11|24245936",
+        "veteran|42|4bd16b07",
+        "veteran|77|2097c879"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S16\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S16\\verdict.md"
+    },
+    {
+      "id": "S17",
+      "kind": "spec",
+      "title": "敌人移速翻倍",
+      "why": "全部敌人 speed ×2，贴近更快，走位压力上升。",
+      "specHash": "07dd4d97",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=07dd4d97"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 66.55s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 54.2%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5423,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 947,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|11|3a0c51c7",
+        "chaos|42|9d644eed",
+        "chaos|77|dd1cef47",
+        "rookie|11|cd01eab2",
+        "rookie|42|64b640b4",
+        "rookie|77|b5078222",
+        "veteran|11|01ee27ca",
+        "veteran|42|5b2971bb",
+        "veteran|77|ee673932"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S17\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S17\\verdict.md"
+    },
+    {
+      "id": "S18",
+      "kind": "spec",
+      "title": "弹道寿命归零",
+      "why": "weapon.life=0，子弹出膛即消失，击杀应归零。",
+      "specHash": "3a4ed745",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=3a4ed745"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 51.92s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "FAIL",
+          "evidence": "0/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 54s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "FAIL",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "FAIL",
+          "evidence": "平均命中率 0.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 18（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 0,
+        "avgAccuracy": 0,
+        "veteranAvgTime": 53.9,
+        "worstMax1sDamage": 18,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 0,
+        "maxWave": 4
+      },
+      "fingerprint": [
+        "chaos|11|eae2836c",
+        "chaos|42|f53da92d",
+        "chaos|77|165a43b3",
+        "rookie|11|a95ad4c8",
+        "rookie|42|8e97e323",
+        "rookie|77|5cd542ec",
+        "veteran|11|45d1622c",
+        "veteran|42|29f5e43e",
+        "veteran|77|d7d30200"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "04 核心交互可完成",
+        "07 难度带内",
+        "08 成长曲线不塌",
+        "09 TTK 与命中率达标"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S18\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S18\\verdict.md"
+    },
+    {
+      "id": "S19",
+      "kind": "spec",
+      "title": "玩家生命压到 1",
+      "why": "player.hp=1，一碰就死，存活时间应塌到极低。",
+      "specHash": "f8feea38",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=f8feea38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 12.03s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 16s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 39.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 15（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.391,
+        "veteranAvgTime": 15.8,
+        "worstMax1sDamage": 15,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 104,
+        "maxWave": 3
+      },
+      "fingerprint": [
+        "chaos|11|c2c67153",
+        "chaos|42|8ad37fcb",
+        "chaos|77|cac3e58d",
+        "rookie|11|152d2fbf",
+        "rookie|42|c9fc3eee",
+        "rookie|77|42bcc7f8",
+        "veteran|11|b2d8f82f",
+        "veteran|42|d55ea5a9",
+        "veteran|77|beea2cc3"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S19\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S19\\verdict.md"
+    },
+    {
+      "id": "S20",
+      "kind": "spec",
+      "title": "单局时长砍到 20 秒",
+      "why": "meta.duration=20，对局被压缩，老手存活与波次结构落在带外。",
+      "specHash": "e5096502",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 25
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=e5096502"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 20s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 20s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 37.6%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 12（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.3756,
+        "veteranAvgTime": 20,
+        "worstMax1sDamage": 12,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "won": 9
+        },
+        "totalKills": 97,
+        "maxWave": 2
+      },
+      "fingerprint": [
+        "chaos|11|650d8cec",
+        "chaos|42|4b2874b9",
+        "chaos|77|161563b3",
+        "rookie|11|93338318",
+        "rookie|42|832cd9f4",
+        "rookie|77|3cba48d1",
+        "veteran|11|202995eb",
+        "veteran|42|064bfa01",
+        "veteran|77|a563d5ed"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S20\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\S20\\verdict.md"
+    },
+    {
+      "id": "R01",
+      "kind": "run",
+      "title": "全部种子固定为同一颗",
+      "why": "网格里同画像同种子重复出现，压测闸门 06 的复现指纹比对；运行时仍确定性时指纹应一致。",
+      "specHash": "92938d38",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          42,
+          42,
+          42
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=92938d38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 53.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 21（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.531,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 21,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 882,
+        "maxWave": 8
+      },
+      "fingerprint": [
+        "chaos|42|37645406",
+        "chaos|42|37645406",
+        "chaos|42|37645406",
+        "rookie|42|80c22b58",
+        "rookie|42|80c22b58",
+        "rookie|42|80c22b58",
+        "veteran|42|1d8d7796",
+        "veteran|42|1d8d7796",
+        "veteran|42|1d8d7796"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R01\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R01\\verdict.md"
+    },
+    {
+      "id": "R02",
+      "kind": "run",
+      "title": "单局上限拉到 2 秒",
+      "why": "maxTime=2，对局被提前截断，交互未展开、数据不完整。",
+      "specHash": "92938d38",
+      "grid": {
+        "personas": [
+          "rookie",
+          "veteran",
+          "chaos"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 2
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=92938d38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 2.02s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PARTIAL",
+          "evidence": "3/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 2s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "FAIL",
+          "evidence": "平均命中率 22.0%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 0（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 3,
+        "avgAccuracy": 0.22,
+        "veteranAvgTime": 2,
+        "worstMax1sDamage": 0,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "running": 9
+        },
+        "totalKills": 3,
+        "maxWave": 1
+      },
+      "fingerprint": [
+        "chaos|11|2b8d84a7",
+        "chaos|42|a5c868cd",
+        "chaos|77|50ef87a4",
+        "rookie|11|7d986638",
+        "rookie|42|c97a9c61",
+        "rookie|77|f64676a7",
+        "veteran|11|def874eb",
+        "veteran|42|8c83a6ad",
+        "veteran|77|62589668"
+      ],
+      "identicalToBaseline": false,
+      "blocked": true,
+      "caughtBy": [
+        "07 难度带内",
+        "09 TTK 与命中率达标"
+      ],
+      "skipped": [],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R02\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R02\\verdict.md"
+    },
+    {
+      "id": "R03",
+      "kind": "run",
+      "title": "三画像喂同一画像",
+      "why": "三个槽位都喂 rookie，画像间行为差异消失；闸门 07 取不到老手样本。",
+      "specHash": "92938d38",
+      "grid": {
+        "personas": [
+          "rookie",
+          "rookie",
+          "rookie"
+        ],
+        "seeds": [
+          11,
+          42,
+          77
+        ],
+        "maxTime": 155
+      },
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=92938d38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "SKIP",
+          "evidence": "没有老手画像的 time"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 52.4%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5243,
+        "veteranAvgTime": null,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 342,
+        "maxWave": 5
+      },
+      "fingerprint": [
+        "rookie|11|167c1a0d",
+        "rookie|11|167c1a0d",
+        "rookie|11|167c1a0d",
+        "rookie|42|80c22b58",
+        "rookie|42|80c22b58",
+        "rookie|42|80c22b58",
+        "rookie|77|05997349",
+        "rookie|77|05997349",
+        "rookie|77|05997349"
+      ],
+      "identicalToBaseline": false,
+      "blocked": false,
+      "caughtBy": [],
+      "skipped": [
+        "07 难度带内"
+      ],
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R03\\trace.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\evidence\\.mutant-traces\\R03\\verdict.md"
+    }
+  ],
+  "survivors": [
+    {
+      "id": "S05",
+      "title": "每波敌人砍到 1 只",
+      "why": "waves[].count=1，场上几乎没怪，交互负载与击杀结构被抽空。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.3052,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 6,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "won": 9
+        },
+        "totalKills": 90,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "敌人数量被抽空后仍有零星击杀（总击杀 90），命中率 30.5% 贴着下限但未破带；现有闸门没有「敌人密度/波次饱满度」的独立判据，属覆盖盲区。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=b1589047"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 150s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 30.5%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 6（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "首领血量拉到 6000",
+      "why": "warden.hp=6000，首领不可击杀；若常规局根本熬不到首领，该改动不可观察。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "identicalToBaseline": true,
+      "note": "逐局指纹与基线完全一致：warden 在这批常规局里要么未出场、要么改动未参与结算，血量 6000 没有传导到模拟循环；闸门无证据可判。要验首领强度需补能打到首领的长局样本。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=30d7b4b1"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "脱战回复拉满",
+      "why": "economy.heal=1（回复比例拉满），玩家几乎不死；属让游戏更简单的方向。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "identicalToBaseline": true,
+      "note": "逐局指纹与基线完全一致：heal=1 在当前离线运行时的模拟循环里没有产生可观察效果（字段疑似未接线或走别名），不是闸门放跑；要验回复参数需先确认运行时真的读了该字段。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=882b74ab"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "出怪间隔拉到 2 秒",
+      "why": "waves[].gap=2，场面变稀，节奏与击杀密度被拉低。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4048,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 900,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "出怪变稀后命中率 40.5% 仍在带内、老手存活打满 150s；现有闸门不考核场面密度与节奏，属覆盖盲区。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=160ce55a"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 69.75s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 40.5%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "受击无敌时间归零",
+      "why": "player.iframe=0，同帧连续吃伤害，瞬时掉血应抬高。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.4514,
+        "veteranAvgTime": 128.1,
+        "worstMax1sDamage": 38,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 655,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "无敌时间归零后最大 1 秒掉血 38，贴近但未超 40 上限；老手局打满 150s，1 秒爆发判据未被触发，属压力幅度盲区。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=b4ec1ef9"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 43.17s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 128s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 45.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 38（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "掉落率归零",
+      "why": "economy.drop=0，不掉经验/回复，成长曲线应走平。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5193,
+        "veteranAvgTime": 133,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 828,
+        "maxWave": 8
+      },
+      "identicalToBaseline": true,
+      "note": "逐局指纹与基线完全一致：drop=0 本轮未传导到经验/回复产出；成长曲线判据（kills ≥ wave−1）也不考核经济断供幅度。属运行时接线 + 判据粒度双重盲区。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=e9945050"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 133s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 51.9%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "拾取半径归零",
+      "why": "economy.magnet=0，经验球拾不起来，经济成长断掉。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5776,
+        "veteranAvgTime": 139.3,
+        "worstMax1sDamage": 21,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 7,
+          "won": 2
+        },
+        "totalKills": 778,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "指纹与基线不同（总击杀 778 vs 828，老手 139.3s），但仍全部落在各带内；magnet=0 的损失被 AI 走位弥补，现有闸门不读经验球拾取与等级曲线，判据不够敏感。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=23355716"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 55.32s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 139s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 57.8%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 21（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "护甲拉满",
+      "why": "player.armor=999，几乎不掉血；属让游戏更简单的方向（难度只压下限的盲区）。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.6017,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 2,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "won": 9
+        },
+        "totalKills": 1382,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "护甲拉满是把游戏变简单（9 局全 won，最大 1 秒掉血 2）；难度带只压下限不压上限，按 references/gates.md 已声明盲区放过。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=a0386e67"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 150s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 60.2%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 2（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "敌人移速翻倍",
+      "why": "全部敌人 speed ×2，贴近更快，走位压力上升。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5423,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 947,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "敌人提速后接触压力在样本内未突破任何带（老手仍打满 150s）；现有判据不测敌人移速相对玩家走位的富余度。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=07dd4d97"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 66.55s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 54.2%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "全部种子固定为同一颗",
+      "why": "网格里同画像同种子重复出现，压测闸门 06 的复现指纹比对；运行时仍确定性时指纹应一致。",
+      "skipped": [],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.531,
+        "veteranAvgTime": 150,
+        "worstMax1sDamage": 21,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 6,
+          "won": 3
+        },
+        "totalKills": 882,
+        "maxWave": 8
+      },
+      "identicalToBaseline": false,
+      "note": "同画像同种子重复出现，指纹逐组一致——运行时确定性成立，闸门 06 无事可判；只有出现指纹分叉时它才会 FAIL。本变异用于压测复现性链路通畅。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=92938d38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "PASS",
+          "evidence": "老手平均存活 150s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 53.1%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 21（上限 40）"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "三画像喂同一画像",
+      "why": "三个槽位都喂 rookie，画像间行为差异消失；闸门 07 取不到老手样本。",
+      "skipped": [
+        "07 难度带内"
+      ],
+      "summary": {
+        "runs": 9,
+        "aliveKills": 9,
+        "avgAccuracy": 0.5243,
+        "veteranAvgTime": null,
+        "worstMax1sDamage": 27,
+        "softlockRuns": 0,
+        "errorRuns": 0,
+        "statuses": {
+          "dead": 9
+        },
+        "totalKills": 342,
+        "maxWave": 5
+      },
+      "identicalToBaseline": false,
+      "note": "三画像喂成同一个，行为轨迹确实雷同；但闸门口径不直接比对画像差异，07 因缺老手样本 SKIP（证据不足），09 只看命中率带。画像多样性需另补轨迹离散度判据。",
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=92938d38"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 61.27s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "SKIP",
+          "evidence": "没有老手画像的 time"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 52.4%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 27（上限 40）"
+        }
+      ]
+    }
+  ]
+}

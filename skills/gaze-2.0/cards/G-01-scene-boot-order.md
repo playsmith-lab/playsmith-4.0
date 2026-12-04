@@ -15,3 +15,10 @@ node tools/probe.mjs --expect entities>0
 - **来源**：页面原有（F-01 删掉一行 `physics.start()`；CASE 01 白屏）。
 
 - **索引**：卡号 `G-01`；技能卡 `phaser-scene-boot-order`；首读通道 look / listen / probe；来源 页面原有（F-01 / CASE 01）。
+
+## 别误判成
+
+- G-46（关卡数据空先查 entities 与生成条件）
+- G-04（贴图黑块是材质失败，场景实体在）
+
+- **关键词**：白屏、黑屏、场景没起来、实体数 0、初始化顺序、scene boot、undefined add、scene init、empty scene

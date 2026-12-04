@@ -15,7 +15,8 @@
     "td": "node skills/playsmith-3.0/scripts/gates-td.mjs --template skills/playsmith-3.0/examples/templates/towerline.html",
     "probe": "node skills/playsmith-3.0/scripts/behavior-probe.mjs",
     "coverage": "node skills/playsmith-3.0/scripts/behavior-coverage.mjs",
-    "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest"
+    "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest",
+    "test:physics": "node tools/physics-test.mjs"
   },
   "dependencies": {},
   "keywords": [

@@ -1,12 +1,12 @@
 {
   "schema": "playsmith.model-bench/1",
-  "generatedAt": "2026-12-03T15:58:05.400Z",
+  "generatedAt": "2026-12-03T16:17:03.989Z",
   "machine": {
     "platform": "win32",
     "node": "v22.23.2",
     "gpu": {
       "present": true,
-      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 1937 MiB, 617.42"
+      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 2803 MiB, 617.42"
     },
     "python": {
       "version": "Python 3.13.18",
@@ -14,7 +14,7 @@
     }
   },
   "probe": {
-    "checkedAt": "2026-12-03T15:58:04.709Z",
+    "checkedAt": "2026-12-03T16:17:03.697Z",
     "platform": "win32",
     "node": "v22.23.2",
     "ports": [
@@ -33,7 +33,7 @@
     ],
     "gpu": {
       "present": true,
-      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 1937 MiB, 617.42"
+      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 2803 MiB, 617.42"
     },
     "python": {
       "version": "Python 3.13.18",

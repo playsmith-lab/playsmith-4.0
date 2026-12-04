@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "note": "重装机甲风竞技场：高生命、慢速、三发散射，正面接敌；用来验证高 hp / 低移速 / 多弹道参数组合。",
+    "briefClass": "近身重装生存：敌人血中等、冲锋型压阵，两分钟一局。",
+    "scope": "arena 品类；走 scripts/gates.mjs 十条闸门 + gates-audit.mjs 审计层。"
+  },
+  "specVersion": "1.0",
+  "meta": {
+    "id": "bruiser-ironwall",
+    "title": "IRON WALL",
+    "cn": "铁壁重装",
+    "genre": "arena",
+    "tagline": "慢一点，但站得住。",
+    "author": "PLAYSMITH",
+    "seed": 7,
+    "duration": 120,
+    "winOnBoss": false,
+    "difficulty": "standard",
+    "palette": "neon",
+    "power": 0.55
+  },
+  "player": {
+    "hp": 110,
+    "speed": 240,
+    "radius": 15,
+    "iframe": 0.6,
+    "armor": 2,
+    "weapon": { "name": "SCATTER", "damage": 7, "rate": 6, "speed": 860, "spread": 7, "count": 3, "pierce": 0, "life": 0.8 }
+  },
+  "enemies": {
+    "drone": { "hp": 28, "speed": 132, "radius": 12, "dmg": 10, "xp": 1 },
+    "charger": { "hp": 72, "speed": 92, "radius": 17, "dmg": 26, "xp": 3, "charge": { "range": 360, "windup": 0.55, "speed": 720, "time": 0.34 } },
+    "weaver": { "hp": 42, "speed": 94, "radius": 14, "dmg": 9, "xp": 2, "fire": { "rate": 2.0, "speed": 300, "dmg": 7, "count": 2, "spread": 16 } }
+  },
+  "economy": { "drop": 0.5, "magnet": 110, "heal": 0.06 },
+  "juice": { "shake": 1, "hitstop": 1, "bloom": 0.8 },
+  "waves": [
+    { "at": 0, "count": 6, "types": ["drone"], "hp": 0.9, "speed": 0.9, "gap": 0.8 },
+    { "at": 18, "count": 9, "types": ["drone", "charger"], "hp": 1, "speed": 1, "gap": 0.5 },
+    { "at": 38, "count": 12, "types": ["drone", "weaver"], "hp": 1.05, "speed": 1.02, "gap": 0.4 },
+    { "at": 60, "count": 14, "types": ["charger", "weaver"], "hp": 1.14, "speed": 1.05, "gap": 0.34 },
+    { "at": 84, "count": 13, "types": ["drone", "charger", "weaver"], "hp": 1.22, "speed": 1.08, "gap": 0.3 }
+  ]
+}

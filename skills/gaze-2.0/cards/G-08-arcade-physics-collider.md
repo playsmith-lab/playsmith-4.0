@@ -9,3 +9,10 @@
 - **来源**：页面推导（F-19 同一根因的另一表现：碰撞体比贴图小一半）。
 
 - **索引**：卡号 `G-08`；技能卡 `arcade-physics`；首读通道 listen / probe；来源 页面推导（F-19 同一根因表现）。
+
+## 别误判成
+
+- G-02（插件未挂载会有 collider 报错，本卡插件在）
+- G-31（触发器回调没走，先分阻挡与触发）
+
+- **关键词**：穿墙、碰撞体太小、overlap 为零、碰撞不触发、collider mismatch、wall pass、physics collider、碰撞错位

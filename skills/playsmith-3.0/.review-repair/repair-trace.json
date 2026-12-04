@@ -1,0 +1,612 @@
+{
+  "schema": "playsmith.repair-loop/1",
+  "brief": "做一个一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟",
+  "baseSeed": 42,
+  "runsTarget": 9,
+  "seeds": [
+    11,
+    42,
+    77
+  ],
+  "baseline": {
+    "specHash": "f0deefa2",
+    "pass": 9,
+    "fail": 1,
+    "skip": 0,
+    "avgVet": 30.30666666666666,
+    "bandDistance": 29.69333333333334,
+    "score": 870.3066666666666,
+    "runs": 9,
+    "gates": [
+      {
+        "n": 1,
+        "name": "编译通过",
+        "verdict": "PASS",
+        "evidence": "genre=arena, hash=f0deefa2"
+      },
+      {
+        "n": 2,
+        "name": "首屏非空",
+        "verdict": "PASS",
+        "evidence": "最短单局 22.18s"
+      },
+      {
+        "n": 3,
+        "name": "控制台无 error",
+        "verdict": "PASS",
+        "evidence": "0/9 局有 error"
+      },
+      {
+        "n": 4,
+        "name": "核心交互可完成",
+        "verdict": "PASS",
+        "evidence": "9/9 局产生击杀"
+      },
+      {
+        "n": 5,
+        "name": "无软锁",
+        "verdict": "PASS",
+        "evidence": "0 局软锁"
+      },
+      {
+        "n": 6,
+        "name": "同种子可复现",
+        "verdict": "PASS",
+        "evidence": "0 组同种子指纹分叉"
+      },
+      {
+        "n": 7,
+        "name": "难度带内",
+        "verdict": "FAIL",
+        "evidence": "老手平均存活 30s（带 90–200s）"
+      },
+      {
+        "n": 8,
+        "name": "成长曲线不塌",
+        "verdict": "PASS",
+        "evidence": "按 kills ≥ wave−1 的粗判据"
+      },
+      {
+        "n": 9,
+        "name": "TTK 与命中率达标",
+        "verdict": "PASS",
+        "evidence": "平均命中率 51.7%（带 30–75%）"
+      },
+      {
+        "n": 10,
+        "name": "1 秒爆发公平",
+        "verdict": "PASS",
+        "evidence": "最大 1 秒掉血 20（上限 40）"
+      }
+    ],
+    "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-trace-R0.json",
+    "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-verdict-R0.md"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "gate": 7,
+      "gateName": "难度带内",
+      "assumption": "老手血条偏薄，前期接触伤害就把血线压穿；抬高玩家血量上限，争取活到波次展开。",
+      "family": "survival-hp",
+      "changes": [
+        {
+          "path": "player.hp",
+          "before": 70,
+          "after": 91,
+          "note": "血量 ×1.30"
+        }
+      ],
+      "beforeHash": "f0deefa2",
+      "afterHash": "f15311a4",
+      "before": {
+        "pass": 9,
+        "avgVet": 30.30666666666666,
+        "bandDistance": 29.69333333333334,
+        "score": 870.3066666666666,
+        "fail": 1
+      },
+      "after": {
+        "pass": 9,
+        "avgVet": 35.03333333333333,
+        "bandDistance": 24.96666666666667,
+        "score": 875.0333333333333,
+        "fail": 1
+      },
+      "failGatesBefore": [
+        7
+      ],
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=f15311a4"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 25.93s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 35s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 56.2%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 20（上限 40）"
+        }
+      ],
+      "status": "ACCEPTED",
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-trace-R1.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-verdict-R1.md",
+      "note": "连续分数上升，保留补丁。"
+    },
+    {
+      "round": 2,
+      "gate": 7,
+      "gateName": "难度带内",
+      "assumption": "敌人接触/弹幕单发伤害过高，掉血速度超过回复与走位空间；统一下调敌人输出（×0.80）。",
+      "family": "survival-enemy-dmg",
+      "changes": [
+        {
+          "path": "enemies.drone.dmg",
+          "before": 12,
+          "after": 10,
+          "note": "接触伤害 ×0.80"
+        },
+        {
+          "path": "enemies.weaver.dmg",
+          "before": 10,
+          "after": 8,
+          "note": "接触伤害 ×0.80"
+        },
+        {
+          "path": "enemies.weaver.fire.dmg",
+          "before": 8,
+          "after": 6,
+          "note": "弹幕伤害 ×0.80"
+        },
+        {
+          "path": "enemies.charger.dmg",
+          "before": 20,
+          "after": 16,
+          "note": "接触伤害 ×0.80"
+        },
+        {
+          "path": "enemies.splitter.dmg",
+          "before": 14,
+          "after": 11,
+          "note": "接触伤害 ×0.80"
+        },
+        {
+          "path": "enemies.mite.dmg",
+          "before": 6,
+          "after": 5,
+          "note": "接触伤害 ×0.80"
+        },
+        {
+          "path": "enemies.warden.dmg",
+          "before": 24,
+          "after": 19,
+          "note": "接触伤害 ×0.80"
+        }
+      ],
+      "beforeHash": "f15311a4",
+      "afterHash": "336a1662",
+      "before": {
+        "pass": 9,
+        "avgVet": 35.03333333333333,
+        "bandDistance": 24.96666666666667,
+        "score": 875.0333333333333,
+        "fail": 1
+      },
+      "after": {
+        "pass": 9,
+        "avgVet": 42.12,
+        "bandDistance": 17.880000000000003,
+        "score": 882.12,
+        "fail": 1
+      },
+      "failGatesBefore": [
+        7
+      ],
+      "gates": [
+        {
+          "n": 1,
+          "name": "编译通过",
+          "verdict": "PASS",
+          "evidence": "genre=arena, hash=336a1662"
+        },
+        {
+          "n": 2,
+          "name": "首屏非空",
+          "verdict": "PASS",
+          "evidence": "最短单局 31.85s"
+        },
+        {
+          "n": 3,
+          "name": "控制台无 error",
+          "verdict": "PASS",
+          "evidence": "0/9 局有 error"
+        },
+        {
+          "n": 4,
+          "name": "核心交互可完成",
+          "verdict": "PASS",
+          "evidence": "9/9 局产生击杀"
+        },
+        {
+          "n": 5,
+          "name": "无软锁",
+          "verdict": "PASS",
+          "evidence": "0 局软锁"
+        },
+        {
+          "n": 6,
+          "name": "同种子可复现",
+          "verdict": "PASS",
+          "evidence": "0 组同种子指纹分叉"
+        },
+        {
+          "n": 7,
+          "name": "难度带内",
+          "verdict": "FAIL",
+          "evidence": "老手平均存活 42s（带 90–200s）"
+        },
+        {
+          "n": 8,
+          "name": "成长曲线不塌",
+          "verdict": "PASS",
+          "evidence": "按 kills ≥ wave−1 的粗判据"
+        },
+        {
+          "n": 9,
+          "name": "TTK 与命中率达标",
+          "verdict": "PASS",
+          "evidence": "平均命中率 61.4%（带 30–75%）"
+        },
+        {
+          "n": 10,
+          "name": "1 秒爆发公平",
+          "verdict": "PASS",
+          "evidence": "最大 1 秒掉血 16（上限 40）"
+        }
+      ],
+      "status": "ACCEPTED",
+      "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-trace-R2.json",
+      "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-verdict-R2.md",
+      "note": "连续分数上升，保留补丁。"
+    }
+  ],
+  "final": {
+    "specHash": "336a1662",
+    "pass": 9,
+    "fail": 1,
+    "skip": 0,
+    "avgVet": 42.12,
+    "bandDistance": 17.880000000000003,
+    "score": 882.12,
+    "runs": 9,
+    "gates": [
+      {
+        "n": 1,
+        "name": "编译通过",
+        "verdict": "PASS",
+        "evidence": "genre=arena, hash=336a1662"
+      },
+      {
+        "n": 2,
+        "name": "首屏非空",
+        "verdict": "PASS",
+        "evidence": "最短单局 31.85s"
+      },
+      {
+        "n": 3,
+        "name": "控制台无 error",
+        "verdict": "PASS",
+        "evidence": "0/9 局有 error"
+      },
+      {
+        "n": 4,
+        "name": "核心交互可完成",
+        "verdict": "PASS",
+        "evidence": "9/9 局产生击杀"
+      },
+      {
+        "n": 5,
+        "name": "无软锁",
+        "verdict": "PASS",
+        "evidence": "0 局软锁"
+      },
+      {
+        "n": 6,
+        "name": "同种子可复现",
+        "verdict": "PASS",
+        "evidence": "0 组同种子指纹分叉"
+      },
+      {
+        "n": 7,
+        "name": "难度带内",
+        "verdict": "FAIL",
+        "evidence": "老手平均存活 42s（带 90–200s）"
+      },
+      {
+        "n": 8,
+        "name": "成长曲线不塌",
+        "verdict": "PASS",
+        "evidence": "按 kills ≥ wave−1 的粗判据"
+      },
+      {
+        "n": 9,
+        "name": "TTK 与命中率达标",
+        "verdict": "PASS",
+        "evidence": "平均命中率 61.4%（带 30–75%）"
+      },
+      {
+        "n": 10,
+        "name": "1 秒爆发公平",
+        "verdict": "PASS",
+        "evidence": "最大 1 秒掉血 16（上限 40）"
+      }
+    ],
+    "tracePath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-trace-FINAL.json",
+    "verdictPath": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\.review-repair\\repair-verdict-FINAL.md"
+  },
+  "finalRaw": {
+    "specVersion": "1.0",
+    "meta": {
+      "id": "void-requiem",
+      "title": "VOID REQUIEM",
+      "cn": "虚空安魂曲",
+      "genre": "arena",
+      "tagline": "在坍缩的霓虹城里，活过每一波回声。",
+      "author": "PLAYSMITH",
+      "seed": 17531,
+      "duration": 60,
+      "winOnBoss": false,
+      "difficulty": "hard",
+      "palette": "neon",
+      "mechanisms": [
+        "bullethell",
+        "hardcore"
+      ],
+      "intent": "做一个一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟",
+      "durationSource": "brief",
+      "power": 0.8296296296296296
+    },
+    "player": {
+      "hp": 91,
+      "speed": 300,
+      "radius": 13,
+      "iframe": 0.85,
+      "armor": 0,
+      "dash": {
+        "cd": 1.6,
+        "time": 0.16,
+        "iframe": 0.24,
+        "speed": 980
+      },
+      "weapon": {
+        "name": "PULSE",
+        "damage": 10,
+        "rate": 8,
+        "speed": 980,
+        "spread": 2.2,
+        "count": 1,
+        "pierce": 0,
+        "life": 0.9
+      }
+    },
+    "enemies": {
+      "drone": {
+        "hp": 30,
+        "speed": 138,
+        "radius": 13,
+        "dmg": 10,
+        "xp": 1
+      },
+      "weaver": {
+        "hp": 41,
+        "speed": 92,
+        "radius": 15,
+        "dmg": 8,
+        "xp": 2,
+        "fire": {
+          "rate": 1.7,
+          "speed": 320,
+          "dmg": 6,
+          "count": 5,
+          "spread": 16
+        }
+      },
+      "charger": {
+        "hp": 78,
+        "speed": 96,
+        "radius": 17,
+        "dmg": 16,
+        "xp": 3,
+        "charge": {
+          "range": 380,
+          "windup": 0.55,
+          "speed": 760,
+          "time": 0.36
+        }
+      },
+      "splitter": {
+        "hp": 62,
+        "speed": 82,
+        "radius": 20,
+        "dmg": 11,
+        "xp": 3
+      },
+      "mite": {
+        "hp": 14,
+        "speed": 168,
+        "radius": 9,
+        "dmg": 5,
+        "xp": 1
+      },
+      "warden": {
+        "hp": 3400,
+        "speed": 56,
+        "radius": 46,
+        "dmg": 19,
+        "xp": 20,
+        "boss": true
+      }
+    },
+    "economy": {
+      "drop": 0.55,
+      "magnet": 110,
+      "heal": 0.06
+    },
+    "juice": {
+      "shake": 1,
+      "hitstop": 1,
+      "bloom": 0.9,
+      "mechanisms": [
+        "bullethell",
+        "hardcore"
+      ]
+    },
+    "waves": [
+      {
+        "at": 0,
+        "count": 6,
+        "types": [
+          "drone"
+        ],
+        "hp": 0.9,
+        "speed": 0.9,
+        "gap": 0.7
+      },
+      {
+        "at": 6.8,
+        "count": 12,
+        "types": [
+          "drone",
+          "weaver"
+        ],
+        "hp": 1,
+        "speed": 1,
+        "gap": 0.38
+      },
+      {
+        "at": 13.6,
+        "count": 16,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.05,
+        "speed": 1.03,
+        "gap": 0.34
+      },
+      {
+        "at": 21.2,
+        "count": 18,
+        "types": [
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.14,
+        "speed": 1.05,
+        "gap": 0.3
+      },
+      {
+        "at": 28.8,
+        "count": 22,
+        "types": [
+          "drone",
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.32,
+        "speed": 1.08,
+        "gap": 0.26
+      },
+      {
+        "at": 36.8,
+        "count": 20,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.5,
+        "speed": 1.12,
+        "gap": 0.24
+      },
+      {
+        "at": 44,
+        "count": 16,
+        "types": [
+          "splitter",
+          "charger",
+          "weaver"
+        ],
+        "hp": 1.6,
+        "speed": 1.14,
+        "gap": 0.28
+      },
+      {
+        "at": 51.2,
+        "count": 16,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.08,
+        "speed": 1.04,
+        "gap": 0.2
+      }
+    ]
+  },
+  "accepted": false
+}

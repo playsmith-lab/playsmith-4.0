@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "note": "冰原群潮变体：快而脆的小怪成群压上，高射速单体点射；验证低血量 / 高移速 / 群潮波次参数组合。",
+    "briefClass": "轻快群潮生存：小怪快脆、走位优先，九十秒一局。",
+    "scope": "arena 品类；走 scripts/gates.mjs 十条闸门 + gates-audit.mjs 审计层。"
+  },
+  "specVersion": "1.0",
+  "meta": {
+    "id": "frost-horde-mire",
+    "title": "FROST MIRE",
+    "cn": "冰原潮",
+    "genre": "arena",
+    "tagline": "潮来了，边打边退。",
+    "author": "PLAYSMITH",
+    "seed": 31,
+    "duration": 90,
+    "winOnBoss": false,
+    "difficulty": "easy",
+    "palette": "neon",
+    "power": 0.45
+  },
+  "player": {
+    "hp": 55,
+    "speed": 320,
+    "radius": 12,
+    "iframe": 0.4,
+    "armor": 0,
+    "weapon": { "name": "SHARD", "damage": 6, "rate": 10, "speed": 940, "spread": 2.6, "count": 1, "pierce": 0, "life": 0.8 }
+  },
+  "enemies": {
+    "mite": { "hp": 12, "speed": 178, "radius": 9, "dmg": 6, "xp": 1 },
+    "drifter": { "hp": 26, "speed": 128, "radius": 12, "dmg": 10, "xp": 1 },
+    "spitter": { "hp": 34, "speed": 92, "radius": 13, "dmg": 8, "xp": 2, "fire": { "rate": 2.4, "speed": 280, "dmg": 6, "count": 2, "spread": 16 } }
+  },
+  "economy": { "drop": 0.5, "magnet": 105, "heal": 0.05 },
+  "juice": { "shake": 0.8, "hitstop": 0.8, "bloom": 0.7 },
+  "waves": [
+    { "at": 0, "count": 8, "types": ["mite"], "hp": 0.9, "speed": 1, "gap": 0.45 },
+    { "at": 16, "count": 10, "types": ["mite", "drifter"], "hp": 1, "speed": 1.02, "gap": 0.36 },
+    { "at": 36, "count": 12, "types": ["drifter", "spitter"], "hp": 1.08, "speed": 1.04, "gap": 0.32 },
+    { "at": 56, "count": 13, "types": ["mite", "spitter"], "hp": 1.15, "speed": 1.08, "gap": 0.28 },
+    { "at": 72, "count": 12, "types": ["mite", "drifter", "spitter"], "hp": 1.2, "speed": 1.1, "gap": 0.26 }
+  ]
+}

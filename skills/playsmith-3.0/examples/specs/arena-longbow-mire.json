@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "note": "长弓狙击变体：低射速高伤害、穿透弹道，重甲冲锋怪压阵；验证高单发 / 低射速 / 高穿透参数组合。",
+    "briefClass": "狙击生存：一击一排，靠走位躲冲锋，一百秒一局。",
+    "scope": "arena 品类；走 scripts/gates.mjs 十条闸门 + gates-audit.mjs 审计层。"
+  },
+  "specVersion": "1.0",
+  "meta": {
+    "id": "longbow-mire",
+    "title": "LONGBOW MIRE",
+    "cn": "长弓沼泽",
+    "genre": "arena",
+    "tagline": "一箭一串，别空弦。",
+    "author": "PLAYSMITH",
+    "seed": 88,
+    "duration": 100,
+    "winOnBoss": false,
+    "difficulty": "standard",
+    "palette": "neon",
+    "power": 0.52
+  },
+  "player": {
+    "hp": 65,
+    "speed": 300,
+    "radius": 13,
+    "iframe": 0.5,
+    "armor": 0,
+    "weapon": { "name": "LONGBOW", "damage": 22, "rate": 2.5, "speed": 1200, "spread": 1.2, "count": 1, "pierce": 3, "life": 1.4 }
+  },
+  "enemies": {
+    "mite": { "hp": 14, "speed": 170, "radius": 9, "dmg": 6, "xp": 1 },
+    "stalker": { "hp": 44, "speed": 150, "radius": 13, "dmg": 12, "xp": 2 },
+    "bulwark": { "hp": 90, "speed": 78, "radius": 18, "dmg": 18, "xp": 3, "charge": { "range": 340, "speed": 700, "windup": 0.5, "time": 0.32 } }
+  },
+  "economy": { "drop": 0.5, "magnet": 110, "heal": 0.05 },
+  "juice": { "shake": 0.9, "hitstop": 0.9, "bloom": 0.8 },
+  "waves": [
+    { "at": 0, "count": 6, "types": ["mite"], "hp": 0.9, "speed": 0.95, "gap": 0.6 },
+    { "at": 18, "count": 8, "types": ["mite", "stalker"], "hp": 1, "speed": 1, "gap": 0.42 },
+    { "at": 38, "count": 9, "types": ["stalker", "bulwark"], "hp": 1.06, "speed": 1.02, "gap": 0.36 },
+    { "at": 60, "count": 10, "types": ["mite", "bulwark"], "hp": 1.14, "speed": 1.06, "gap": 0.3 },
+    { "at": 78, "count": 9, "types": ["stalker"], "hp": 1.2, "speed": 1.1, "gap": 0.28 }
+  ]
+}

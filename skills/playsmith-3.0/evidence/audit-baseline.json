@@ -1,0 +1,146 @@
+{
+  "generatedAt": "2026-12-03T16:13:06.393Z",
+  "brief": "(内置 final 规格 · neon-requiem)",
+  "specHash": "92938d38",
+  "seeds": [
+    11,
+    42,
+    77
+  ],
+  "result": [
+    {
+      "id": "A01",
+      "name": "种子独立性",
+      "verdict": "PASS",
+      "evidence": "各画像不同指纹数 rookie:3/3，veteran:3/3，chaos:3/3"
+    },
+    {
+      "id": "A02",
+      "name": "画像区分度",
+      "verdict": "PASS",
+      "evidence": "seed 11:3 种，seed 42:3 种，seed 77:3 种（至少 2 种）"
+    },
+    {
+      "id": "A03",
+      "name": "承伤下限",
+      "verdict": "PASS",
+      "evidence": "最小 1 秒掉血 6（下限 3），最大 27"
+    },
+    {
+      "id": "A04",
+      "name": "击杀密度",
+      "verdict": "PASS",
+      "evidence": "最小 击杀/波 6.80、均值 14.92（下限 5）"
+    }
+  ],
+  "rows": [
+    {
+      "persona": "rookie",
+      "seed": 11,
+      "hash": "167c1a0d",
+      "time": 77.25,
+      "wave": 5,
+      "kills": 42,
+      "accuracy": 0.563,
+      "damageTaken": 219,
+      "peak1s": 27,
+      "status": "dead"
+    },
+    {
+      "persona": "rookie",
+      "seed": 42,
+      "hash": "80c22b58",
+      "time": 61.27,
+      "wave": 4,
+      "kills": 34,
+      "accuracy": 0.467,
+      "damageTaken": 183,
+      "peak1s": 21,
+      "status": "dead"
+    },
+    {
+      "persona": "rookie",
+      "seed": 77,
+      "hash": "05997349",
+      "time": 83.5,
+      "wave": 5,
+      "kills": 38,
+      "accuracy": 0.543,
+      "damageTaken": 210,
+      "peak1s": 27,
+      "status": "dead"
+    },
+    {
+      "persona": "veteran",
+      "seed": 11,
+      "hash": "2697ff47",
+      "time": 150,
+      "wave": 8,
+      "kills": 189,
+      "accuracy": 0.306,
+      "damageTaken": 90,
+      "peak1s": 6,
+      "status": "won"
+    },
+    {
+      "persona": "veteran",
+      "seed": 42,
+      "hash": "1d8d7796",
+      "time": 150,
+      "wave": 8,
+      "kills": 189,
+      "accuracy": 0.653,
+      "damageTaken": 114,
+      "peak1s": 12,
+      "status": "won"
+    },
+    {
+      "persona": "veteran",
+      "seed": 77,
+      "hash": "0e2a1d4d",
+      "time": 98.97,
+      "wave": 6,
+      "kills": 139,
+      "accuracy": 0.584,
+      "damageTaken": 144,
+      "peak1s": 12,
+      "status": "dead"
+    },
+    {
+      "persona": "chaos",
+      "seed": 11,
+      "hash": "00b70bef",
+      "time": 74.4,
+      "wave": 5,
+      "kills": 34,
+      "accuracy": 0.525,
+      "damageTaken": 179,
+      "peak1s": 14,
+      "status": "dead"
+    },
+    {
+      "persona": "chaos",
+      "seed": 42,
+      "hash": "37645406",
+      "time": 73.05,
+      "wave": 5,
+      "kills": 71,
+      "accuracy": 0.473,
+      "damageTaken": 143,
+      "peak1s": 12,
+      "status": "dead"
+    },
+    {
+      "persona": "chaos",
+      "seed": 77,
+      "hash": "68b508eb",
+      "time": 82.42,
+      "wave": 5,
+      "kills": 92,
+      "accuracy": 0.56,
+      "damageTaken": 141,
+      "peak1s": 12,
+      "status": "dead"
+    }
+  ]
+}

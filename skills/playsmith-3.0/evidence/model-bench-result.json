@@ -1,52 +1,463 @@
 {
-  "status": "not_run",
-  "reason": "本机无 GGUF 权重与 llama-server",
-  "checked": "127.0.0.1:8080 / 8081 端口与本地 llama.cpp 路径",
-  "note": "本文件不包含任何本轮实测的成功率数字；历史本地证据见 evidence/model-inloop-local-05b.json 与 model-inloop-local-15b.json（2026-12-01 跑过，当前环境不可复跑）",
-  "estimate": {
-    "basis": "基于历史同 brief 对照样本的估算，非本轮实测。样本 n=2，2026-12-01 于本地 llama.cpp 端点跑同一句 brief，q4_k_m 量化。",
-    "probe_brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
-    "observed": [
+  "schema": "playsmith.model-bench/1",
+  "generatedAt": "2026-12-03T16:01:48.622Z",
+  "machine": {
+    "platform": "win32",
+    "node": "v22.23.2",
+    "gpu": {
+      "present": true,
+      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 3187 MiB, 617.42"
+    },
+    "python": {
+      "version": "Python 3.13.18",
+      "torch": "未安装或导入失败: Traceback (most recent call last):\r"
+    }
+  },
+  "probe": {
+    "checkedAt": "2026-12-03T16:01:48.328Z",
+    "platform": "win32",
+    "node": "v22.23.2",
+    "ports": [
       {
-        "params": "0.5B",
-        "model": "qwen2.5-0.5b-instruct-q4_k_m",
-        "rounds": 2,
-        "verdict": "FAIL",
-        "latency_ms": 8266,
-        "failure_mode": "genre 判成 survival；verb 写成整句而非动作；metric.target 填文字；nonGoals 少于 2 条；firstMinute 过短",
-        "detail": "两轮均未纠正 genre 与字段格式，第二轮错误数从 5 增至 8"
+        "port": 8080,
+        "open": true
       },
       {
-        "params": "1.5B",
-        "model": "qwen2.5-1.5b-instruct-q4_k_m",
-        "rounds": 1,
-        "verdict": "PASS",
-        "latency_ms": 9097,
-        "failure_mode": "无",
-        "detail": "一轮通过，genre=tower-defense，metrics 带数值"
+        "port": 8081,
+        "open": true
+      },
+      {
+        "port": 11434,
+        "open": true
       }
     ],
-    "projection": [
-      {
-        "params": "0.5B",
-        "first_pass": "0-15%",
-        "repair_rounds": "2-4",
-        "note": "两轮均未收敛，需编译器兜底或人工改字段；适合当'填写器'而非'决策器'"
-      },
-      {
-        "params": "1.5B",
-        "first_pass": "50-70%",
-        "repair_rounds": "0-1",
-        "note": "同 brief 一轮通过；主要风险在长 brief 的字段完整性"
-      },
-      {
-        "params": "3B",
-        "first_pass": "70-85%",
-        "repair_rounds": "0-1",
-        "note": "未测，按参数规模外推，置信度低"
-      }
+    "gpu": {
+      "present": true,
+      "info": "NVIDIA GeForce RTX 5060, 8151 MiB, 3187 MiB, 617.42"
+    },
+    "python": {
+      "version": "Python 3.13.18",
+      "torch": "未安装或导入失败: Traceback (most recent call last):\r"
+    },
+    "localWeights": {
+      "searchedCandidates": [
+        "C:\\llama.cpp\\models",
+        "C:\\Program Files\\llama.cpp\\models",
+        "C:\\Users\\Administrator\\llama.cpp\\models",
+        "C:\\Users\\Administrator\\Desktop\\llama.cpp\\models",
+        "C:\\Users\\Administrator\\Downloads",
+        "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\models"
+      ],
+      "found": []
+    },
+    "envKeyPresence": {
+      "ANTHROPIC_BASE_URL": true,
+      "JEV_API_KEY": true,
+      "LLM_API_KEY": true,
+      "QIANFAN_API_KEY": true
+    }
+  },
+  "status": "run",
+  "blocker": null,
+  "model": {
+    "name": "qwen2.5-0.5b-instruct-q4_k_m",
+    "params": "0.5B",
+    "quant": "q4_k_m",
+    "endpoint": "http://127.0.0.1:8082/v1"
+  },
+  "config": {
+    "trials": 5,
+    "matchesPerTrial": 27,
+    "personas": [
+      "rookie",
+      "veteran",
+      "chaos"
     ],
-    "confidence": "低（n=2，单一 brief，单一量化档）",
-    "how_to_raise": "补 20 次以上同 brief 批量，或换三个不同品类 brief 各跑 20 次；脚本见 scripts/model-bench.mjs"
-  }
+    "seeds": [
+      11,
+      42,
+      77,
+      104,
+      135,
+      166,
+      197,
+      228,
+      259
+    ],
+    "maxRepair": 2,
+    "brief": "做一个一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟"
+  },
+  "aggregate": {
+    "attempts": 5,
+    "compileSuccess": 0,
+    "compileSuccessRate": 0,
+    "gateAllPass": 0,
+    "gateAllPassRate": null,
+    "gateDeliverable": 0,
+    "avgRepairRounds": 2,
+    "perGate": []
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "status": "REJECTED",
+      "rounds": [
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 80420,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"specVersion\\\": \\\"1.0\\\",\\n  \\\"meta\\\": {\\n    \\\"id\\\": \\\"1\\\",\\n    \\\"title\\\": \\\"一命弹幕竞技场\\\",\\n    \\\"cn\\\": \\\"Arena\\\",\\n    \\\"genre\\\": \\\"arena\\\",\\n    \\\"tagline\\\": \\\"新鲜刺激的弹幕竞技\\\",\\n    \\\"author\\\": \\\"Qwen\\\",\\n    \\\"seed\\\": 1,\\n    \\\"duration\\\": 30,\\n    \\\"winOnBoss\\\": true,\\n    \\\"difficulty\\\": 1,\\n    \\\"palette\\\": [\\\"白\\\"],\\n    \\\"power\\\": 0\\n  },\\n  \\\"player\\\": {\\n    \\\"hp\\\": 10,\\n    \\\"speed\\\": 5,\\n    \\\"radius\\\": 3,\\n    \\\"iframe\\\": 0,\\n    \\\"armor\\\": {\\n      \\\"cd\\\": 1,\\n      \\\"time\\\": 0,\\n      \\\"iframe\\\": 0,\\n      \\\"speed\\\": 0,\\n      \\\"spread\\\": 0\\n    },\\n    \\\"dash?: {\\n      \\\"cd\\\": 0,\\n      \\\"time\\\": 0,\\n      \\\"iframe\\\": 0,\\n      \\\"speed\\\": 0,\\n      \\\"spread\\\": 0\\n    },\\n    \\\"weapon\\\": {\\n      \\\"name\\\": \\\"子弹枪\\\",\\n      \\\"damage\\\": 10,\\n      \\\"rate\\\": 1,\\n      \\\"speed\\\": 5,\\n      \\\"spread\\\": 0,\\n      \\\"count\\\": 5,\\n      \\\"pierce\\\": 0,\\n      \\\"life\\\": 5\\n    }\\n  },\\n  \\\"enemies\\\": {\\n    \\\"hp\\\": 10,\\n    \\\"speed\\\": 5,\\n    \\\"radius\\\": 3,\\n    \\\"dmg\\\": 0,\\n    \\\"xp\\\": 0,\\n    \\\"fire?: {\\n      \\\"rate\\\": 0,\\n      \\\"speed\\\": 0,\\n      \\\"dmg\\\": 0,\\n      \\\"count\\\": 0,\\n      \\\"\"}}],\"created\":1796313789,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":384,\"prompt_tokens\":338,\"total_tokens\":722,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IT1CGH3TdAH0z4VMu8n6SSBWpApgjfN1\",\"timings\":{\"cache_n\":0,\"prompt_n\":338,\"prompt_ms\":29990.543,\"prompt_per_token_ms\":88.72941715976332,\"prompt_per_second\":11.270219415500414,\"predicted_n\":384,\"predicted_ms\":50370.729,\"predicted_per_token_ms\":131.5162637075718,\"predicted_per_second\":7.603622333915397}}",
+          "parsed": null,
+          "errors": [
+            "parse: Bad control character in string literal in JSON at position 489 (line 29 column 14)"
+          ]
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 4790,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313793,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":390,\"total_tokens\":392,\"prompt_tokens_details\":{\"cached_tokens\":338}},\"id\":\"chatcmpl-dbhQwoeyU61JO9a8mFCXRaevvESw8bSe\",\"timings\":{\"cache_n\":338,\"prompt_n\":52,\"prompt_ms\":4642.296,\"prompt_per_token_ms\":89.27492307692309,\"prompt_per_second\":11.201353812854672,\"predicted_n\":2,\"predicted_ms\":134.164,\"predicted_per_token_ms\":134.164,\"predicted_per_second\":7.453564294445605}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 4790,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313798,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-3YA72H3OR1ZDDJbnjuoUTKcDBw8G4FYh\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4661.278,\"prompt_per_token_ms\":110.98280952380954,\"prompt_per_second\":9.010404442730083,\"predicted_n\":2,\"predicted_ms\":117.229,\"predicted_per_token_ms\":117.229,\"predicted_per_second\":8.530312465345606}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        }
+      ],
+      "compiled": false,
+      "specHash": null,
+      "gates": null,
+      "gateSkippedReason": null,
+      "repairRounds": 2,
+      "failures": [
+        "specVersion 不符: undefined",
+        "meta 缺失",
+        "player 缺失",
+        "enemies 为空或非法",
+        "waves 为空或非数组"
+      ],
+      "rawSnippet": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313798,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-3YA72H3OR1ZDDJbnjuoUTKcDBw8G4FYh\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4661.278,\"prompt_per_token_ms\":110.98280952380954,\"prompt_per_second\":9.010404442730083,\"predicted_n\":2,\"predicted_ms\":117.229,\"predicted_per_token_ms\":117.229,\"predicted_per_second\":8.530312465345606}}"
+    },
+    {
+      "trial": 2,
+      "status": "REJECTED",
+      "rounds": [
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 51791,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"specVersion\\\": \\\"1.0\\\",\\n  \\\"meta\\\": {\\n    \\\"id\\\": \\\"1\\\",\\n    \\\"title\\\": \\\"一命弹幕竞技场\\\",\\n    \\\"cn\\\": \\\"Arena\\\",\\n    \\\"genre\\\": \\\"arena\\\",\\n    \\\"tagline\\\": \\\"Life, One Shot\\\",\\n    \\\"author\\\": \\\"Qwen\\\",\\n    \\\"seed\\\": 1,\\n    \\\"duration\\\": 30,\\n    \\\"winOnBoss\\\": false,\\n    \\\"difficulty\\\": \\\"Easy\\\",\\n    \\\"palette\\\": [\\\"#008000\\\", \\\"#FFD700\\\", \\\"#0000FF\\\", \\\"#FFA500\\\", \\\"#00FFFF\\\", \\\"#FFFF00\\\"],\\n    \\\"power\\\": 0\\n  },\\n  \\\"player\\\": {\\n    \\\"hp\\\": 100,\\n    \\\"speed\\\": 10,\\n    \\\"radius\\\": 10,\\n    \\\"iframe\\\": 3,\\n    \\\"armor\\\": {\\n      \\\"name\\\": \\\"无\\\",\\n      \\\"damage\\\": \\\"0\\\",\\n      \\\"rate\\\": \\\"0\\\",\\n      \\\"speed\\\": \\\"0\\\",\\n      \\\"spread\\\": \\\"0\\\",\\n      \\\"count\\\": \\\"0\\\",\\n      \\\"pierce\\\": \\\"0\\\",\\n      \\\"life\\\": \\\"0\\\"\\n    }\\n  },\\n  \\\"enemies\\\": [\\n    {\\n      \\\"hp\\\": 50,\\n      \\\"speed\\\": 10,\\n      \\\"radius\\\": 15,\\n      \\\"dmg\\\": {\\n        \\\"rate\\\": \\\"0.1\\\",\\n        \\\"speed\\\": \\\"0.1\\\",\\n        \\\"damage\\\": \\\"0.1\\\",\\n        \\\"count\\\": \\\"0\\\",\\n        \\\"spread\\\": \\\"0\\\",\\n        \\\"pierce\\\": \\\"0\\\",\\n        \\\"life\\\": \\\"0\\\"\\n      }\\n    }\\n  ],\\n  \\\"economy\\\": {\\n    \\\"drop\\\": {\\n      \\\"drop\\\": {\\n        \\\"drop\\\": {\\n          \\\"drop\\\": {\\n           \"}}],\"created\":1796313850,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":384,\"prompt_tokens\":338,\"total_tokens\":722,\"prompt_tokens_details\":{\"cached_tokens\":337}},\"id\":\"chatcmpl-1cgfeIOftf3yRAGQPEwPNnuQUyYKAZik\",\"timings\":{\"cache_n\":337,\"prompt_n\":1,\"prompt_ms\":132.282,\"prompt_per_token_ms\":132.282,\"prompt_per_second\":7.559607505178331,\"predicted_n\":384,\"predicted_ms\":51649.397,\"predicted_per_token_ms\":134.85482245430808,\"predicted_per_second\":7.415381829143136}}",
+          "parsed": null,
+          "errors": [
+            "parse: Expected ',' or ']' after array element in JSON at position 891 (line 47 column 6)"
+          ]
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 5735,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313856,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":391,\"total_tokens\":393,\"prompt_tokens_details\":{\"cached_tokens\":338}},\"id\":\"chatcmpl-vpBYAMcaF6z2rnAjxPd4ElEi6sVNCwXA\",\"timings\":{\"cache_n\":338,\"prompt_n\":53,\"prompt_ms\":5593.309,\"prompt_per_token_ms\":105.5341320754717,\"prompt_per_second\":9.475607373023731,\"predicted_n\":2,\"predicted_ms\":129.294,\"predicted_per_token_ms\":129.294,\"predicted_per_second\":7.734310950237442}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 4630,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313860,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-feDtPr76cs7xlRkf7JgCaCWWgGgfe1lA\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4467.512,\"prompt_per_token_ms\":106.36933333333333,\"prompt_per_second\":9.401205861338482,\"predicted_n\":2,\"predicted_ms\":152.199,\"predicted_per_token_ms\":152.199,\"predicted_per_second\":6.570345403057838}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        }
+      ],
+      "compiled": false,
+      "specHash": null,
+      "gates": null,
+      "gateSkippedReason": null,
+      "repairRounds": 2,
+      "failures": [
+        "specVersion 不符: undefined",
+        "meta 缺失",
+        "player 缺失",
+        "enemies 为空或非法",
+        "waves 为空或非数组"
+      ],
+      "rawSnippet": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313860,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-feDtPr76cs7xlRkf7JgCaCWWgGgfe1lA\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4467.512,\"prompt_per_token_ms\":106.36933333333333,\"prompt_per_second\":9.401205861338482,\"predicted_n\":2,\"predicted_ms\":152.199,\"predicted_per_token_ms\":152.199,\"predicted_per_second\":6.570345403057838}}"
+    },
+    {
+      "trial": 3,
+      "status": "REJECTED",
+      "rounds": [
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 60879,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"specVersion\\\": \\\"1.0\\\",\\n  \\\"meta\\\": {\\n    \\\"id\\\": \\\"1\\\",\\n    \\\"title\\\": \\\"一命弹幕竞技场\\\",\\n    \\\"cn\\\": \\\"Arena\\\",\\n    \\\"genre\\\": \\\"arena\\\",\\n    \\\"tagline\\\": \\\"Life, One Shot\\\",\\n    \\\"author\\\": \\\"Qwen\\\",\\n    \\\"seed\\\": 1,\\n    \\\"duration\\\": 30,\\n    \\\"winOnBoss\\\": false,\\n    \\\"difficulty\\\": \\\"Easy\\\",\\n    \\\"palette\\\": [\\\"#008000\\\", \\\"#FFD700\\\", \\\"#0000FF\\\", \\\"#FFA500\\\", \\\"#00FFFF\\\", \\\"#FFFF00\\\"],\\n    \\\"power\\\": 0\\n  },\\n  \\\"player\\\": {\\n    \\\"hp\\\": 100,\\n    \\\"speed\\\": 10,\\n    \\\"radius\\\": 10,\\n    \\\"iframe\\\": 3,\\n    \\\"armor\\\": {\\n      \\\"name\\\": \\\"无\\\",\\n      \\\"damage\\\": \\\"0\\\",\\n      \\\"rate\\\": \\\"0\\\",\\n      \\\"speed\\\": \\\"0\\\",\\n      \\\"spread\\\": \\\"0\\\",\\n      \\\"count\\\": \\\"0\\\",\\n      \\\"pierce\\\": \\\"0\\\",\\n      \\\"life\\\": \\\"0\\\"\\n    }\\n  },\\n  \\\"enemies\\\": [\\n    {\\n      \\\"hp\\\": 50,\\n      \\\"speed\\\": 10,\\n      \\\"radius\\\": 15,\\n      \\\"dmg\\\": {\\n        \\\"rate\\\": \\\"0.1\\\",\\n        \\\"speed\\\": \\\"0.1\\\",\\n        \\\"damage\\\": \\\"0.1\\\",\\n        \\\"count\\\": \\\"0\\\",\\n        \\\"spread\\\": \\\"0\\\",\\n        \\\"pierce\\\": \\\"0\\\",\\n        \\\"life\\\": \\\"0\\\"\\n      }\\n    }\\n  ],\\n  \\\"economy\\\": {\\n    \\\"drop\\\": {\\n      \\\"drop\\\": {\\n        \\\"drop\\\": {\\n          \\\"drop\\\": {\\n           \"}}],\"created\":1796313921,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":384,\"prompt_tokens\":338,\"total_tokens\":722,\"prompt_tokens_details\":{\"cached_tokens\":337}},\"id\":\"chatcmpl-fb6ccbQaTT2A3MPpEHNMcDQ9kvRESzdu\",\"timings\":{\"cache_n\":337,\"prompt_n\":1,\"prompt_ms\":157.576,\"prompt_per_token_ms\":157.576,\"prompt_per_second\":6.3461440828552576,\"predicted_n\":384,\"predicted_ms\":60710.428,\"predicted_per_token_ms\":158.51286684073108,\"predicted_per_second\":6.3086361374358955}}",
+          "parsed": null,
+          "errors": [
+            "parse: Expected ',' or ']' after array element in JSON at position 891 (line 47 column 6)"
+          ]
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 6719,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313928,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":391,\"total_tokens\":393,\"prompt_tokens_details\":{\"cached_tokens\":338}},\"id\":\"chatcmpl-Kaz3ywR4oyDcZOOl1cgriqZ2NcUVAhYr\",\"timings\":{\"cache_n\":338,\"prompt_n\":53,\"prompt_ms\":6540.55,\"prompt_per_token_ms\":123.4066037735849,\"prompt_per_second\":8.103294065483789,\"predicted_n\":2,\"predicted_ms\":167.323,\"predicted_per_token_ms\":167.323,\"predicted_per_second\":5.976464682081961}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 5650,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313934,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-ZUjL2U3nYaSDZ10FzvtKpXDptdhAlNuu\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":5485.728,\"prompt_per_token_ms\":130.61257142857144,\"prompt_per_second\":7.656230859422851,\"predicted_n\":2,\"predicted_ms\":151.955,\"predicted_per_token_ms\":151.955,\"predicted_per_second\":6.580895659899312}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        }
+      ],
+      "compiled": false,
+      "specHash": null,
+      "gates": null,
+      "gateSkippedReason": null,
+      "repairRounds": 2,
+      "failures": [
+        "specVersion 不符: undefined",
+        "meta 缺失",
+        "player 缺失",
+        "enemies 为空或非法",
+        "waves 为空或非数组"
+      ],
+      "rawSnippet": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796313934,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-ZUjL2U3nYaSDZ10FzvtKpXDptdhAlNuu\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":5485.728,\"prompt_per_token_ms\":130.61257142857144,\"prompt_per_second\":7.656230859422851,\"predicted_n\":2,\"predicted_ms\":151.955,\"predicted_per_token_ms\":151.955,\"predicted_per_second\":6.580895659899312}}"
+    },
+    {
+      "trial": 4,
+      "status": "REJECTED",
+      "rounds": [
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 61726,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"specVersion\\\": \\\"1.0\\\",\\n  \\\"meta\\\": {\\n    \\\"id\\\": \\\"1\\\",\\n    \\\"title\\\": \\\"一命弹幕竞技场\\\",\\n    \\\"cn\\\": \\\"Arena\\\",\\n    \\\"genre\\\": \\\"arena\\\",\\n    \\\"tagline\\\": \\\"Life, One Shot\\\",\\n    \\\"author\\\": \\\"Qwen\\\",\\n    \\\"seed\\\": 1,\\n    \\\"duration\\\": 30,\\n    \\\"winOnBoss\\\": false,\\n    \\\"difficulty\\\": \\\"Easy\\\",\\n    \\\"palette\\\": [\\\"#008000\\\", \\\"#FFD700\\\", \\\"#0000FF\\\", \\\"#FFA500\\\", \\\"#00FFFF\\\", \\\"#FFFF00\\\"],\\n    \\\"power\\\": 0\\n  },\\n  \\\"player\\\": {\\n    \\\"hp\\\": 100,\\n    \\\"speed\\\": 10,\\n    \\\"radius\\\": 10,\\n    \\\"iframe\\\": 3,\\n    \\\"armor\\\": {\\n      \\\"name\\\": \\\"无\\\",\\n      \\\"damage\\\": \\\"0\\\",\\n      \\\"rate\\\": \\\"0\\\",\\n      \\\"speed\\\": \\\"0\\\",\\n      \\\"spread\\\": \\\"0\\\",\\n      \\\"count\\\": \\\"0\\\",\\n      \\\"pierce\\\": \\\"0\\\",\\n      \\\"life\\\": \\\"0\\\"\\n    }\\n  },\\n  \\\"enemies\\\": [\\n    {\\n      \\\"hp\\\": 50,\\n      \\\"speed\\\": 10,\\n      \\\"radius\\\": 15,\\n      \\\"dmg\\\": {\\n        \\\"rate\\\": \\\"0.1\\\",\\n        \\\"speed\\\": \\\"0.1\\\",\\n        \\\"damage\\\": \\\"0.1\\\",\\n        \\\"count\\\": \\\"0\\\",\\n        \\\"spread\\\": \\\"0\\\",\\n        \\\"pierce\\\": \\\"0\\\",\\n        \\\"life\\\": \\\"0\\\"\\n      }\\n    }\\n  ],\\n  \\\"economy\\\": {\\n    \\\"drop\\\": {\\n      \\\"drop\\\": {\\n        \\\"drop\\\": {\\n          \\\"drop\\\": {\\n           \"}}],\"created\":1796313995,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":384,\"prompt_tokens\":338,\"total_tokens\":722,\"prompt_tokens_details\":{\"cached_tokens\":337}},\"id\":\"chatcmpl-1TjXDvWPPhQ4ArNetXCXFKzz7QfjhKdW\",\"timings\":{\"cache_n\":337,\"prompt_n\":1,\"prompt_ms\":150.823,\"prompt_per_token_ms\":150.823,\"prompt_per_second\":6.630288483851932,\"predicted_n\":384,\"predicted_ms\":61564.021,\"predicted_per_token_ms\":160.74156919060053,\"predicted_per_second\":6.221166093098435}}",
+          "parsed": null,
+          "errors": [
+            "parse: Expected ',' or ']' after array element in JSON at position 891 (line 47 column 6)"
+          ]
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 6379,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314002,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":391,\"total_tokens\":393,\"prompt_tokens_details\":{\"cached_tokens\":338}},\"id\":\"chatcmpl-o0h4xSgrlTv69HOKOFZ9GEMLjhZhJIEu\",\"timings\":{\"cache_n\":338,\"prompt_n\":53,\"prompt_ms\":6191.616,\"prompt_per_token_ms\":116.82294339622642,\"prompt_per_second\":8.559962374927643,\"predicted_n\":2,\"predicted_ms\":177.157,\"predicted_per_token_ms\":177.157,\"predicted_per_second\":5.644710623909865}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 4716,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314006,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-fNSmqVEdyBAc8QO8kPo2SielANUrWwL9\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4570.207,\"prompt_per_token_ms\":108.81445238095239,\"prompt_per_second\":9.18995572848232,\"predicted_n\":2,\"predicted_ms\":134.413,\"predicted_per_token_ms\":134.413,\"predicted_per_second\":7.439756571164991}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        }
+      ],
+      "compiled": false,
+      "specHash": null,
+      "gates": null,
+      "gateSkippedReason": null,
+      "repairRounds": 2,
+      "failures": [
+        "specVersion 不符: undefined",
+        "meta 缺失",
+        "player 缺失",
+        "enemies 为空或非法",
+        "waves 为空或非数组"
+      ],
+      "rawSnippet": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314006,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-fNSmqVEdyBAc8QO8kPo2SielANUrWwL9\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":4570.207,\"prompt_per_token_ms\":108.81445238095239,\"prompt_per_second\":9.18995572848232,\"predicted_n\":2,\"predicted_ms\":134.413,\"predicted_per_token_ms\":134.413,\"predicted_per_second\":7.439756571164991}}"
+    },
+    {
+      "trial": 5,
+      "status": "REJECTED",
+      "rounds": [
+        {
+          "round": 1,
+          "status": 200,
+          "ms": 51916,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n{\\n  \\\"specVersion\\\": \\\"1.0\\\",\\n  \\\"meta\\\": {\\n    \\\"id\\\": \\\"1\\\",\\n    \\\"title\\\": \\\"一命弹幕竞技场\\\",\\n    \\\"cn\\\": \\\"Arena\\\",\\n    \\\"genre\\\": \\\"arena\\\",\\n    \\\"tagline\\\": \\\"Life, One Shot\\\",\\n    \\\"author\\\": \\\"Qwen\\\",\\n    \\\"seed\\\": 1,\\n    \\\"duration\\\": 30,\\n    \\\"winOnBoss\\\": false,\\n    \\\"difficulty\\\": \\\"Easy\\\",\\n    \\\"palette\\\": [\\\"#008000\\\", \\\"#FFD700\\\", \\\"#0000FF\\\", \\\"#FFA500\\\", \\\"#00FFFF\\\", \\\"#FFFF00\\\"],\\n    \\\"power\\\": 0\\n  },\\n  \\\"player\\\": {\\n    \\\"hp\\\": 100,\\n    \\\"speed\\\": 10,\\n    \\\"radius\\\": 10,\\n    \\\"iframe\\\": 3,\\n    \\\"armor\\\": {\\n      \\\"name\\\": \\\"无\\\",\\n      \\\"damage\\\": \\\"0\\\",\\n      \\\"rate\\\": \\\"0\\\",\\n      \\\"speed\\\": \\\"0\\\",\\n      \\\"spread\\\": \\\"0\\\",\\n      \\\"count\\\": \\\"0\\\",\\n      \\\"pierce\\\": \\\"0\\\",\\n      \\\"life\\\": \\\"0\\\"\\n    }\\n  },\\n  \\\"enemies\\\": [\\n    {\\n      \\\"hp\\\": 50,\\n      \\\"speed\\\": 10,\\n      \\\"radius\\\": 15,\\n      \\\"dmg\\\": {\\n        \\\"rate\\\": \\\"0.1\\\",\\n        \\\"speed\\\": \\\"0.1\\\",\\n        \\\"damage\\\": \\\"0.1\\\",\\n        \\\"count\\\": \\\"0\\\",\\n        \\\"spread\\\": \\\"0\\\",\\n        \\\"pierce\\\": \\\"0\\\",\\n        \\\"life\\\": \\\"0\\\"\\n      }\\n    }\\n  ],\\n  \\\"economy\\\": {\\n    \\\"drop\\\": {\\n      \\\"drop\\\": {\\n        \\\"drop\\\": {\\n          \\\"drop\\\": {\\n           \"}}],\"created\":1796314058,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":384,\"prompt_tokens\":338,\"total_tokens\":722,\"prompt_tokens_details\":{\"cached_tokens\":337}},\"id\":\"chatcmpl-zv8diNaNJ2a3MONil1rZ1Zndml2BNpEn\",\"timings\":{\"cache_n\":337,\"prompt_n\":1,\"prompt_ms\":139.329,\"prompt_per_token_ms\":139.329,\"prompt_per_second\":7.177256708940709,\"predicted_n\":384,\"predicted_ms\":51768.05,\"predicted_per_token_ms\":135.16462140992166,\"predicted_per_second\":7.398385683833948}}",
+          "parsed": null,
+          "errors": [
+            "parse: Expected ',' or ']' after array element in JSON at position 891 (line 47 column 6)"
+          ]
+        },
+        {
+          "round": 2,
+          "status": 200,
+          "ms": 5641,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314064,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":391,\"total_tokens\":393,\"prompt_tokens_details\":{\"cached_tokens\":338}},\"id\":\"chatcmpl-ncs0DiULNBu7XjNSxhkhfCPb2xUm7Fa3\",\"timings\":{\"cache_n\":338,\"prompt_n\":53,\"prompt_ms\":5490.063,\"prompt_per_token_ms\":103.58609433962265,\"prompt_per_second\":9.653805429919474,\"predicted_n\":2,\"predicted_ms\":140.561,\"predicted_per_token_ms\":140.561,\"predicted_per_second\":7.114348930357638}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        },
+        {
+          "round": 3,
+          "status": 200,
+          "ms": 5204,
+          "url": "http://127.0.0.1:8082/v1/chat/completions",
+          "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314069,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-RJfAibo6ZJl8IlGQDmhSkWgQYrBpZju6\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":5071.5,\"prompt_per_token_ms\":120.75,\"prompt_per_second\":8.281573498964804,\"predicted_n\":2,\"predicted_ms\":123.698,\"predicted_per_token_ms\":123.698,\"predicted_per_second\":8.084205080114472}}",
+          "parsed": {},
+          "errors": [
+            "specVersion 不符: undefined",
+            "meta 缺失",
+            "player 缺失",
+            "enemies 为空或非法",
+            "waves 为空或非数组"
+          ]
+        }
+      ],
+      "compiled": false,
+      "specHash": null,
+      "gates": null,
+      "gateSkippedReason": null,
+      "repairRounds": 2,
+      "failures": [
+        "specVersion 不符: undefined",
+        "meta 缺失",
+        "player 缺失",
+        "enemies 为空或非法",
+        "waves 为空或非数组"
+      ],
+      "rawSnippet": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{}\"}}],\"created\":1796314069,\"model\":\"C:\\\\Users\\\\Administrator\\\\Doubao\\\\chats\\\\2026-12-03\\\\new-chat-9\\\\llm-bench\\\\models\\\\qwen2.5-0.5b-instruct-q4_k_m.gguf\",\"system_fingerprint\":\"b10514-4a3635c3\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":393,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":351}},\"id\":\"chatcmpl-RJfAibo6ZJl8IlGQDmhSkWgQYrBpZju6\",\"timings\":{\"cache_n\":351,\"prompt_n\":42,\"prompt_ms\":5071.5,\"prompt_per_token_ms\":120.75,\"prompt_per_second\":8.281573498964804,\"predicted_n\":2,\"predicted_ms\":123.698,\"predicted_per_token_ms\":123.698,\"predicted_per_second\":8.084205080114472}}"
+    }
+  ],
+  "existingEvidence": [
+    {
+      "file": "evidence/model-inloop-local-05b.json",
+      "endpoint": "http://127.0.0.1:8080/v1",
+      "model": "qwen2.5-0.5b",
+      "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+      "briefHash": "8ae0d959",
+      "verdict": "FAIL",
+      "rounds": 2,
+      "finalErrors": [
+        "genre does not match brief: survival",
+        "verb invalid: 玩家选择关卡",
+        "verb invalid: 玩家在关卡内完成战斗",
+        "verb invalid: 玩家在关卡内获得胜利",
+        "metric invalid: {\"name\":\"胜利\",\"target\":\"玩家\"}",
+        "metric invalid: {\"name\":\"奖励\",\"target\":\"玩家\"}",
+        "nonGoals needs >=2",
+        "firstMinute too short"
+      ],
+      "note": "历史留存记录；本轮未复跑，结论以原始 JSON 为准"
+    },
+    {
+      "file": "evidence/model-inloop-local-15b.json",
+      "endpoint": "http://127.0.0.1:8081/v1",
+      "model": "qwen2.5-1.5b",
+      "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+      "briefHash": "8ae0d959",
+      "verdict": "PASS",
+      "rounds": 1,
+      "finalErrors": [],
+      "note": "历史留存记录；本轮未复跑，结论以原始 JSON 为准"
+    },
+    {
+      "file": "evidence/model-inloop-repair.json",
+      "endpoint": "https://text.pollinations.ai",
+      "model": "openai",
+      "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+      "briefHash": "8ae0d959",
+      "verdict": "PASS",
+      "rounds": 2,
+      "finalErrors": [],
+      "note": "历史留存记录；本轮未复跑，结论以原始 JSON 为准"
+    },
+    {
+      "file": "evidence/model-inloop.json",
+      "endpoint": "https://text.pollinations.ai",
+      "model": "openai",
+      "brief": "做一个三条路线的塔防：5 波，两种塔，漏怪扣命，单局 3 分钟",
+      "briefHash": "8ae0d959",
+      "verdict": "PASS",
+      "rounds": 1,
+      "finalErrors": [],
+      "note": "历史留存记录；本轮未复跑，结论以原始 JSON 为准"
+    }
+  ],
+  "relatedArtifacts": [
+    "work-arena/final-A/verdict.md（hash 92938d38，内置 final 规格，27 局 10/10 PASS）",
+    "work-arena/run-out-brief/verdict.md（hash f0deefa2，27 局 9 PASS / 1 FAIL：闸门 07 难度带内）",
+    "work-arena/final-C/verdict.md（hash 38b97c2e，27 局 10/10 PASS）"
+  ],
+  "conclusion": "在 qwen2.5-0.5b-instruct-q4_k_m（0.5B / q4_k_m，端点 http://127.0.0.1:8082/v1）上 N=5 次尝试：编译成功 0/5，闸门零 FAIL 0/0，平均修复 2.00 轮。适用边界：仅对应上述模型、量化、端点与本机环境；TD brief 未计入闸门口径。"
 }

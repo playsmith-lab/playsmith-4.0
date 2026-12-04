@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "note": "快打快撤短局：低生命、高移速、高射速，六十秒一局，小怪成群；验证短时长 / 高射速 / 小体型参数组合。",
+    "briefClass": "轻快短局生存：敌人快而脆，走位优先，一分钟一局。",
+    "scope": "arena 品类；走 scripts/gates.mjs 十条闸门 + gates-audit.mjs 审计层。"
+  },
+  "specVersion": "1.0",
+  "meta": {
+    "id": "sprint-ghost",
+    "title": "GHOST RUN",
+    "cn": "疾走幽灵",
+    "genre": "arena",
+    "tagline": "打一枪就换位置。",
+    "author": "PLAYSMITH",
+    "seed": 13,
+    "duration": 60,
+    "winOnBoss": false,
+    "difficulty": "easy",
+    "palette": "neon",
+    "power": 0.42
+  },
+  "player": {
+    "hp": 48,
+    "speed": 380,
+    "radius": 11,
+    "iframe": 0.45,
+    "armor": 0,
+    "weapon": { "name": "STING", "damage": 5, "rate": 12, "speed": 1000, "spread": 2, "count": 1, "pierce": 0, "life": 0.7 }
+  },
+  "enemies": {
+    "mite": { "hp": 14, "speed": 172, "radius": 9, "dmg": 6, "xp": 1 },
+    "drone": { "hp": 24, "speed": 148, "radius": 12, "dmg": 9, "xp": 1 }
+  },
+  "economy": { "drop": 0.5, "magnet": 100, "heal": 0.05 },
+  "juice": { "shake": 0.8, "hitstop": 0.8, "bloom": 0.7 },
+  "waves": [
+    { "at": 0, "count": 7, "types": ["mite"], "hp": 0.9, "speed": 1, "gap": 0.5 },
+    { "at": 14, "count": 9, "types": ["mite", "drone"], "hp": 1, "speed": 1.02, "gap": 0.38 },
+    { "at": 30, "count": 11, "types": ["drone"], "hp": 1.08, "speed": 1.05, "gap": 0.32 },
+    { "at": 44, "count": 12, "types": ["mite", "drone"], "hp": 1.15, "speed": 1.08, "gap": 0.28 }
+  ]
+}

@@ -35,6 +35,13 @@ DRAWCALL_BUDGET = 200
 
 MATCH_THRESHOLD = 0.40
 
+# --- 关键词匹配层（第三波新增；原有 listen / probe / look 打分逻辑一字未动）---
+# 关键词分只做加法叠加：final = 原分数 + KW_WEIGHT × 关键词归一化分。
+# 开关置 False 时整层不参与打分与排序，退回旧行为。
+KW_ENABLED = True
+KW_WEIGHT = 0.55          # 关键词分并入总分的加权系数
+KW_MIN_KEYWORD_LEN = 2    # 参与匹配的关键词最小长度（过短词不参与，避免误命中）
+
 
 # --------------------------------------------------------------------------- #
 # 索引加载
@@ -46,6 +53,41 @@ def load_cards():
         raise SystemExit(f"找不到卡索引：{INDEX_FILE}")
     cards = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
     return {c["id"]: c for c in cards}
+
+
+# --------------------------------------------------------------------------- #
+# 关键词层 · 对卡片 keywords（中文口语 + 英文术语）做命中计分
+# --------------------------------------------------------------------------- #
+
+def _alnum_key(text):
+    """英文/数字归一：去分隔符并小写，让 colorSpace / color space 能对上。"""
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _keyword_hit(keyword, text_raw, text_alnum):
+    """单个关键词是否命中输入文本；中文走子串，英文走归一后子串。"""
+    kw = keyword.strip()
+    if not kw or len(kw) < KW_MIN_KEYWORD_LEN:
+        return False
+    if re.search(r"[A-Za-z]", kw):
+        return _alnum_key(kw) in text_alnum
+    return kw in text_raw
+
+
+def keyword_score(card, text_raw, text_alnum):
+    """返回 (归一化关键词分, 命中词列表)。
+
+    长词优先：每个命中词按字符长度计权；命中数按卡片自身词表归一化，
+    结果落在 [0, 1]，词表长短不同的卡之间可比。
+    """
+    kws = [k for k in card.get("keywords", []) if k and len(k) >= KW_MIN_KEYWORD_LEN]
+    if not kws:
+        return 0.0, []
+    hits = [k for k in kws if _keyword_hit(k, text_raw, text_alnum)]
+    if not hits:
+        return 0.0, []
+    raw = sum(len(k) for k in hits) / sum(len(k) for k in kws)
+    return raw, hits
 
 
 # --------------------------------------------------------------------------- #
@@ -143,7 +185,7 @@ def read_log(log_path, cards):
     text = path.read_text(encoding="utf-8", errors="replace")
     hits = match_log_text(text, cards)
     return {"status": "ok", "lines": len(lines) if (lines := text.splitlines()) else 0,
-            "matches": hits}
+            "matches": hits, "text": text}
 
 
 # --------------------------------------------------------------------------- #
@@ -182,13 +224,24 @@ def read_probe(probe_path):
 # 打分与裁决
 # --------------------------------------------------------------------------- #
 
-def score_cards(cards, look, listen, probe):
+def build_kw_map(cards, listen):
+    """预计算每张卡的关键词分；层开关关闭或无文本时全部记 0。"""
+    if not KW_ENABLED:
+        return {cid: (0.0, []) for cid in cards}
+    text_raw = listen.get("text") or ""
+    text_alnum = _alnum_key(text_raw)
+    return {cid: keyword_score(card, text_raw, text_alnum)
+            for cid, card in cards.items()}
+
+
+def score_cards(cards, look, listen, probe, kw_map=None):
     """按证据给每张卡打分；冲突时不看分数高，看 verify 能否更快证伪（见 verdict-table）。"""
     results = []
     listen_by_card = {m["card"]: m for m in listen.get("matches", [])}
     flags = probe.get("flags", {})
     look_ok = look.get("status") == "ok"
     probe_ok = probe.get("status") == "ok"
+    kw_map = kw_map or {}
 
     for cid, card in cards.items():
         score = 0.0
@@ -238,6 +291,14 @@ def score_cards(cards, look, listen, probe):
                 evidence.append("look")
                 evidence_line = evidence_line or "look: 大面积纯黑、高光缺失"
 
+        # 关键词层：口语 / 术语命中，加法叠加，不改动上面任何原有加分
+        kw, kw_hits = kw_map.get(cid, (0.0, []))
+        if kw > 0:
+            score += KW_WEIGHT * kw
+            evidence.append("keyword")
+            if not evidence_line:
+                evidence_line = "关键词命中：" + ", ".join(kw_hits[:3])
+
         if score <= 0:
             continue
 
@@ -256,11 +317,18 @@ def score_cards(cards, look, listen, probe):
 
 
 def route(look, listen, probe, cards):
-    matches = [r for r in score_cards(cards, look, listen, probe)
+    kw_map = build_kw_map(cards, listen)
+    matches = [r for r in score_cards(cards, look, listen, probe, kw_map)
                if r["confidence"] >= MATCH_THRESHOLD]
+    # 人工核对表：非自动化卡不进自动命中；按关键词相关性降序，无命中时保持索引顺序
+    manual_scored = [
+        (cid, c, kw_map.get(cid, (0.0, []))[0])
+        for cid, c in cards.items() if not c["automated"]
+    ]
+    manual_scored.sort(key=lambda t: (-t[2], t[0]))
     manual = [
         {"id": cid, "name": c["name"], "file": c["file"], "criterion": c["criterion"]}
-        for cid, c in cards.items() if not c["automated"]
+        for cid, c, _ in manual_scored
     ]
 
     any_evidence = any(ch.get("status") == "ok" for ch in (look, listen, probe))

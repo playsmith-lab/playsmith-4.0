@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GAZE 排查决策树 · 症状 → 卡</title>
+<style>
+  @page { size: A4; margin: 8mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #1a1a1a; font-size: 8.6pt; line-height: 1.35;
+  }
+  header { border-bottom: 2px solid #1a1a1a; padding-bottom: 4mm; margin-bottom: 4mm; }
+  h1 { font-size: 14pt; letter-spacing: 1px; }
+  .sub { margin-top: 2mm; color: #444; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .group { border: 1px solid #999; border-radius: 3px; padding: 2.5mm; }
+  .group h2 {
+    font-size: 9.5pt; background: #1a1a1a; color: #fff;
+    padding: 1mm 2mm; border-radius: 2px; margin-bottom: 2mm;
+  }
+  ul { list-style: none; }
+  li { padding: 1.2mm 0; border-bottom: 1px dotted #ccc; }
+  li:last-child { border-bottom: none; }
+  .sym { color: #333; }
+  .card { font-weight: 700; font-family: "Consolas", "Menlo", monospace; }
+  .name { color: #555; }
+  footer { margin-top: 4mm; border-top: 1px solid #999; padding-top: 2mm; color: #444; }
+  .rule { display: flex; gap: 6mm; flex-wrap: wrap; }
+  .rule span::before { content: "· "; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GAZE 排查决策树 · 症状 → 卡</h1>
+  <p class="sub">先收三件套：跑起来的截图、控制台 / 引擎日志、探针读数（帧率、实体数、显存、GC、draw calls）。证据不足就转人工，不硬凑一张差不多的卡。</p>
+</header>
+
+<div class="grid">
+
+  <section class="group">
+    <h2>1 · 启动初始化</h2>
+    <ul>
+      <li><div class="sym">白屏 / 实体数 0 / 日志 undefined 读 add</div><div><span class="card">G-01</span> <span class="name">phaser-scene-boot-order 场景初始化顺序</span></div></li>
+      <li><div class="sym">碰撞不触发 / collider is not a function</div><div><span class="card">G-02</span> <span class="name">phaser-arcade-physics 物理挂载与碰撞</span></div></li>
+      <li><div class="sym">Nonexistent function / 类型信号缺失</div><div><span class="card">G-03</span> <span class="name">type-signal 类型 / 信号调用缺失</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>2 · 资源与色彩</h2>
+    <ul>
+      <li><div class="sym">纹理无图像数据 / 贴图未解码、路径写错</div><div><span class="card">G-04</span> <span class="name">three-color-space-and-env 贴图解码</span></div></li>
+      <li><div class="sym">colorSpace 警告 / 金属材质全黑无高光</div><div><span class="card">G-05</span> <span class="name">three-color-space-and-env 色彩空间</span></div></li>
+      <li><div class="sym">贴图丢失 / 画面色带、纯黑块</div><div><span class="card">G-06</span> <span class="name">asset-decode 资源解码完整性</span></div></li>
+      <li><div class="sym">无加载态 / 不能切画质 / 动态表现缺</div><div><span class="card">G-07</span> <span class="name">asset-experience 资源体验缺口</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>3 · 物理与相机</h2>
+    <ul>
+      <li><div class="sym">角色穿墙 / 碰撞体尺寸不符、分组图层错</div><div><span class="card">G-08</span> <span class="name">arcade-physics 碰撞体与穿墙</span></div></li>
+      <li><div class="sym">相机穿墙 / 转向生硬 / 视角迷路、不能回正</div><div><span class="card">G-09</span> <span class="name">camera-collision 相机约束与回正</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>4 · 性能与帧率</h2>
+    <ul>
+      <li><div class="sym">掉帧 / draw calls 偏高 / GC 抖动</div><div><span class="card">G-10</span> <span class="name">perf-batch-and-atlas 合批与图集</span></div></li>
+      <li><div class="sym">每帧新建临时对象 / GC 抬升、内存慢涨</div><div><span class="card">G-11</span> <span class="name">perf-alloc 帧内分配</span></div></li>
+      <li><div class="sym">图集 4096 警告 / 纹理尺寸过大</div><div><span class="card">G-12</span> <span class="name">perf-atlas-size 图集尺寸</span></div></li>
+      <li><div class="sym">开发机顺滑、普通设备进不去</div><div><span class="card">G-13</span> <span class="name">perf-device 设备档位与像素比</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>5 · UI 布局与可达性</h2>
+    <ul>
+      <li><div class="sym">容器超出画布 / 侧边黑边 / 刘海被挡</div><div><span class="card">G-14</span> <span class="name">ui-safe-area 安全区与溢出</span></div></li>
+      <li><div class="sym">键盘焦点不可见 / 动态不可降级 / 窄屏横溢</div><div><span class="card">G-22</span> <span class="name">accessibility 可达性缺口</span></div></li>
+      <li><div class="sym">触控目标过小、贴边、间距不足</div><div><span class="card">G-23</span> <span class="name">touch-target 触控目标尺寸</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>6 · 输入与点击</h2>
+    <ul>
+      <li><div class="sym">按键 / 摇杆方向与输入相反</div><div><span class="card">G-15</span> <span class="name">input-direction 输入轴映射</span></div></li>
+      <li><div class="sym">点击穿透到下层 / 按钮有时点不到</div><div><span class="card">G-21</span> <span class="name">click-through 事件穿透与拦截层</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>7 · 交互反馈与流程</h2>
+    <ul>
+      <li><div class="sym">两面同深度竞争 / 走动转动时闪烁</div><div><span class="card">G-16</span> <span class="name">z-fighting 深度冲突</span></div></li>
+      <li><div class="sym">暂停不能断 / 重开丢进度 / 复活等待久</div><div><span class="card">G-17</span> <span class="name">completeness-flow 流程闭环</span></div></li>
+      <li><div class="sym">按钮无按压态 / 无进度与完成反馈</div><div><span class="card">G-18</span> <span class="name">interaction-feedback 交互回应</span></div></li>
+      <li><div class="sym">空态报错页没有下一步、不可重试</div><div><span class="card">G-19</span> <span class="name">edge-states 边界状态</span></div></li>
+      <li><div class="sym">命中只有伤害数字、无停顿击退闪白</div><div><span class="card">G-24</span> <span class="name">game-feel 命中反馈层次</span></div></li>
+    </ul>
+  </section>
+
+  <section class="group">
+    <h2>8 · 信任与节奏</h2>
+    <ul>
+      <li><div class="sym">本地处理 / 上传行为 / 画质取舍交代缺失</div><div><span class="card">G-20</span> <span class="name">trust-notice 信任说明</span></div></li>
+      <li><div class="sym">一局一个节奏 / 无波次精英升级曲线</div><div><span class="card">G-25</span> <span class="name">pacing 节奏与重复动力</span></div></li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <div class="rule">
+    <span>两张卡都沾边：看谁的验证命令能更快证伪，不看谁分数高</span>
+    <span>查不到对应卡：明确转人工，不猜不编</span>
+    <span>本树只做排查，不做修复</span>
+  </div>
+</footer>
+</body>
+</html>

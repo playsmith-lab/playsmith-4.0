@@ -1,0 +1,206 @@
+{
+  "schema": "playsmith.spec-scaffold/1",
+  "generatedAt": "2026-12-03T16:15:16.037Z",
+  "protocol": "slot-filling：模型只填 10 个数字，结构由编译器基线规格提供",
+  "brief": "做一个一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟",
+  "model": {
+    "name": "qwen2.5-0.5b-instruct-q4_k_m",
+    "endpoint": "http://127.0.0.1:8082/v1",
+    "temperature": 0.8
+  },
+  "n": 5,
+  "runsPerTrial": 27,
+  "seed": 42,
+  "aggregate": {
+    "attempts": 5,
+    "parsed": 5,
+    "parsedRate": 1,
+    "gateAllPass": 0,
+    "gateAllPassRate": 0,
+    "copiedExampleCount": 1
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "ms": 7475,
+      "rawChars": 128,
+      "raw": "{\"hp\":60,\"speed\":620,\"damage\":40,\"rate\":8,\"enemyHp\":120,\"enemySpeed\":200,\"enemyDmg\":8,\"waveCount\":8,\"waveSize\":3,\"duration\":180}",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 272,
+        "total_tokens": 330,
+        "prompt_tokens_details": {
+          "cached_tokens": 271
+        }
+      },
+      "status": "GATE_FAIL",
+      "slots": {
+        "hp": 60,
+        "speed": 620,
+        "damage": 40,
+        "rate": 8,
+        "enemyHp": 120,
+        "enemySpeed": 200,
+        "enemyDmg": 8,
+        "waveCount": 8,
+        "waveSize": 3,
+        "duration": 180
+      },
+      "copiedExample": false,
+      "specHash": "259d7c20",
+      "gates": {
+        "pass": 9,
+        "fail": 1,
+        "exitCode": 1,
+        "verdictPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\playsmith-scaffold\\verdict-t1.md"
+      },
+      "avgVeteranTime": 30.151111111111113
+    },
+    {
+      "trial": 2,
+      "ms": 6530,
+      "rawChars": 127,
+      "raw": "{\"hp\":120,\"speed\":300,\"damage\":9,\"rate\":8,\"enemyHp\":30,\"enemySpeed\":140,\"enemyDmg\":8,\"waveCount\":6,\"waveSize\":8,\"duration\":120}",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 272,
+        "total_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 271
+        }
+      },
+      "status": "GATE_FAIL",
+      "slots": {
+        "hp": 120,
+        "speed": 300,
+        "damage": 9,
+        "rate": 8,
+        "enemyHp": 30,
+        "enemySpeed": 140,
+        "enemyDmg": 8,
+        "waveCount": 6,
+        "waveSize": 8,
+        "duration": 120
+      },
+      "copiedExample": true,
+      "specHash": "497324c9",
+      "gates": {
+        "pass": 9,
+        "fail": 1,
+        "exitCode": 1,
+        "verdictPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\playsmith-scaffold\\verdict-t2.md"
+      },
+      "avgVeteranTime": 41.12444444444444
+    },
+    {
+      "trial": 3,
+      "ms": 11256,
+      "rawChars": 127,
+      "raw": "{\"hp\":60,\"speed\":120,\"damage\":1,\"rate\":2,\"enemyHp\":120,\"enemySpeed\":140,\"enemyDmg\":8,\"waveCount\":4,\"waveSize\":8,\"duration\":120}",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 272,
+        "total_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 271
+        }
+      },
+      "status": "GATE_FAIL",
+      "slots": {
+        "hp": 60,
+        "speed": 120,
+        "damage": 1,
+        "rate": 2,
+        "enemyHp": 120,
+        "enemySpeed": 140,
+        "enemyDmg": 8,
+        "waveCount": 4,
+        "waveSize": 8,
+        "duration": 120
+      },
+      "copiedExample": false,
+      "specHash": "22fd61d5",
+      "gates": {
+        "pass": 7,
+        "fail": 3,
+        "exitCode": 1,
+        "verdictPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\playsmith-scaffold\\verdict-t3.md"
+      },
+      "avgVeteranTime": 21.694444444444443
+    },
+    {
+      "trial": 4,
+      "ms": 7520,
+      "rawChars": 128,
+      "raw": "{\"hp\":120,\"speed\":300,\"damage\":9,\"rate\":8,\"enemyHp\":120,\"enemySpeed\":200,\"enemyDmg\":8,\"waveCount\":6,\"waveSize\":8,\"duration\":120}",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 272,
+        "total_tokens": 330,
+        "prompt_tokens_details": {
+          "cached_tokens": 271
+        }
+      },
+      "status": "GATE_FAIL",
+      "slots": {
+        "hp": 120,
+        "speed": 300,
+        "damage": 9,
+        "rate": 8,
+        "enemyHp": 120,
+        "enemySpeed": 200,
+        "enemyDmg": 8,
+        "waveCount": 6,
+        "waveSize": 8,
+        "duration": 120
+      },
+      "copiedExample": false,
+      "specHash": "20213611",
+      "gates": {
+        "pass": 7,
+        "fail": 3,
+        "exitCode": 1,
+        "verdictPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\playsmith-scaffold\\verdict-t4.md"
+      },
+      "avgVeteranTime": 31.82777777777777
+    },
+    {
+      "trial": 5,
+      "ms": 8201,
+      "rawChars": 127,
+      "raw": "{\"hp\":30,\"speed\":300,\"damage\":9,\"rate\":8,\"enemyHp\":120,\"enemySpeed\":300,\"enemyDmg\":8,\"waveCount\":6,\"waveSize\":8,\"duration\":120}",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 272,
+        "total_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 271
+        }
+      },
+      "status": "GATE_FAIL",
+      "slots": {
+        "hp": 30,
+        "speed": 300,
+        "damage": 9,
+        "rate": 8,
+        "enemyHp": 120,
+        "enemySpeed": 200,
+        "enemyDmg": 8,
+        "waveCount": 6,
+        "waveSize": 8,
+        "duration": 120
+      },
+      "copiedExample": false,
+      "specHash": "38f1eaff",
+      "gates": {
+        "pass": 7,
+        "fail": 3,
+        "exitCode": 1,
+        "verdictPath": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\playsmith-scaffold\\verdict-t5.md"
+      },
+      "avgVeteranTime": 17.79
+    }
+  ],
+  "compareWithDirectSchema": "同模型同 brief 直写完整规格 schema：编译 0/5（见 evidence/model-bench-result.json）",
+  "boundary": "仅对应本机 llama.cpp + 该量化 + 该 brief；不构成对其他模型/量化的结论"
+}

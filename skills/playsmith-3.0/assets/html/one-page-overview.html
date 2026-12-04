@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH 一页总览</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b616e;
+    --line: #c9cfd8;
+    --bg: #ffffff;
+    --soft: #f2f4f7;
+    --accent: #1f4e8c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16mm 15mm;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+  main { max-width: 100%; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--accent); }
+  .lead { font-size: 12.5px; margin: 4px 0 12px; }
+  h2 { font-size: 13px; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .step { flex: 1; min-width: 120px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: var(--soft); }
+  .step b { display: block; font-size: 11px; color: var(--accent); margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; font-size: 10.5px; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  ul { margin: 4px 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  .cols { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cols > div { flex: 1; min-width: 260px; }
+  .note { color: var(--muted); font-size: 10px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { padding: 0; font-size: 10px; }
+    .step, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>PLAYSMITH · 玩匠 3.0 一页总览</h1>
+  <p class="lead">一句话把想法变成可玩的 2D 游戏：声明式规格 → 多画像离线试玩 → 闸门判分 → 单文件网页成品。零 npm 依赖，Node ≥18 即可离线复跑；工具负责量纲、验证与调参，模型负责结构与创意。</p>
+
+  <h2>链路五步</h2>
+  <div class="flow">
+    <div class="step"><b>1 · 一句 brief</b>玩法、题材、时长、难度预期，人话输入。</div>
+    <div class="step"><b>2 · 规格骨架</b>生成声明式 spec JSON；字段齐、量纲在带内，lint 静态校验。</div>
+    <div class="step"><b>3 · 离线试玩</b>三画像 × 多种种子跑满网格，记录 time / kills / wave / accuracy / 指纹。</div>
+    <div class="step"><b>4 · 闸门判分</b>11 条主闸门加审计层逐条出结论；FAIL 进入有界修复，SKIP 不算通过。</div>
+    <div class="step"><b>5 · 单文件成品</b>导出内联脚本与样式的 HTML，断网双击可玩；三件套指纹对齐归档。</div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>常用命令（仓库根目录执行）</h2>
+      <table>
+        <thead><tr><th>用途</th><th>命令</th></tr></thead>
+        <tbody>
+          <tr><td>离线自检串跑</td><td><code>node skills/playsmith-3.0/scripts/skill-selftest.mjs</code></td></tr>
+          <tr><td>arena 十条闸门自检</td><td><code>npm run gates</code></td></tr>
+          <tr><td>规格全量静态校验</td><td><code>node skills/playsmith-3.0/scripts/spec-lint.mjs</code></td></tr>
+          <tr><td>跑局并出 verdict</td><td><code>node skills/playsmith-3.0/scripts/runner.mjs --runs 27 --seed 42</code></td></tr>
+          <tr><td>复现指纹校验</td><td><code>node skills/playsmith-3.0/scripts/runner.mjs --verify</code></td></tr>
+          <tr><td>规格指纹计算</td><td><code>node skills/playsmith-3.0/scripts/fingerprint.mjs --spec 规格.json</code></td></tr>
+          <tr><td>塔防四条闸门</td><td><code>npm run td</code></td></tr>
+          <tr><td>行为探针 / 覆盖</td><td><code>npm run probe</code> · <code>npm run coverage</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>证据在哪</h2>
+      <ul>
+        <li><code>evidence/</code>：模型实测记录、审计基线、变异测试报告、探针矩阵、离线同源哈希对照。</li>
+        <li><code>examples/specs/</code>：arena、塔防、平台跳跃规格样例，均可被 lint 校验。</li>
+        <li><code>examples/templates/</code>：三个手写单文件演示样例。</li>
+        <li><code>assets/prompts/</code>：brief 转规格、修复、闸门设计、小模型槽位等提示模板。</li>
+        <li><code>assets/checksheets/</code>：规格、闸门、跑局、变异、文档、发布六份可勾选检查表。</li>
+        <li><code>references/</code>：字段口径、闸门设计、修复闭环、变异测试、导出纪律等参考分册。</li>
+      </ul>
+      <h2>品类边界</h2>
+      <ul>
+        <li>arena：十条主闸门闭环；塔防：四条专属判据；平台跳跃：目前只有行为探针，无专属闸门。</li>
+        <li>验收全绿只证明"不至于没法玩"，不证明"好玩"；难度上限、未接线信号属已声明盲区。</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">复跑口径：同规格同种子两轮指纹必须一致，换 brief 指纹必须不同；捕获口径只数闸门 FAIL，PARTIAL / SKIP 单列。本页为离线说明件，不引用外部资源。</p>
+</main>
+</body>
+</html>

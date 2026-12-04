@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH 验收报告模板</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b616e;
+    --line: #d9dde4;
+    --bg: #ffffff;
+    --soft: #f4f6f8;
+    --pass: #1c7a43;
+    --fail: #b3261e;
+    --skip: #8a6d1d;
+    --partial: #b25b16;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 28px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .meta { color: var(--muted); font-size: 13px; }
+  .summary { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0; }
+  .chip { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: var(--soft); }
+  .chip b { display: block; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  .PASS { color: var(--pass); font-weight: 600; }
+  .FAIL { color: var(--fail); font-weight: 600; }
+  .SKIP { color: var(--skip); font-weight: 600; }
+  .PARTIAL { color: var(--partial); font-weight: 600; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 24px; }
+  .missing li { color: var(--fail); }
+  @media print {
+    body { padding: 0; font-size: 12px; }
+    h2 { break-after: avoid; }
+    table { break-inside: avoid; }
+    .chip { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>PLAYSMITH 验收报告</h1>
+  <p class="meta">生成时间：{{generatedAt}} ｜ 技能根目录：{{skillRoot}} ｜ 口径：只搬运既有产物里的数字，缺证据写缺文件，不补跑、不估算。</p>
+
+  <section>
+    <h2>概览</h2>
+    <div class="summary">
+      <div class="chip">brief <b>{{brief}}</b></div>
+      <div class="chip">规格指纹 <b>{{specHash}}</b></div>
+      <div class="chip">试玩局数 <b>{{runs}}</b></div>
+      <div class="chip">画像 <b>{{personas}}</b></div>
+    </div>
+    <ul>
+      <li>种子：{{seeds}}</li>
+      <li>有 error 的局：{{errorRuns}}；软锁局：{{softRuns}}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>复现指纹（verify.json）</h2>
+    <table>
+      <tbody>
+        <tr><th>指纹 A（首轮 brief）</th><td>{{specHashA}}</td></tr>
+        <tr><th>指纹 C（换 brief）</th><td>{{specHashC}}</td></tr>
+        <tr><th>同参数两轮指纹一致</th><td class="{{sameParamsClass}}">{{sameParamsMatch}}</td></tr>
+        <tr><th>换 brief 指纹不同</th><td class="{{diffBriefClass}}">{{differentBriefDiffers}}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>arena 十条闸门</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>闸门</th><th>结论</th><th>证据</th></tr>
+      </thead>
+      <tbody>
+        <!-- 每行：<tr><td>01</td><td>编译通过</td><td class="PASS">PASS</td><td>genre=arena, hash=…</td></tr> -->
+        {{gateRows}}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>审计层结构判据</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>判据</th><th>结论</th><th>证据</th></tr>
+      </thead>
+      <tbody>
+        {{auditRows}}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>塔防专属闸门</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>闸门</th><th>结论</th><th>证据</th></tr>
+      </thead>
+      <tbody>
+        {{tdRows}}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>失败项清单</h2>
+    <p>{{failNote}}</p>
+    <table>
+      <thead>
+        <tr><th>编号</th><th>名称</th><th>结论</th><th>证据</th></tr>
+      </thead>
+      <tbody>
+        {{failRows}}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>缺文件 / 不可用清单</h2>
+    <ul class="missing">
+      {{missingItems}}
+    </ul>
+  </section>
+
+  <p class="note">SKIP 不计入通过；本报告只证明"不至于没法玩"，不证明"好玩"。平台跳跃、弹幕目前只有行为探针，没有专属闸门。</p>
+</main>
+</body>
+</html>

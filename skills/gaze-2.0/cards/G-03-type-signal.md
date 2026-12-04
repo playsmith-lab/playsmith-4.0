@@ -9,3 +9,10 @@
 - **来源**：页面推导（5260 错误码对照：Godot `Invalid call. Nonexistent function` → 类型 / 信号问题）。
 
 - **索引**：卡号 `G-03`；技能卡 `type-signal`；首读通道 listen；来源 页面推导（5260 错误码对照）。
+
+## 别误判成
+
+- G-01（初始化顺序是场景未启动，本卡对象已存在但调用失败）
+- G-48（数据解析报错先看 token 错误）
+
+- **关键词**：类型不存在、信号没连、方法调不到、Nonexistent function、type error、signal connect、null object call、空对象调用

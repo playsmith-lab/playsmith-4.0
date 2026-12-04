@@ -1,0 +1,302 @@
+[
+  {
+    "query": "打开页面一片白，啥都没有，控制台报 undefined 读 add",
+    "expect": ["G-01"],
+    "group": "启动初始化",
+    "log": "TypeError: Cannot read properties of undefined (reading 'add') at Scene.create (game.js:47:13)",
+    "probe": { "fps": 60, "entities": 0, "vram": 0, "gc": 0, "drawCalls": 0 }
+  },
+  {
+    "query": "游戏启动后白屏，探针显示实体数 0，场景没起来",
+    "expect": ["G-01"],
+    "group": "启动初始化",
+    "log": "Uncaught TypeError: Cannot read properties of undefined (reading 'add')",
+    "probe": { "fps": 60, "entities": 0, "vram": 0, "gc": 0, "drawCalls": 0 }
+  },
+  {
+    "query": "角色不碰撞，控制台说 collider is not a function，帧率掉到十几",
+    "expect": ["G-02"],
+    "group": "启动初始化",
+    "log": "Uncaught TypeError: collider is not a function",
+    "probe": { "fps": 12, "entities": 1, "vram": 0, "gc": 18, "drawCalls": 0 }
+  },
+  {
+    "query": "物理插件好像没挂上，物体直接掉出去，日志报 collider 不是函数",
+    "expect": ["G-02"],
+    "group": "启动初始化",
+    "log": "TypeError: collider is not a function at Physics.start (phaser.js:120)",
+    "probe": { "fps": 14, "entities": 1, "vram": 0, "gc": 20, "drawCalls": 0 }
+  },
+  {
+    "query": "Godot 调方法报 Nonexistent function，类型和信号可能没接对",
+    "expect": ["G-03"],
+    "group": "启动初始化",
+    "log": "Invalid call. Nonexistent function 'queue_free' in base 'Node2D'"
+  },
+  {
+    "query": "Invalid call. Nonexistent function，场景里点了没反应",
+    "expect": ["G-03"],
+    "group": "启动初始化",
+    "log": "Invalid call. Nonexistent function 'connect' on a non-existent signal"
+  },
+
+  {
+    "query": "贴图全黑，日志说 Texture marked for update but no image data",
+    "expect": ["G-04"],
+    "group": "资源与色彩",
+    "log": "THREE.WebGLRenderer: Texture marked for update but no image data"
+  },
+  {
+    "query": "模型材质发暗，纹理没解码出来，控制台报纹理无图像数据",
+    "expect": ["G-04"],
+    "group": "资源与色彩",
+    "log": "Texture marked for update but no image data at Material.compile"
+  },
+  {
+    "query": "金属材质全黑没高光，控制台有 colorSpace warning",
+    "expect": ["G-05"],
+    "group": "资源与色彩",
+    "log": "colorSpace warning: sRGB texture assigned to linear input"
+  },
+  {
+    "query": "贴图丢失出现色带和纯黑块，资源路径可能写错",
+    "expect": ["G-06"],
+    "group": "资源与色彩",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "部分贴图加载失败，画面有大块马赛克色带",
+    "expect": ["G-06"],
+    "group": "资源与色彩",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "静态截图好看，进去没有加载态也不能切画质，特效缺体验",
+    "expect": ["G-07"],
+    "group": "资源与色彩",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "角色穿墙，碰撞体尺寸跟贴图对不上，overlap 不触发",
+    "expect": ["G-08"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "碰撞分组图层错了，物体穿墙而过，overlap count 为 0",
+    "expect": ["G-08"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "物理碰撞时灵时不灵，碰撞框比角色小一圈",
+    "expect": ["G-08"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "相机跟着穿墙，转向生硬不能回正，视角迷路",
+    "expect": ["G-09"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "镜头撞进墙里，没有阻尼和重置视角，俯仰角度不受限",
+    "expect": ["G-09"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "相机穿到场景外面，回不到正面视角",
+    "expect": ["G-09"],
+    "group": "物理与相机",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "好卡，掉到 38 帧，draw calls 412，GC 一次 22ms",
+    "expect": ["G-10"],
+    "group": "性能与帧率",
+    "probe": { "fps": 12, "entities": 12, "vram": 180, "gc": 22, "drawCalls": 412 }
+  },
+  {
+    "query": "帧率低还抖，大量 draw call 和 GC 抖动，批量合批有问题",
+    "expect": ["G-10"],
+    "group": "性能与帧率",
+    "probe": { "fps": 18, "entities": 30, "vram": 180, "gc": 25, "drawCalls": 380 }
+  },
+  {
+    "query": "GC 一直抬升，帧循环里在 new 临时向量和对象",
+    "expect": ["G-11"],
+    "group": "性能与帧率",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 20, "drawCalls": 80 }
+  },
+  {
+    "query": "每帧分配对象，内存慢慢涨，GC 回收频繁",
+    "expect": ["G-11"],
+    "group": "性能与帧率",
+    "probe": { "fps": 55, "entities": 12, "vram": 140, "gc": 18, "drawCalls": 80 }
+  },
+  {
+    "query": "控制台 WARN texture atlas 4096×4096，图集太大 draw call 偏高",
+    "expect": ["G-12"],
+    "group": "性能与帧率",
+    "log": "WARN texture atlas 4096×4096 ×3",
+    "probe": { "fps": 38, "entities": 12, "vram": 180, "gc": 4, "drawCalls": 412 }
+  },
+  {
+    "query": "开发机顺滑，普通手机进不去，没有画质档位和像素比上限",
+    "expect": ["G-13"],
+    "group": "性能与帧率",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "按钮容器超出画布，两侧有黑边，safe-area 没留",
+    "expect": ["G-14"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "界面横向溢出，贴边显示不全，刘海屏被挡",
+    "expect": ["G-14"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "键盘焦点看不见，减动态效果不可用，窄屏横向滚动",
+    "expect": ["G-22"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "无障碍缺口：焦点态缺失，动态效果没法降级",
+    "expect": ["G-22"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "触控按钮太小贴边，拇指容易点错，间距不够 8px",
+    "expect": ["G-23"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "可点区域不足 44×44，挨着屏幕边缘",
+    "expect": ["G-23"],
+    "group": "UI 布局与可达性",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "按键方向反了，按右角色往左走，输入轴映射接反",
+    "expect": ["G-15"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "摇杆位移方向跟实际操作相反，反转开关接反",
+    "expect": ["G-15"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "上下左右映射错位，移动方向跟输入不一致",
+    "expect": ["G-15"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "按钮点不到，点击穿透到下层，拦截层命中区错了",
+    "expect": ["G-21"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "弹窗底下的按钮被点穿，事件穿透到下层元素",
+    "expect": ["G-21"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "点击有时命中有时落空，遮挡层没有正确拦截",
+    "expect": ["G-21"],
+    "group": "输入与点击",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "两个面同深度打架，走动转动时画面一直闪烁",
+    "expect": ["G-16"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "暂停不能中断流程，重开丢进度，死亡后半天才能操作",
+    "expect": ["G-17"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "按按钮没反应也没进度提示，操作后不知道动没动",
+    "expect": ["G-18"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "完成任务没有反馈，按压态和处理进度都缺",
+    "expect": ["G-18"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "空态报错页没有下一步，重试取消都不可点，死在错误页",
+    "expect": ["G-19"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "打中敌人只有伤害数字，没有停顿击退闪白等手感反馈",
+    "expect": ["G-24"],
+    "group": "交互反馈与流程",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+
+  {
+    "query": "不知道数据是本地处理还是上传，隐私说明找不到",
+    "expect": ["G-20"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "画质取舍和上传行为没写清楚，信任说明缺失",
+    "expect": ["G-20"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "界面和说明里查不到本地处理、上传行为、画质三条交代",
+    "expect": ["G-20"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "一局从头到尾一个节奏，没有波次精英升级选择和难度曲线",
+    "expect": ["G-25"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "玩两局就腻，缺起承转合和重复游玩动力",
+    "expect": ["G-25"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  },
+  {
+    "query": "敌人平铺直叙，没有精英压力和三选一成长",
+    "expect": ["G-25"],
+    "group": "信任与节奏",
+    "probe": { "fps": 60, "entities": 12, "vram": 120, "gc": 4, "drawCalls": 80 }
+  }
+]

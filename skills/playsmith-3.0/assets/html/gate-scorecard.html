@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH 闸门打分卡 · 11 条主闸门</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b616e;
+    --line: #c9cfd8;
+    --bg: #ffffff;
+    --soft: #f2f4f7;
+    --pass: #1c7a43;
+    --fail: #b3261e;
+    --skip: #8a6d1d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18mm 14mm;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  main { max-width: 100%; margin: 0 auto; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+  .head-grid { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .field { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--soft); min-width: 180px; flex: 1; }
+  .field b { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+  .blank { display: inline-block; min-width: 120px; border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; font-size: 11px; }
+  td.num { text-align: center; width: 34px; }
+  td.verdict { width: 96px; text-align: center; }
+  td.evidence { width: 30%; }
+  .vline { display: inline-block; min-width: 70px; border-bottom: 1px solid var(--line); }
+  .legend { display: flex; gap: 16px; margin: 10px 0; font-size: 11px; color: var(--muted); }
+  .legend span b { color: var(--ink); }
+  .summary { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--soft); }
+  .summary p { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 10px; margin-top: 10px; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    body { padding: 0; font-size: 10.5px; }
+    h1 { break-after: avoid; }
+    table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>闸门打分卡 · 11 条主闸门</h1>
+  <p class="meta">口径与 scripts/gates.mjs、scripts/gates-audit.mjs、assets/gate-catalog.md 一致。结论栏手写填入 PASS / FAIL / PARTIAL / SKIP；SKIP 不计入通过，证据不足先补 trace 通道。</p>
+
+  <div class="head-grid">
+    <div class="field"><b>规格 / specHash</b><span class="blank"></span></div>
+    <div class="field"><b>试玩局数 · 画像 · 种子</b><span class="blank"></span></div>
+    <div class="field"><b>核对人 / 日期</b><span class="blank"></span></div>
+  </div>
+
+  <div class="legend">
+    <span><b>PASS</b> 证据满足阈值</span>
+    <span><b>FAIL</b> 出带或断链</span>
+    <span><b>PARTIAL</b> 部分局成立，单列</span>
+    <span><b>SKIP</b> 缺证据，不代表通过</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>闸门</th><th>判什么 / 阈值带</th><th>结论</th><th>证据（实测值 · trace 字段）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">01</td><td>编译通过</td><td>规格 normalize 后进入确定性状态机；genre 合法、字段齐、类型对。缺 genre 判 FAIL，trace 无 spec 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">02</td><td>首屏非空</td><td>全部局 time &gt; 0；首屏有玩家实体与初始敌人。存在 time=0 判 FAIL，缺 time 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">03</td><td>控制台无 error</td><td>0 局 errors 非空；无未捕获异常。有非空 errors 判 FAIL，未采集记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">04</td><td>核心交互可完成</td><td>全部局 kills &gt; 0；主动作可触发、有反馈。0 击杀判 FAIL，部分局击杀记 PARTIAL，缺 kills 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">05</td><td>无软锁</td><td>0 局 softlock；时限内结束，不卡死不等待。duration+4 秒仍 running 记软锁；未采集记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">06</td><td>同种子可复现</td><td>0 组 seed+persona 同键不同 hash；同规格同种子两次指纹一致。种子/hash 对不足 2 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">07</td><td>难度带内</td><td>老手 time 均值 90–200 秒；出带判 FAIL，无老手样本记 SKIP；贴上限不算通过。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">08</td><td>成长曲线不塌</td><td>每局 kills ≥ wave − 1；击杀随波次增长。不满足判 FAIL，缺 kills/wave 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">09</td><td>TTK 与命中率达标</td><td>全局 accuracy 均值 30%–75%；过高说明吸附过强，同样出带。缺 accuracy 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">10</td><td>1 秒爆发公平</td><td>max1sDamage 最大值 ≤ 40；不存在反应不过来的瞬时掉血。未采集记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+      <tr><td class="num">11</td><td>画像与种子区分度</td><td>同画像跨种子指纹数 = 种子数；同种子三画像至少 2 种指纹。无 hash 记 SKIP。</td><td class="verdict"><span class="vline"></span></td><td class="evidence"></td></tr>
+    </tbody>
+  </table>
+
+  <section class="summary">
+    <p>PASS 计数：<span class="blank"></span>　FAIL 计数：<span class="blank"></span>　PARTIAL：<span class="blank"></span>　SKIP：<span class="blank"></span></p>
+    <p>判定：0 FAIL 且 0 SKIP 方可交付；存在 FAIL 进入分诊与有界修复；存在 SKIP 先补 trace 通道后重跑。</p>
+    <p>遗留问题 / 待补项：<span class="blank" style="min-width:320px;"></span></p>
+  </section>
+
+  <p class="note">品类分开：arena 十条不套塔防；塔防走 gates-td.mjs 四条；平台跳跃只认行为探针。本卡只证明"不至于没法玩"，不证明"好玩"。</p>
+</main>
+</body>
+</html>

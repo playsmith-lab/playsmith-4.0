@@ -142,6 +142,32 @@ if (trace?.brief && TD_ROUTE.test(trace.brief) && trace?.spec?.genre !== "tower-
 }
 
 const result = judge(trace);
+
+// 反向用例：证明判据真的能判死，而不只是对良性样本点头
+if (selftest) {
+  const base = trace.runs[0];
+  const cases = [
+    { label: "老手存活 400s（出 90–200s 带）", gate: 7, runs: [{ ...base, persona: "veteran", time: 400 }] },
+    { label: "平均命中率 5%（低于 30%）", gate: 9, runs: [{ ...base, accuracy: 0.05 }] },
+    { label: "1 秒掉血 100（超上限 40）", gate: 10, runs: [{ ...base, max1sDamage: 100 }] },
+    { label: "控制台有 error", gate: 3, runs: [{ ...base, errors: ["TypeError: x is undefined"] }] },
+    { label: "同种子指纹分叉", gate: 6, runs: [{ ...base, seed: 7, persona: "novice", hash: "h1" }, { ...base, seed: 7, persona: "novice", hash: "h2" }] },
+  ];
+  let caught = 0;
+  for (const c of cases) {
+    const r = judge({ ...trace, runs: c.runs });
+    const g = r.gates.find((x) => x.n === c.gate);
+    const ok = Boolean(g) && g.verdict === "FAIL";
+    if (ok) caught += 1;
+    console.log(`[GATES][selftest] ${ok ? "拦住" : "漏网"} · ${c.label} -> 闸门 ${String(c.gate).padStart(2, "0")} ${g ? g.verdict : "缺失"}`);
+  }
+  console.log(`[GATES][selftest] 反向用例 ${caught}/${cases.length} 拦住`);
+  if (caught !== cases.length) {
+    console.error("[GATES][selftest] 有判据判不死，自检不通过");
+    process.exit(1);
+  }
+}
+
 const md = render(result);
 const out = get("out", selftest ? "" : "verdict.md");
 if (out) {

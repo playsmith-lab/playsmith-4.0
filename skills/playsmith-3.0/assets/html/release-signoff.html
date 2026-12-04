@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH 发布签核单</title>
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5b616e;
+    --line: #c9cfd8;
+    --bg: #ffffff;
+    --soft: #f2f4f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18mm 14mm;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  main { max-width: 100%; margin: 0 auto; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+  .head-grid { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .field { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--soft); min-width: 180px; flex: 1; }
+  .field b { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+  .blank { display: inline-block; min-width: 120px; border-bottom: 1px solid var(--line); }
+  ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 7px 0; }
+  .group { border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 10px 0; background: #fff; }
+  .group h2 { font-size: 13px; margin: 0 0 6px; }
+  .box { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--ink); border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+  .sign { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--soft); }
+  .sign-row { display: flex; gap: 18px; flex-wrap: wrap; margin: 8px 0; }
+  .sign-row div { flex: 1; min-width: 160px; }
+  .note { color: var(--muted); font-size: 10px; margin-top: 10px; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    body { padding: 0; font-size: 10.5px; }
+    .group, .sign { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>发布签核单 · 12 项</h1>
+  <p class="meta">口径与 agents/release-auditor.md、references/15-export-html.md、references/18-caliber-and-claims.md 一致。任一项不勾不发布；证据不足标待补，不用主观判断替代。</p>
+
+  <div class="head-grid">
+    <div class="field"><b>发布物 / 版本</b><span class="blank"></span></div>
+    <div class="field"><b>规格 specHash</b><span class="blank"></span></div>
+    <div class="field"><b>日期</b><span class="blank"></span></div>
+  </div>
+
+  <section class="group">
+    <h2>一、验收基线</h2>
+    <ol>
+      <li><span class="box"></span><b>离线自检全绿</b>：skill-selftest 退出码 0；arena 闸门、审计层、塔防闸门结论可查；缺失组件记 SKIP，不计 FAIL。</li>
+      <li><span class="box"></span><b>闸门 0 FAIL</b>：本次 trace 对应 verdict 无 FAIL；PARTIAL 单列并有处置；SKIP 已登记待补通道，未计入通过；未用旧版 verdict 顶替。</li>
+      <li><span class="box"></span><b>规格静态校验全量 PASS</b>：spec-lint 对 examples/specs 全量退出码 0；新增与既有规格一并通过，无字段缺失、量纲越界、品类不明。</li>
+      <li><span class="box"></span><b>复现校验通过</b>：verify 记录同参数两轮指纹一致、换 brief 指纹不同；指纹可被 fingerprint 脚本复算对照。</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2>二、产物完整性</h2>
+    <ol start="5">
+      <li><span class="box"></span><b>单文件 HTML 离线可开</b>：脚本与样式全部内联；无外链标签、无导入语句、无外部地址、无本地素材路径、无联网请求；断网双击首屏非空、主动作可触发、一局能结束。</li>
+      <li><span class="box"></span><b>三件套指纹对齐</b>：HTML、trace.json、verdict.md 出自同一次闭环；页面记录指纹与 trace.specHash 一致；换规格后整套重出，未只替换其中一件。</li>
+      <li><span class="box"></span><b>证据归档齐全</b>：模型实测、审计基线、变异报告、探针矩阵在证据目录可回溯；报告数字与脚本输出一致；过程证据未打进运行件。</li>
+      <li><span class="box"></span><b>文档可复跑</b>：文档内命令可原样执行；脚本名、参数、路径与现有文件一致；无占位残留；阈值三处一致；数字带出处。</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2>三、发布纪律（不许假 CI / 不许造假）</h2>
+    <ol start="9">
+      <li><span class="box"></span><b>不许假 CI</b>：不伪造持续集成通过记录；不把未跑成的关卡写成已跑；不在检查里跳过失败项后报绿；所有 PASS 对应真实退出码与 trace 证据。</li>
+      <li><span class="box"></span><b>不许挑局凑绿</b>：不删除失败种子、不剔除软锁局 / 报错局、不临时换温和种子；三画像与固定种子网格原样计入；异常在归档可查。</li>
+      <li><span class="box"></span><b>不许夸大口径</b>：可玩只证明"不至于没法玩"，不证明"好玩"；探针通过不写成闸门验收；未跑档位、未接线信号、盲区如实标注；不用强模型样本代替小模型结论。</li>
+      <li><span class="box"></span><b>边界与授权核对</b>：目录无临时文件混入交付；vendor 镜像只读未改；协议与素材版权说明到位；未提交密钥、本机绝对路径、调试日志；本次发布只在约定范围内新增文件，未覆盖既有产物。</li>
+    </ol>
+  </section>
+
+  <section class="sign">
+    <div class="sign-row">
+      <div>发布人签字：<span class="blank"></span></div>
+      <div>复核人签字：<span class="blank"></span></div>
+      <div>结论：□ 准予发布　□ 退回修复</div>
+    </div>
+    <div>遗留 SKIP / 待补项：<span class="blank" style="min-width:360px;"></span></div>
+  </section>
+
+  <p class="note">签核依据必须指到本次归档的 trace、verdict 或报告文件；写不出出处的赞美词与承诺，发布前删除。</p>
+</main>
+</body>
+</html>

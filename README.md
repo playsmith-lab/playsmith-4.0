@@ -67,6 +67,13 @@ npm run playtest
 - 闸门只证明“不至于没法玩”，不证明“好玩”；好玩要真人坐下来说了算。
 - 本仓库不提供 Unity / UE / Godot / Three / Phaser 工程脚手架，交付物是单文件 HTML 游戏。
 
+## 远端仓库与 CI 状态
+
+- 公开仓库：**https://github.com/playsmith-lab/playsmith-3.0**（Public，默认分支 `main`）
+- **CI 未运行**：`.github/workflows/verify.yml` 已在本地仓库中，但首轮上传时 token 缺少 workflow scope，该文件未进远端。因此本 README **不提供任何 CI 通过徽章**，远端也没有可引用的 Actions 运行记录——这一项按 `not_run` 记，不要当通过。
+- 复现口径以本地为准：`node scripts/verify-all.mjs`（7 PASS / 0 FAIL / 0 SKIP，exit 0）。等你自己有 workflow scope 时把该文件提交上去，CI 才会第一次真正跑。
+- 仓库名与技能包名已统一为 `playsmith-3.0`，克隆后目录结构与 `skills/playsmith-3.0/` 一致，可直接放进 Agent 技能目录。
+
 ## 许可与来源
 
 MIT，见 `LICENSE`。页面、三个技能包、工具、文档均为原创，未使用第三方美术素材、图片或音频。
