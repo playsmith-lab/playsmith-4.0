@@ -11,10 +11,12 @@
  *   node tools/probe.mjs --expect entities>0 --expect kills>0 --steps 1800 --seed 1
  *   node tools/probe.mjs --game dist/game.html --expect entities>0 --json
  *   node tools/probe.mjs --game a.html --game b.html --out evidence/probe.json
+ *   node tools/probe.mjs --expect entities>0 --strict   # 要求每个目标都至少命中一条
  *
  * 指标: 目标 state() 里的数值字段，另加派生指标
  *   entities = enemies + bullets + towers + drones（活着的可交互对象）
- *   某目标不暴露该指标时记 n/a，不伪造 0；整体判定要求「至少一个目标命中且没有目标失败」。
+ *   某目标不暴露该指标时记 n/a，不伪造 0；默认整轮判定要求「至少一个目标命中且没有目标失败」，
+ *   报告里逐目标打 PASS / FAIL / N/A，并给出命中目标数；--strict 时要求每个目标都命中。
  *
  * 退出码: 0 全部命中；1 有指标缺失了目标、表达式不成立或参数写错。
  * 纯 Node ≥18，零 npm 依赖。
@@ -116,7 +118,8 @@ for (const file of targets) {
       const pass = cmp[p.op](v, p.value);
       return { ...p, verdict: pass ? "PASS" : "FAIL", actual: v };
     });
-    row.ok = row.checks.every((c) => c.verdict !== "FAIL");
+    row.hit = row.checks.some((c) => c.verdict === "PASS");
+    row.ok = row.checks.length > 0 && row.checks.every((c) => c.verdict !== "FAIL") && row.hit;
   } catch (e) {
     row.error = e?.message ?? String(e);
   }
@@ -127,17 +130,21 @@ const allChecks = rows.flatMap((r) => r.checks ?? []);
 const anyPass = allChecks.some((c) => c.verdict === "PASS");
 const anyFail = allChecks.some((c) => c.verdict === "FAIL");
 const onlyNa = allChecks.length > 0 && allChecks.every((c) => c.verdict === "n/a");
-const ok = !anyFail && anyPass && !onlyNa && rows.every((r) => !r.error);
+const strict = has("strict");
+const hitTargets = rows.filter((r) => r.ok).length;
+const ok = !anyFail && anyPass && !onlyNa && rows.every((r) => !r.error) && (!strict || rows.every((r) => r.ok));
 
 const report = {
   tool: "probe",
-  version: "1.0.0",
+  version: "1.1.0",
   generatedAt: new Date().toISOString(),
   command: ["node tools/probe.mjs", ...args].join(" "),
   steps,
   seed,
   expect: expects,
+  strict,
   ok,
+  hitTargets,
   rows,
 };
 
@@ -148,10 +155,12 @@ if (!asJson) {
       continue;
     }
     const head = (r.checks ?? []).map((c) => `${c.raw} → ${c.verdict}${c.actual === null ? "" : `（实测 ${c.actual}）`}`).join(" · ");
-    console.log(`${r.ok ? "PASS" : "FAIL"} ${r.file}`);
+    const status = r.ok ? "PASS" : (r.checks ?? []).some((c) => c.verdict !== "n/a") ? "FAIL" : "N/A ";
+    console.log(`${status} ${r.file}`);
     console.log(`      ${head}`);
   }
-  console.log(`[probe] ${ok ? "全部命中" : "未通过"} · ${rows.length} 个目标 · ${steps} 步 · seed=${seed}`);
+  const anyNa = allChecks.some((c) => c.verdict === "n/a");
+  console.log(`[probe] ${ok ? "通过" : "未通过"} · ${hitTargets}/${rows.length} 个目标命中${anyNa ? "（其余目标该指标 n/a，不计命中）" : ""} · ${steps} 步 · seed=${seed}${strict ? " · strict" : ""}`);
 }
 
 if (outPath) {

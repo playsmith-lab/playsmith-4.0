@@ -134,10 +134,11 @@ if (args.includes("--brief") && !args.includes("--trace")) {
       "arena 十条闸门不覆盖该品类，不能拿 arena 全绿冒充这一类验收。",
       "",
     ].join("\n");
-    const out = get("out", "");
+    const out = get("out", ".verify/brief-gate.md");
     if (out) {
       mkdirSync(dirname(resolve(out)), { recursive: true });
       writeFileSync(resolve(out), md, "utf8");
+      console.error(`[GATES] REJECT 报告 -> ${out}`);
     }
     console.error(`[GATES] REJECT 品类错配：${range.requested} → ${range.mappedCn}（${range.reason}）`);
     process.exit(2);

@@ -16,7 +16,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
-import { dirname, join, resolve, basename } from "node:path";
+import { dirname, join, resolve, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -348,7 +348,7 @@ function main() {
     version: "1.0.0",
     generatedAt: new Date().toISOString(),
     command: `node scripts/gates-td.mjs --template ${args.template} --out ${args.out}`,
-    template: tplPath,
+    template: relative(skillRoot, tplPath).split("\\").join("/"),
     templateName: basename(tplPath),
     scenarios: {
       auto: { steps: args.steps, seeds: CFG.autoSeeds },

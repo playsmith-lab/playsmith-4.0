@@ -68,7 +68,7 @@ node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/ga
 - 标定过程与前后值写进 `--json` 输出的 `calibration` 字段（`before / after / rounds / ease / duration`）。
 - 不想要这段就加 `--no-tune`，此时按 brief 直译交付，闸门该 FAIL 就 FAIL。
 
-实测一例：「一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟」直译后老手平均 29.7s（带外），标定 2 轮、`ease=0.5`、时长 60→210s，老手 112.5s，27 局 **10 PASS / 0 FAIL**（specHash `9eeaabdb`）。另一例「五分钟一局」直译 191.8s 偏简单，`ease=-0.2` 收到 128.5s，同样 10 PASS。
+实测一例：「一命弹幕竞技场，敌人会分裂，三十秒一局，新手也要能活过一分钟」直译后老手平均 29.7s（带外），标定 1 轮、`ease=0.5`、时长 60→210s，老手 112.5s，27 局 **10 PASS / 0 FAIL**（specHash `9eeaabdb`）。另一例「五分钟一局」直译 191.8s 偏简单，`ease=-0.2` 收到 128.5s，同样 10 PASS。
 
 ## 局数口径（三个数字别混）
 

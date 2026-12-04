@@ -1,9 +1,9 @@
 {
   "tool": "gates-td",
   "version": "1.0.0",
-  "generatedAt": "2026-12-03T16:16:40.109Z",
-  "command": "node scripts/gates-td.mjs --template examples/templates/towerline.html --out evidence\\td-verdict.md",
-  "template": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-03\\new-chat-9\\PLAYSMITH-源码包\\PLAYSMITH-source\\skills\\playsmith-3.0\\examples\\templates\\towerline.html",
+  "generatedAt": "2026-12-04T04:43:30.289Z",
+  "command": "node scripts/gates-td.mjs --template examples\\templates\\towerline.html --out skills/playsmith-3.0/evidence/td-verdict.md",
+  "template": "examples/templates/towerline.html",
   "templateName": "towerline.html",
   "scenarios": {
     "auto": {
