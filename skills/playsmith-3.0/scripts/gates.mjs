@@ -10,6 +10,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { rangeCheck } from "../lib/arena-runtime.mjs";
 
 const args = process.argv.slice(2);
 const get = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -114,6 +115,35 @@ function render(r) {
   lines.push("");
   lines.push("缺字段的项写 SKIP，不代表通过。补齐 trace 后重跑。");
   return lines.join("\n");
+}
+
+// --brief 单独使用时只做品类错配守卫：brief 不在能力内就 exit 2，绝不出具 PASS。
+// （VERIFY.md V6 用的就是这条入口；以前文档写了、代码没实现。）
+if (args.includes("--brief") && !args.includes("--trace")) {
+  const brief = get("brief", "");
+  const range = rangeCheck(brief);
+  if (!range.ok) {
+    const md = [
+      "# 验收报告 · 品类错配",
+      "",
+      `- brief：${brief}`,
+      `- 判定：REJECT（exit 2）`,
+      `- 原因：${range.reason || "不在当前能力内"}`,
+      `- 映射：${range.requested} → ${range.mappedCn}（${range.mapped}）`,
+      "",
+      "arena 十条闸门不覆盖该品类，不能拿 arena 全绿冒充这一类验收。",
+      "",
+    ].join("\n");
+    const out = get("out", "");
+    if (out) {
+      mkdirSync(dirname(resolve(out)), { recursive: true });
+      writeFileSync(resolve(out), md, "utf8");
+    }
+    console.error(`[GATES] REJECT 品类错配：${range.requested} → ${range.mappedCn}（${range.reason}）`);
+    process.exit(2);
+  }
+  console.log(`[GATES] brief 落在支持品类内：${range.mappedCn}（genre=${range.mapped}）`);
+  process.exit(0);
 }
 
 const selftest = args.includes("--selftest");

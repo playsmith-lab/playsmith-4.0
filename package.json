@@ -17,6 +17,10 @@
     "coverage": "node skills/playsmith-3.0/scripts/behavior-coverage.mjs",
     "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest",
     "test:physics": "node tools/physics-test.mjs",
+    "compile": "node tools/compile.mjs",
+    "probe:expect": "node tools/probe.mjs --expect entities>0",
+    "perf": "node tools/perf.mjs",
+    "headless": "node examples/templates/headless-check.mjs",
     "test": "node tests/run-tests.mjs"
   },
   "dependencies": {},

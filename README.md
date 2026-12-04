@@ -15,7 +15,11 @@ npm run verify
 # 2. 只跑竞技场 27 局 + 10 项闸门（等价于 verify 的第一项）
 npm run playtest
 
-# 3. 看成品页面：直接用浏览器打开 page/index.html（断网可开，无构建步骤）
+# 3. 一句话 → 单文件游戏（这里用包内 10/10 的成品规格演示）
+node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify
+#    换成 --brief "你的需求" 走真实 brief→规格 路径；闸门拒绝就如实报 FAIL，不粉饰
+
+# 4. 看成品页面：直接用浏览器打开 page/index.html（断网可开，无构建步骤）
 ```
 
 > 本仓库零依赖，不需要 `npm install`。验收产物写到系统临时目录，跑完自动清理，不在仓库里留 `trace.json` / `verdict.md` / `verify.json`。
@@ -26,9 +30,13 @@ npm run playtest
 | --- | --- | --- |
 | `page/index.html` | 线上页面源码，HTML/CSS/JS 单文件，无构建步骤 | 双击打开；**视觉 / 布局 / 交互冻结** |
 | `skills/playsmith-3.0/` | 核心技能：规格编译、多画像试玩、arena + 塔防闸门、行为探针、覆盖探针、模型实测台 | 脚本见下表；字段表见 `references/spec-fields.md` |
-| `skills/gaze-2.0/` | GAZE 故障排查：25 张症状卡 + `gaze.py` 本地规则路由 | `python gaze.py --selftest` 自检 |
+| `skills/gaze-2.0/` | GAZE 故障排查：60 张症状卡 + `gaze.py`（491 行）本地规则路由 | `python gaze.py --selftest` 自检 |
 | `skills/delivery-discipline-3.0/` | 交付纪律：愿望回执 → 3+1−1 配成熟件 → 30 秒验货 | 读 `SKILL.md` 照做，或整个文件夹放进 Agent 技能目录 |
 | `tools/model-loop.mjs` | 可选工具：brief → OpenAI 兼容端点 → 规格 JSON → 字段校验 → 一次修复机会，落原始记录 | `node tools/model-loop.mjs --endpoint <url> --model <name> --out evidence/local.json` |
+| `tools/compile.mjs` | brief / preset → `spec.json` → 单文件 HTML；`--verify` 直连 27 局闸门 | `node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify` |
+| `tools/probe.mjs` | 行为探针 CLI，真解析 `--expect`，不认识或不成立的表达式非 0 退出 | `node tools/probe.mjs --expect entities>0` |
+| `tools/perf.mjs` | headless 仿真预算（fps / drawcalls），明确不冒充 GPU 帧率 | `node tools/perf.mjs --budget 60fps --drawcalls 200` |
+| `examples/templates/headless-check.mjs` | 三模板 × 双种子 6 次无浏览器冒烟 | `node examples/templates/headless-check.mjs` |
 | `examples/specs/` | 三份规格样例：`arena-basic.json`、`arena-hardcore.json`、`tower-defense.json` | 对照 `references/spec-fields.md`；文件头 `_meta` 写明 brief 类型与预期闸门 |
 | `evidence/` | 模型在环实测的原始记录（只增不改） | 直接看 JSON：原始响应、耗时、错误清单、修复轮次 |
 | `docs/` | 创作手记（Word）与说明文档 | Word 打开手记 |
@@ -44,7 +52,11 @@ npm run playtest
 | 4 | `npm run probe`（`behavior-probe.mjs`） | 塔防 / 平台 / 弹幕三模板行为断言 + 同种子确定性 | 三行 `PASS`，断言全过，exit 0 |
 | 5 | `npm run coverage`（`behavior-coverage.mjs`） | 三模板状态格 / 状态转移覆盖下限 | 表内三行 `PASS`，exit 0 |
 | 6 | `npm run bench`（`model-bench.mjs --selftest`） | 编译 → 27 局 → 闸门 管线可用（离线自检，不算任何模型成绩） | selftest 闸门全过；未给端点时 `status: not-run`，不写臆造数字 |
-| 7 | `python skills/gaze-2.0/gaze.py --selftest` | 25 张症状卡路由自检 | `自测结果：5/5 通过`，exit 0；Python 不可用记 SKIP |
+| 7 | `python skills/gaze-2.0/gaze.py --selftest` | 60 张症状卡路由自检 | `自测结果：5/5 通过`，exit 0；Python 不可用记 SKIP |
+| 8 | `node tools/compile.mjs --preset neon-requiem --out dist/spec.json --html dist/game.html --verify` | brief/成品规格 → 规格 JSON → 单文件 HTML → 27 局闸门 | `[GATES] 10 PASS / 0 FAIL / 0 SKIP`；specHash `92938d38`；HTML 约 463 KB；exit 0 |
+| 9 | `node tools/probe.mjs --expect entities>0` | 三模板行为探针 + `--expect` 真判定 | 塔防实测 6、弹幕实测 60、平台该指标记 n/a；exit 0 |
+| 10 | `node tools/perf.mjs --budget 60fps --drawcalls 200` | headless 仿真预算 | 仿真最差远高于 60fps，峰值 26/200 drawcalls；exit 0；浏览器帧率记 not_run |
+| 11 | `node examples/templates/headless-check.mjs` | 三模板 × 双种子 6 次冒烟 | `6/6 通过`，exit 0 |
 
 单项脚本都在 `skills/playsmith-3.0/scripts/`；`npm run verify` 按上表顺序串跑，任一 FAIL 退 1。
 

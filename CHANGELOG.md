@@ -9,13 +9,18 @@
 - 新增 `examples/specs/`：`arena-basic.json`、`arena-hardcore.json`、`tower-defense.json` 三份可对照字段表的规格样例，文件头 `_meta` 写明对应 brief 类型与预期闸门。
 - 新增 `.github/`：bug 报告 / 规格诉求两张 issue 模板、PR 模板、Node 18/20 矩阵的 `verify.yml`（CI 文件仅本地准备，未触发任何远端动作）。
 - 重写根 `README.md`：快速开始、仓库结构、验收矩阵、局数口径与覆盖边界；新增 `CONTRIBUTING.md`。
+- 新增 `tools/compile.mjs`：brief / `--preset neon-requiem` → `spec.json` → 单文件 HTML；`--verify` 直接调 runner 跑 27 局并过闸门。HTML 内联同一份 vendor 运行时，rookie 画像下同种子哈希与离线 `runGame` 逐位一致（seed 11/42/77：`b1752574` / `eb2608b7` / `6165a3f8`）。
+- 新增 `tools/probe.mjs`：真正解析 `--expect <指标><比较符><数字>`，不认识的表达式非 0 退出；不再出现“参数被静默忽略”。
+- 新增 `tools/perf.mjs`：headless 仿真预算（fps / drawcalls）；浏览器真实帧率统一记 `not_run`，不拿仿真数冒充 GPU 帧率。
+- 新增 `examples/templates/headless-check.mjs`：三模板 × 双种子 6 次无浏览器冒烟，对应页面里那条命令。
+- `gates.mjs` 新增 `--brief` 品类守卫：塔防 brief 实跑 exit 2 并输出 REJECT，`VERIFY.md` V6 从“文档写了、代码没有”变成可复跑。
 
 ## 2026-12-03 · 离线验收链路与塔防闸门
 
 - **离线 runner**：`scripts/runner.mjs` 不开浏览器、不联网跑 27 局（3 画像 × 9 种子，baseSeed 42），落 `trace.json` 后交 `scripts/gates.mjs` 出 10 项闸门结论；`--verify` 验同参数两轮指纹一致、换 brief 指纹不同，落 `verify.json`。
 - **塔防专属闸门**：`scripts/gates-td.mjs` 对 `examples/templates/towerline.html` 跑 4 条判据（TD-01 波次推进 / TD-02 漏怪扣命 / TD-03 经济成长 / TD-04 防御开火生效），防守局 1800 帧 × 种子 1/7/24，逼漏局 4200 帧 × 种子 1/7；产物 `evidence/td-verdict.md` / `.json`。
 - **页面 × runner 对照**：`evidence/page-parity.md` 逐条核对页面内联判据与 `gates.mjs`，标出已同步 / 待同步项；final 规格 specHash `92938d38` 两边一致。
-- **实测台状态如实记录**：`evidence/model-bench-result.json` 记本机未发起批量实测（无本地权重 / 推理服务），未实测字段写 `not_run`，不写 0、不写估算。
+- **实测台状态如实记录**：`skills/playsmith-3.0/evidence/model-bench-result.json` 现为 `status: run`（2026-12-03，qwen2.5-0.5b-instruct-q4_k_m，端点 127.0.0.1:8082，N=5）：编译成功 0/5、闸门零 FAIL 0/0、平均修复 2.00 轮；未实测字段仍记 `not_run`，不写 0、不写估算。
 - **创作手记 v6.0**：`docs/PLAYSMITH-创作手记-v6.0.docx`，补“人做了什么 / AI 做了什么”分工。
 
 ## 2026-12-01 · 小模型在环实测链路

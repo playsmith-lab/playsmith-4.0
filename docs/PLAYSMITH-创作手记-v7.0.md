@@ -269,7 +269,7 @@ f0deefa2 基线 9 PASS / 1 FAIL，唯一未过闸门是 07 难度带内。两处
 - 平台跳跃（examples/templates/skyline-run.html）与弹幕（examples/templates/orbit-bullet.html）目前只有行为探针（behavior-probe.mjs / behavior-coverage.mjs）跑域指标与状态覆盖，没有专属闸门；任何材料不得写成这两类已过闸门验收。
 - 难度带只压下限，没有压上限：把玩家改得更强（护甲拉满、回复拉满）不会被 FAIL；这是已声明的已知盲区，不是漏判后忘记补。
 - 闸门 08 仍是粗判据：kills ≥ wave−1 只能抓到“完全打不动”，抓不到“前五波很猛、后五波哑火”的斜率塌。要判斜率得先在 trace 里采每波击杀分布，牵动 runner 与运行时两个采样口径，27 局基线要全部重跑并重标定带子，本轮未做（docs/ENGINEERING-NOTES.md 复盘 5）。
-- 没有公开仓库：仓库已 git init 并在本地提交完整历史、工作区干净，缺的只有 GitHub 凭据，这一步没有替你做；当前为本地备料状态，可用 git bundle 随源码包交付完整历史，但 bundle 不能替代公开仓库（docs/PUBLISH.md）。
+- 公开仓库已发布：https://github.com/playsmith-lab/playsmith-3.0（Public，main）；HEAD 以 `git ls-remote origin refs/heads/main` 为准。CI 仍记 `not_run`：凭据缺 `workflow` scope，`.github/workflows/verify.yml` 未入库（docs/PUBLISH.md）。
 - 本地模型实测：0.5B 编译成功率 0/5；3B 档未跑；1.5B 只有 2026-12-01 单次 PASS 样本，未在本轮同口径复测。
 - 页面内联的 10 条判据文本尚未同步到收紧后的数值，差异清单见 evidence/page-parity.md（docs/VERIFY.md V8，部分一致）；page/index.html 视觉 / 布局 / 交互冻结，本轮未改动。
 - 本套闸门只证明“不至于没法玩”，不证明“好玩”；好玩要真人坐下来说了算。
