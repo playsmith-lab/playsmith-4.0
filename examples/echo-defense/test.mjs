@@ -7,9 +7,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const here = import.meta.dirname;
+const here = path.dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(fs.readFileSync(path.join(here, "spec.json"), "utf8"));
 const code = fs.readFileSync(path.join(here, "adapter.js"), "utf8");
 const page = fs.readFileSync(path.join(here, "index.html"), "utf8");

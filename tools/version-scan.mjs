@@ -6,8 +6,9 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HISTORICAL = new Set(["CHANGELOG.md", "docs/创作手记.md", "docs/创作手记-原帖.md"]);
 
 const rules = [

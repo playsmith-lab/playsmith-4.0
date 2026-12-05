@@ -14,12 +14,13 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { compileBrief } from "../lib/td-brief.mjs";
 import { runTdGates } from "../lib/td-gates.mjs";
 import { renderSingleFile } from "../lib/td-export.mjs";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const cmd = args[0] || "help";
 const opt = (name, fallback) => {

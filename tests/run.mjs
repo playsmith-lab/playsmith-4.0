@@ -14,10 +14,11 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { spawnSync } from "node:child_process";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let failures = 0;
 const counts = { STATIC: 0, INVARIANT: 0, BEHAVIOR: 0 };
 let layer = "STATIC";

@@ -6,11 +6,12 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import { compileBrief } from "../lib/td-brief.mjs";
 import { renderSingleFile } from "../lib/td-export.mjs";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const briefs = ["briefs/td/01-echo-defense.json", "briefs/td/13-red-beacon.json"];
 const rows = [];
 

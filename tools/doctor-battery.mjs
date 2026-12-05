@@ -6,10 +6,11 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { compileBrief } from "../lib/td-brief.mjs";
 import { runTdGates } from "../lib/td-gates.mjs";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "briefs", "td");
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
 

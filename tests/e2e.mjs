@@ -12,7 +12,7 @@
  */
 import path from "node:path";
 import process from "node:process";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 let chromium;
 try {
@@ -22,7 +22,7 @@ try {
   process.exit(2);
 }
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const url = (p) => pathToFileURL(path.join(root, p)).href;
 let failures = 0;
 const ok = (msg) => console.log(`PASS  ${msg}`);
