@@ -7,6 +7,10 @@ Give a 0.5B–3B model a brief. It fills one declarative JSON object. The compil
 
 No API key is required to run the workbench. A model is optional: use ModelScope, or any OpenAI-compatible base URL (local llama.cpp / Ollama / vLLM). If no endpoint is configured, the rule-based compiler forges the same spec shape and the workbench says so on the `SOURCE` chip (`LLM` / `FALLBACK` / `RULES`).
 
+> **5 分钟评审路径（零安装）:** 直接双击 [`play.html`](play.html) — 43 KB 单文件塔防，离线可玩，右下角有 1800 步自检。线上创空间首屏加载慢时，以这个本地入口为准；需要完整工作台再开 `index.html`。
+
+> **链接更正:** 仓库是 `https://github.com/playsmith-lab/playsmith-4.1`，发行 tag 是 `v4.1.2`。已发布手记正文里的 `playsmith-3.0` 与 `releases/tag/v3.0.0` 在仓库改名后返回 404，以本节为准。
+
 - **Workbench:** one self-contained `index.html` (1,522,693 B, no build step, no dependencies; embeds skill 1.5)
 - **Export:** one self-contained HTML (~59 KB) with the runtime, palette, HUD and the exact spec baked in
 - **Gate Doctor:** `examples/gate-doctor/` — drop a trace.json, get the failed gate, why, and one single-variable experiment. v4.1 embeds a visible **闸门急诊** entry in the workbench CHECKS card, plus a **真实失败样例** button that opens the real 62/100 trace in an iframe; it never writes the spec.
