@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYSMITH · five functions</title>
+<style>
+  :root { --bg:#07080c; --panel:#0e1118; --line:#1d2433; --ink:#e8f4ff; --dim:#7f8ea6; --acc:#5ef2ff; --warn:#ffce73; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .wrap { width:min(980px, 100%); }
+  h1 { font-size:18px; letter-spacing:.18em; margin:0 0 4px; font-weight:700; }
+  .sub { color:var(--dim); font-size:12px; margin-bottom:16px; }
+  .stage { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  canvas { display:block; width:100%; height:auto; background:#05060a; border-radius:6px; image-rendering:auto; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button { appearance:none; border:1px solid var(--line); background:#111722; color:var(--ink); font:inherit; font-size:12px; padding:8px 12px; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:var(--acc); color:var(--acc); }
+  button.primary { border-color:var(--acc); color:var(--acc); }
+  .out { margin-top:12px; color:var(--dim); font-size:12px; line-height:1.7; white-space:pre-wrap; }
+  .out b { color:var(--acc); }
+  .hint { margin-top:10px; color:var(--dim); font-size:11px; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PLAYSMITH · FIVE FUNCTIONS</h1>
+  <div class="sub">mount · step · render · snapshot · restore — the minimum contract for a spec-driven game.</div>
+
+  <div class="stage">
+    <canvas id="game" width="640" height="360"></canvas>
+    <div class="bar">
+      <button id="pause" class="primary">暂停 / PAUSE</button>
+      <button id="snap">快照 / SNAPSHOT</button>
+      <button id="restore">恢复 / RESTORE</button>
+      <button id="reset">重开 / RESET</button>
+      <button id="selftest">运行自检 / SELF-TEST</button>
+    </div>
+    <div id="out" class="out">WASD / 方向键移动。武器自动瞄准最近敌人。自检会在无头模式下跑 900 步，再做一次“快照→继续→恢复→继续”的确定性对比。</div>
+    <div class="hint">No dependencies. Open this file directly, or <code>npm run serve</code> and visit <code>/examples/five-functions/</code>.</div>
+  </div>
+</div>
+
+<script src="adapter.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SPEC = {
+    specVersion: "1.0",
+    meta: { id: "five-functions", title: "FIVE FUNCTIONS", cn: "五函数", genre: "arena", seed: 7, duration: 90, palette: "mono", power: 0.5 },
+    player: {
+      hp: 400, speed: 320, radius: 13, iframe: 0.6, armor: 0,
+      weapon: { name: "PIN", damage: 26, rate: 9, speed: 1100, spread: 4, count: 1, pierce: 1, life: 1.1 }
+    },
+    enemies: {
+      drone: { hp: 18, speed: 110, radius: 12, dmg: 4, xp: 1 },
+      weaver: { hp: 26, speed: 80, radius: 14, dmg: 3, xp: 2, fire: { rate: 1.2, speed: 280, dmg: 3, count: 2, spread: 12 } },
+      warden: { hp: 900, speed: 45, radius: 38, dmg: 10, xp: 20, boss: true }
+    },
+    economy: { drop: 0.4, magnet: 120, heal: 0.05 },
+    juice: { shake: 1, hitstop: 1, bloom: 0.8 },
+    waves: [
+      { at: 0,  count: 8,  types: ["drone"], hp: 1,    speed: 1,    gap: 0.55 },
+      { at: 12, count: 14, types: ["drone", "weaver"], hp: 1.05, speed: 1.02, gap: 0.4 },
+      { at: 28, count: 18, types: ["drone", "weaver"], hp: 1.15, speed: 1.05, gap: 0.32 },
+      { at: 46, count: 20, types: ["weaver", "drone"], hp: 1.25, speed: 1.08, gap: 0.28 },
+      { at: 64, count: 16, types: ["drone", "weaver"], hp: 1.4,  speed: 1.1,  gap: 0.24 },
+      { at: 80, count: 1,  types: ["warden"],           hp: 1,    speed: 1,    gap: 0.2 }
+    ]
+  };
+
+  var canvas = document.getElementById("game");
+  var out = document.getElementById("out");
+  var game = PLAYSMITH_FIVE.mount(canvas, SPEC);
+  var saved = null;
+  var pausedByButton = false;
+  var last = performance.now();
+
+  function loop(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    game.step(dt);
+    game.render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  document.getElementById("pause").addEventListener("click", function () {
+    pausedByButton = !pausedByButton;
+    game.state.paused = pausedByButton;
+    this.textContent = pausedByButton ? "继续 / RESUME" : "暂停 / PAUSE";
+  });
+
+  document.getElementById("snap").addEventListener("click", function () {
+    saved = game.snapshot();
+    out.textContent = "SNAPSHOT  t=" + saved.t.toFixed(2) + "  hash=" + game.hash() + "  enemies=" + saved.enemies.length + "  bullets=" + saved.bullets.length;
+  });
+
+  document.getElementById("restore").addEventListener("click", function () {
+    if (!saved) { out.textContent = "先点一次 SNAPSHOT。"; return; }
+    game.restore(saved);
+    out.textContent = "RESTORED  t=" + saved.t.toFixed(2) + "  hash=" + game.hash() + "  (应为同一个 hash)";
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    game.reset();
+    saved = null;
+    pausedByButton = false;
+    game.state.paused = false;
+    document.getElementById("pause").textContent = "暂停 / PAUSE";
+    out.textContent = "RESET  seed=" + SPEC.meta.seed + "  duration=" + SPEC.meta.duration + "s";
+  });
+
+  document.getElementById("selftest").addEventListener("click", function () {
+    var t0 = performance.now();
+    var g = PLAYSMITH_FIVE.mount(null, SPEC, { headless: true, width: 640, height: 360 });
+    for (var i = 0; i < 900; i++) g.step(1 / 60);
+    var h1 = g.hash();
+    var s1 = g.snapshot();
+    for (var j = 0; j < 180; j++) g.step(1 / 60);
+    var h2 = g.hash();
+    g.restore(s1);
+    for (var k = 0; k < 180; k++) g.step(1 / 60);
+    var h3 = g.hash();
+    var finite = isFinite(g.state.player.x) && isFinite(g.state.player.y) && isFinite(g.state.player.hp) &&
+      g.state.enemies.every(function (e) { return isFinite(e.x) && isFinite(e.y) && isFinite(e.hp); });
+    var ok = h2 === h3 && finite && g.state.shots > 0 && g.state.kills > 0;
+    window.__FIVE_OK = { ok: ok, h1: h1, h2: h2, h3: h3, finite: finite, shots: g.state.shots, kills: g.state.kills, status: g.state.status, ms: Math.round(performance.now() - t0) };
+    out.textContent =
+      (ok ? "SELF-TEST PASS" : "SELF-TEST FAIL") +
+      "\n  900 steps · hash " + h1 +
+      "\n  +180 steps · hash " + h2 +
+      "\n  restore +180 · hash " + h3 +
+      "\n  deterministic " + (h2 === h3 ? "YES" : "NO") +
+      " · finite " + (finite ? "YES" : "NO") +
+      " · shots " + g.state.shots + " · kills " + g.state.kills + " · status " + g.state.status +
+      "\n  " + Math.round(performance.now() - t0) + "ms · window.__FIVE_OK 已写入";
+    g.destroy();
+  });
+})();
+</script>
+</body>
+</html>

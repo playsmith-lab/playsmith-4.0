@@ -1,0 +1,22 @@
+{
+  "url": "https://software-amazing-sic-gay.trycloudflare.com/",
+  "before": {
+    "title": "PLAYSMITH · 玩匠 — 一个工具，两个技能，三种模型",
+    "checks": 10,
+    "button": true,
+    "hint": "10/10 绿 · 仍需真人试玩"
+  },
+  "modal": {
+    "open": true,
+    "summary": "100\n/100 · 10/10 通过 · SHIP 候选"
+  },
+  "real": {
+    "frameVisible": true,
+    "src": "./examples/gate-doctor/index.html#fail"
+  },
+  "pageFail": {
+    "has62": true,
+    "hasStop": true,
+    "has4": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "generated": {
+    "title": "霓虹雨夜战",
+    "source": "LLM",
+    "waves": 6,
+    "seed": 15000
+  },
+  "loaded": {
+    "title": "霓虹雨夜战",
+    "source": "LLM",
+    "waves": 6,
+    "seed": 15000
+  },
+  "selftest": {
+    "ok": true,
+    "h1": "dc0f3b0a",
+    "h2": "36c08610",
+    "h3": "36c08610",
+    "finite": true,
+    "kills": 17,
+    "leaks": 0,
+    "towers": 4,
+    "status": "running",
+    "t": 39.99999999999901,
+    "ms": 4
+  },
+  "note": "真实浏览器：本地 llama.cpp Qwen2.5-1.5B 生成曲线，编译器展开 6 波；custom=1 读取同一 spec 后自检 PASS。"
+}

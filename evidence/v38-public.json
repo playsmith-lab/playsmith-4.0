@@ -1,0 +1,31 @@
+{
+  "version": "3.8.0",
+  "checkedAt": "2026-12-02T02:14:00+08:00",
+  "url": "https://software-amazing-sic-gay.trycloudflare.com/",
+  "workbench": {
+    "status": 200,
+    "bytes": 1520667,
+    "title": "PLAYSMITH · 玩匠 — 一个工具，两个技能，三种模型",
+    "checks": 10,
+    "gateDoctorButton": "闸门急诊 →",
+    "gateDoctorHint": "10/10 绿 · 仍需真人试玩",
+    "dialogOpen": true,
+    "dialogSummary": "100/100 · 10/10 通过 · SHIP 候选",
+    "screenshot": "evidence/v38-public-workbench.png"
+  },
+  "gateDoctor": {
+    "status": 200,
+    "bytes": 38302,
+    "failureSample": "62/100",
+    "verdict": "STOP & FIX",
+    "failedGates": 4,
+    "candidateChanges": 14,
+    "screenshot": "evidence/v38-public-gate-doctor.png"
+  },
+  "repoZip": {
+    "url": "https://software-amazing-sic-gay.trycloudflare.com/playsmith-repo-v3.8.zip",
+    "status": 200,
+    "bytes": 8900920
+  },
+  "boundary": "Cloudflare Quick Tunnel. Temporary; stops when the process stops. Not the official ModelScope studio or GitHub Pages."
+}

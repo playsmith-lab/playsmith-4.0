@@ -1,3 +1,0 @@
-[Phaser] Scene.create (game.js:47)
-TypeError: Cannot read properties of undefined (reading 'add')
-    at Scene.create (game.js:47:13)

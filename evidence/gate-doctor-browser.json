@@ -1,0 +1,146 @@
+{
+  "tool": "GATE DOCTOR",
+  "version": "1.0.0",
+  "testedAt": "2026-12-01T17:23:31.132Z",
+  "page": "C:/Users/Administrator/Desktop/新建文件夹 (6)/03-迭代/v3.6/repo/examples/gate-doctor/index.html",
+  "boot": {
+    "title": "GATE DOCTOR · PLAYSMITH 闸门急诊",
+    "href": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.6/repo/examples/gate-doctor/index.html",
+    "doctor": "object",
+    "sample100Bytes": 6199,
+    "sampleFailBytes": 6206,
+    "bodyLen": 671,
+    "horizontal": false
+  },
+  "failView": {
+    "score": "62/100",
+    "verdict": "STOP & FIX",
+    "stats": [
+      "GATES 6/10",
+      "FAILED 4",
+      "PATCH FIELDS 14",
+      "VERDICT STOP & FIX"
+    ],
+    "gates": [
+      {
+        "id": "compile",
+        "pass": true,
+        "detail": "8 波 · 6 种敌人"
+      },
+      {
+        "id": "execute",
+        "pass": true,
+        "detail": "9 局 · 52,786 步"
+      },
+      {
+        "id": "softlock",
+        "pass": true,
+        "detail": "所有对局在时限内结束"
+      },
+      {
+        "id": "determinism",
+        "pass": false,
+        "detail": "hash 071f0cf6 / 9e2c1b44"
+      },
+      {
+        "id": "band_vet",
+        "pass": true,
+        "detail": "存活 150.0s · 波次 8"
+      },
+      {
+        "id": "band_rookie",
+        "pass": false,
+        "detail": "存活 31.2s"
+      },
+      {
+        "id": "spread",
+        "pass": true,
+        "detail": "差值 71.5s（≥8s）"
+      },
+      {
+        "id": "not_sponge",
+        "pass": true,
+        "detail": "平均 4.8 命中 / 击杀"
+      },
+      {
+        "id": "progression",
+        "pass": false,
+        "detail": "老手 3 级（<5）· 总击杀 41"
+      },
+      {
+        "id": "burst",
+        "pass": false,
+        "detail": "最大 1s 掉血 71"
+      }
+    ],
+    "dx": [
+      {
+        "gate": "determinism",
+        "title": "同种子逐帧可复现",
+        "why": "为什么：同 spec+seed 的两次结果 hash 不一致：模拟里混进了非确定性输入。",
+        "changes": []
+      },
+      {
+        "gate": "band_rookie",
+        "title": "新手可进入、但不轻松",
+        "why": "为什么：新手只活了 31.2s，低于 150s 关卡的 35%：这不是“有挑战”，是开局劝退。",
+        "changes": [
+          "player.hp 139 → 152.9 (+10%) · 新手存活过短：先给玩家 10% 容错",
+          "enemies.drone.hp 30 → 27 (-10%) · 新手存活过短：先降敌人 HP",
+          "enemies.weaver.hp 46 → 41.4 (-10%) · 新手存活过短：先降敌人 HP",
+          "enemies.charger.hp 78 → 70.2 (-10%) · 新手存活过短：先降敌人 HP",
+          "enemies.splitter.hp 62 → 55.8 (-10%) · 新手存活过短：先降敌人 HP",
+          "enemies.drone.dmg 9 → 8.1 (-10%) · 新手存活过短：先降敌人伤害",
+          "enemies.weaver.dmg 8 → 7.2 (-10%) · 新手存活过短：先降敌人伤害"
+        ]
+      },
+      {
+        "gate": "progression",
+        "title": "成长曲线成立",
+        "why": "为什么：老手只到 3 级：成长曲线没有成立，后面的波次缺少 build 变化。",
+        "changes": [
+          "enemies.drone.xp 1 → 1.12 (+12%) · 老手等级不足：先加经验",
+          "enemies.weaver.xp 2 → 2.24 (+12%) · 老手等级不足：先加经验",
+          "enemies.charger.xp 3 → 3.36 (+12%) · 老手等级不足：先加经验",
+          "enemies.splitter.xp 3 → 3.36 (+12%) · 老手等级不足：先加经验"
+        ]
+      },
+      {
+        "gate": "burst",
+        "title": "不存在不可反应的爆发",
+        "why": "为什么：最大 1 秒掉血 71：玩家来不及反应就被删除，属于不可交互爆发。",
+        "changes": [
+          "enemies.drone.dmg 9 → 7.65 (-15%) · 1 秒爆发超预算：先降敌人伤害",
+          "enemies.weaver.dmg 8 → 6.8 (-15%) · 1 秒爆发超预算：先降敌人伤害",
+          "enemies.charger.dmg 21 → 17.8 (-15%) · 1 秒爆发超预算：先降敌人伤害",
+          "player.iframe 0.67 → 0.77 (+15%) · 1 秒爆发超预算：给 15% 无敌帧容错",
+          "waves[7].count 16 → 14.4 (-10%) · 1 秒爆发超预算：先减最后一波同屏数量"
+        ]
+      }
+    ],
+    "patchChars": 3286,
+    "status": "已诊断：6/10 通过 · 4 项失败 · 14 个候选改动。",
+    "horizontal": false
+  },
+  "markdown": {
+    "name": "gate-doctor-92938d38.md",
+    "chars": 5882,
+    "head": "# GATE DOCTOR · 闸门诊断\n\n- 作品：**NEON REQUIEM**\n- specHash：`92938d38`\n- 分数：**62/100** · 闸门 **6/10**\n- 结论：**STOP & FIX**\n- 证据：runs 9 · seeds 11, 42, 77 · ledger 2\n\n## 闸门明细\n\n| # | 闸门 | 结果 | 权重 | detail |\n|---|---|---|---:|---|\n| 1 | `compile` 规格通过 schema 编译 | PASS | 10 | 8 波 · 6 种敌人 |\n| 2 | `execute` 全部试玩完整执行 | PASS | 10 | 9 局 · 52,786 步 |\n| 3 | `softlock` 无死锁 / 无超时 | PASS | 10 | 所有对局在时限内结束 |\n| 4 | `determinism` 同种子逐帧可复现 | **FAIL** | 8 | hash 071f0cf6 / 9e2c1b44 |\n| 5 | `band_vet` 老手落在目标难度带 | PASS | 20 | 存活 150.0s · 波次 8 |\n| 6 | `band_rookie` 新手可进入、但不轻松 | **FAIL** | 14 | 存活 31.2s |\n| 7 | `spread` 三种",
+    "hasPatch": true,
+    "hasHonesty": true
+  },
+  "goodView": {
+    "score": "100/100",
+    "verdict": "SHIP",
+    "gatesPass": 10,
+    "dx": 0,
+    "allClear": "10/10 全绿。\n这份 trace 没有失败闸门。下一步不是继续调数值，而是换一条 brief、换一个品类假设，或做外部盲测。没有失败时，任何“再改一点”都是在没有证据的情况下动刀。",
+    "patch": "没有可生成的 spec 补丁：这份 trace 没有 spec，或失败不是数值问题。",
+    "horizontal": false
+  },
+  "screenshots": [
+    "C:/Users/Administrator/Desktop/新建文件夹 (6)/03-迭代/v3.6/repo/evidence/gate-doctor-boot.png",
+    "C:/Users/Administrator/Desktop/新建文件夹 (6)/03-迭代/v3.6/repo/evidence/gate-doctor-fail.png",
+    "C:/Users/Administrator/Desktop/新建文件夹 (6)/03-迭代/v3.6/repo/evidence/gate-doctor-100.png"
+  ]
+}

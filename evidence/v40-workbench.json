@@ -1,0 +1,40 @@
+{
+  "link": {
+    "checks": 10,
+    "exists": true,
+    "text": "第二品类实验 →",
+    "href": "./examples/echo-defense/index.html",
+    "rect": [
+      99,
+      30
+    ],
+    "barHeight": 55,
+    "overflowX": false
+  },
+  "modal": {
+    "open": true,
+    "summary": "100\n/100 · 10/10 通过 · SHIP 候选",
+    "realButton": true,
+    "checks": 1
+  },
+  "layout390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "bar": [
+      300,
+      94
+    ],
+    "link": [
+      126,
+      28
+    ],
+    "button": [
+      100,
+      28
+    ],
+    "overflowX": false,
+    "wraps": false
+  }
+}

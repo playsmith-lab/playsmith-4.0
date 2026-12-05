@@ -1,0 +1,50 @@
+{
+  "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.3/skills/delivery-discipline-1.4/demo/broken.html",
+  "viewport": "390x844",
+  "verdict": "BLOCK",
+  "failed": [
+    "no-horizontal-scroll",
+    "no-text-overflow",
+    "images-loaded",
+    "tap-targets-32",
+    "no-offscreen-fixed",
+    "no-console-errors"
+  ],
+  "checks": [
+    {
+      "id": "no-horizontal-scroll",
+      "ok": false,
+      "detail": "scrollWidth=1216 viewport=390"
+    },
+    {
+      "id": "first-screen-content",
+      "ok": true,
+      "detail": "text=108"
+    },
+    {
+      "id": "no-text-overflow",
+      "ok": false,
+      "detail": "div.clip 588>120"
+    },
+    {
+      "id": "images-loaded",
+      "ok": false,
+      "detail": "discipline-1.4/demo/this-file-does-not-exist.png"
+    },
+    {
+      "id": "tap-targets-32",
+      "ok": false,
+      "detail": "button 20x20"
+    },
+    {
+      "id": "no-offscreen-fixed",
+      "ok": false,
+      "detail": "div.toast @-220,12"
+    },
+    {
+      "id": "no-console-errors",
+      "ok": false,
+      "detail": "demo: intentional console error (after hook)"
+    }
+  ]
+}

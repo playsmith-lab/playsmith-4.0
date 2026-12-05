@@ -1,0 +1,24 @@
+{
+  "probe": "ego-browser (Chromium)",
+  "date": "2026-12-02",
+  "url": "file:///C:/Users/Administrator/Desktop/新建文件夹 (6)/03-迭代/v3.4/repo/examples/five-functions/index.html",
+  "viewport": { "width": 640, "height": 360 },
+  "boot": {
+    "title": "PLAYSMITH · five functions",
+    "hasApi": true,
+    "version": "1.0",
+    "canvas": { "w": 640, "h": 360 }
+  },
+  "result": {
+    "ok": true,
+    "h1": "b3806b85",
+    "h2": "12cf9293",
+    "h3": "12cf9293",
+    "finite": true,
+    "shots": 48,
+    "kills": 22,
+    "status": "running",
+    "ms": 3
+  },
+  "screenshots": ["five-boot.png", "five-selftest.png"]
+}

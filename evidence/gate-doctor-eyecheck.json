@@ -1,0 +1,53 @@
+{
+  "testedAt": "2026-12-01T17:22:28.978Z",
+  "results": [
+    {
+      "viewport": "390x844",
+      "phase": "boot",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    {
+      "viewport": "768x900",
+      "phase": "boot",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    {
+      "viewport": "1440x900",
+      "phase": "boot",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    {
+      "viewport": "390x844",
+      "phase": "fail-result",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    {
+      "viewport": "768x900",
+      "phase": "fail-result",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    },
+    {
+      "viewport": "1440x900",
+      "phase": "fail-result",
+      "verdict": "PASS",
+      "passed": 7,
+      "total": 7,
+      "failed": []
+    }
+  ]
+}

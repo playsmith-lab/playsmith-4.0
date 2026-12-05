@@ -1,0 +1,32 @@
+{
+  "score": "SCORE\n100",
+  "intentChip": "INTENT\n3/4",
+  "specChip": "SPEC\n557c02eb",
+  "specMeta": {
+    "title": "GLASS SIGNAL",
+    "cn": "新手也能玩",
+    "mood": "neon",
+    "intentSource": "llm",
+    "intentReason": "用户要求弹幕密、走位稳、新手能活过一分钟，符合霓虹竞技场的特点",
+    "seed": 51933,
+    "duration": 150
+  },
+  "reportTail": [
+    "100SCORE / 10060 → 100",
+    "PERSONASURVIVEDWAVEKILLSACC",
+    "veteran150.0s818866%rookie43.5s32338%chaos45.1s32744%",
+    "10/10 项检查通过 · 18 局 · 0.4s · 1 轮修复",
+    "✓规格通过 schema 编译8 波 · 6 种敌人✓全部试玩完整执行9 局 · 41,335 步✓无死锁 / 无超时所有对局在时限内结束✓同种子逐帧可复现hash 297cb85d / 297cb85d✓老手落在目标难度带存活 150.0s · 波次 8✓新手可进入、但不轻松存活 43.5s✓三种人格产生差异差值 106.5s（≥8s）✓击杀不拖沓平均 4.8 命中 / 击杀✓成长曲线成立老手 6 级（≥5）· 总击杀 188✓不存在不可反应的爆发最大 1s 掉血 14"
+  ],
+  "logTail": [
+    "03.79",
+    "patch 1: player.hp ×1.50 → 102 · invuln +0.16 → 0.81s · enemy.dmg ×0.90 · wave.count ×0.96",
+    "04.00",
+    "round 1 → 100/100 · ACCEPTED · bandDist 37.4",
+    "04.01",
+    "CANDIDATE RUN 100/100",
+    "04.36",
+    "BUILD READY · 可试玩 · 可导出 · 证据已更新"
+  ],
+  "exportDisabled": false
+}

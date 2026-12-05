@@ -1,0 +1,600 @@
+{
+  "version": "1.0.0",
+  "total": 40,
+  "cases": [
+    {
+      "id": "syn-phaser-scene-boot-order-clear",
+      "expected": "phaser-scene-boot-order",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "nonEmpty": 0.01,
+        "meanLuma": 3
+      },
+      "logs": [
+        "TypeError: Cannot read properties of undefined (reading 'add') at Scene.create (game.js:47)"
+      ],
+      "probe": {
+        "entities": 0,
+        "fps": 60
+      }
+    },
+    {
+      "id": "syn-phaser-scene-boot-order-thin-log",
+      "expected": "phaser-scene-boot-order",
+      "tier": "synthetic-thin",
+      "source": "generated; only log channel",
+      "screenshot": {},
+      "logs": [
+        "TypeError: Cannot read properties of undefined (reading 'add') at Scene.create (game.js:47)"
+      ],
+      "probe": {}
+    },
+    {
+      "id": "syn-phaser-arcade-physics-clear",
+      "expected": "phaser-arcade-physics",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {},
+      "logs": [
+        "TypeError: this.physics.add.collider is not a function"
+      ],
+      "probe": {
+        "collisions": 0,
+        "wallPass": true
+      }
+    },
+    {
+      "id": "syn-phaser-arcade-physics-thin-probe",
+      "expected": "phaser-arcade-physics",
+      "tier": "synthetic-thin",
+      "source": "generated; only probe channel",
+      "screenshot": {},
+      "logs": [],
+      "probe": {
+        "collisions": 0,
+        "wallPass": true
+      }
+    },
+    {
+      "id": "syn-phaser-input-pointer-clear",
+      "expected": "phaser-input-pointer",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "clickOffset": 24
+      },
+      "logs": [
+        "pointerdown handler failed: event target is null"
+      ],
+      "probe": {
+        "clickHits": 0,
+        "clickOffset": 24
+      }
+    },
+    {
+      "id": "syn-phaser-input-pointer-thin-probe",
+      "expected": "phaser-input-pointer",
+      "tier": "synthetic-thin",
+      "source": "generated; only probe channel",
+      "screenshot": {},
+      "logs": [],
+      "probe": {
+        "clickHits": 0,
+        "clickOffset": 24
+      }
+    },
+    {
+      "id": "syn-phaser-ui-safe-area-clear",
+      "expected": "phaser-ui-safe-area",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "uiOverflow": true,
+        "nonEmpty": 0.62
+      },
+      "logs": [
+        "UI overflow: button outside canvas safe area"
+      ],
+      "probe": {
+        "hScroll": true,
+        "uiOutside": true
+      }
+    },
+    {
+      "id": "syn-phaser-ui-safe-area-thin-shot",
+      "expected": "phaser-ui-safe-area",
+      "tier": "synthetic-thin",
+      "source": "generated; only shot channel",
+      "screenshot": {
+        "uiOverflow": true,
+        "nonEmpty": 0.62
+      },
+      "logs": [],
+      "probe": {}
+    },
+    {
+      "id": "syn-three-color-space-and-env-clear",
+      "expected": "three-color-space-and-env",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "metalLuma": 4,
+        "meanLuma": 42
+      },
+      "logs": [
+        "THREE.WebGLRenderer: outputColorSpace is not sRGB; envMap is null"
+      ],
+      "probe": {
+        "envMap": false
+      }
+    },
+    {
+      "id": "syn-three-color-space-and-env-thin-shot",
+      "expected": "three-color-space-and-env",
+      "tier": "synthetic-thin",
+      "source": "generated; only shot channel",
+      "screenshot": {
+        "metalLuma": 4,
+        "meanLuma": 42
+      },
+      "logs": [],
+      "probe": {}
+    },
+    {
+      "id": "syn-three-gltf-load-order-clear",
+      "expected": "three-gltf-load-order",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "missingPatches": true
+      },
+      "logs": [
+        "GLTFLoader: parse error Unexpected token < in JSON at position 0"
+      ],
+      "probe": {
+        "meshCount": 3,
+        "expectedMeshes": 8
+      }
+    },
+    {
+      "id": "syn-three-gltf-load-order-thin-probe",
+      "expected": "three-gltf-load-order",
+      "tier": "synthetic-thin",
+      "source": "generated; only probe channel",
+      "screenshot": {},
+      "logs": [],
+      "probe": {
+        "meshCount": 3,
+        "expectedMeshes": 8
+      }
+    },
+    {
+      "id": "syn-three-camera-frustum-clear",
+      "expected": "three-camera-frustum",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "targetVisible": false
+      },
+      "logs": [
+        "camera frustum culled 12 objects; near/far may be wrong"
+      ],
+      "probe": {
+        "culled": 12
+      }
+    },
+    {
+      "id": "syn-three-camera-frustum-thin-shot",
+      "expected": "three-camera-frustum",
+      "tier": "synthetic-thin",
+      "source": "generated; only shot channel",
+      "screenshot": {
+        "targetVisible": false
+      },
+      "logs": [],
+      "probe": {}
+    },
+    {
+      "id": "syn-three-shadow-bias-clear",
+      "expected": "three-shadow-bias",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "shadowArtifacts": true
+      },
+      "logs": [
+        "shadow acne detected: shadow.bias = 0"
+      ],
+      "probe": {
+        "shadowBias": 0
+      }
+    },
+    {
+      "id": "syn-three-shadow-bias-thin-shot",
+      "expected": "three-shadow-bias",
+      "tier": "synthetic-thin",
+      "source": "generated; only shot channel",
+      "screenshot": {
+        "shadowArtifacts": true
+      },
+      "logs": [],
+      "probe": {}
+    },
+    {
+      "id": "syn-perf-batch-and-atlas-clear",
+      "expected": "perf-batch-and-atlas",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {},
+      "logs": [
+        "draw calls 412 > 300; GC spike 22ms"
+      ],
+      "probe": {
+        "fps": 38,
+        "drawCalls": 412,
+        "gcMs": 22
+      }
+    },
+    {
+      "id": "syn-perf-batch-and-atlas-thin-probe",
+      "expected": "perf-batch-and-atlas",
+      "tier": "synthetic-thin",
+      "source": "generated; only probe channel",
+      "screenshot": {},
+      "logs": [],
+      "probe": {
+        "fps": 38,
+        "drawCalls": 412,
+        "gcMs": 22
+      }
+    },
+    {
+      "id": "syn-asset-path-clear",
+      "expected": "asset-path",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "missingPatches": true
+      },
+      "logs": [
+        "GET /assets/Player.png 404 (Not Found)"
+      ],
+      "probe": {
+        "missingAssets": 1
+      }
+    },
+    {
+      "id": "syn-asset-path-thin-log",
+      "expected": "asset-path",
+      "tier": "synthetic-thin",
+      "source": "generated; only log channel",
+      "screenshot": {},
+      "logs": [
+        "GET /assets/Player.png 404 (Not Found)"
+      ],
+      "probe": {}
+    },
+    {
+      "id": "syn-canvas-resize-clear",
+      "expected": "canvas-resize",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {
+        "stretched": true
+      },
+      "logs": [
+        "resize: canvas stretched after window resize; devicePixelRatio mismatch"
+      ],
+      "probe": {
+        "dprMismatch": true
+      }
+    },
+    {
+      "id": "syn-canvas-resize-thin-probe",
+      "expected": "canvas-resize",
+      "tier": "synthetic-thin",
+      "source": "generated; only probe channel",
+      "screenshot": {},
+      "logs": [],
+      "probe": {
+        "dprMismatch": true
+      }
+    },
+    {
+      "id": "syn-audio-autoplay-clear",
+      "expected": "audio-autoplay",
+      "tier": "synthetic-clear",
+      "source": "generated from card signals; all three channels",
+      "screenshot": {},
+      "logs": [
+        "AudioContext was not allowed to start (autoplay policy)"
+      ],
+      "probe": {
+        "audioState": "suspended"
+      }
+    },
+    {
+      "id": "syn-audio-autoplay-thin-log",
+      "expected": "audio-autoplay",
+      "tier": "synthetic-thin",
+      "source": "generated; only log channel",
+      "screenshot": {},
+      "logs": [
+        "AudioContext was not allowed to start (autoplay policy)"
+      ],
+      "probe": {}
+    },
+    {
+      "id": "real-black-screen-undefined-add",
+      "expected": "phaser-scene-boot-order",
+      "tier": "realistic",
+      "source": "PLAYSMITH 实测：黑屏 + undefined.add",
+      "screenshot": {
+        "nonEmpty": 0.008,
+        "meanLuma": 0
+      },
+      "logs": [
+        "GET /assets/bg.png 404 (Not Found)",
+        "TypeError: Cannot read properties of undefined (reading 'add') at BootScene.create (boot.js:52)"
+      ],
+      "probe": {
+        "entities": 0,
+        "fps": 60,
+        "missingAssets": 0
+      }
+    },
+    {
+      "id": "real-walk-through-wall",
+      "expected": "phaser-arcade-physics",
+      "tier": "realistic",
+      "source": "PLAYSMITH 实测：角色穿墙",
+      "screenshot": {
+        "nonEmpty": 0.55
+      },
+      "logs": [
+        "collider registered but overlap never fires",
+        "player x=812 wall x=800"
+      ],
+      "probe": {
+        "collisions": 0,
+        "wallPass": true,
+        "fps": 60
+      }
+    },
+    {
+      "id": "real-passport-click-through",
+      "expected": "phaser-input-pointer",
+      "tier": "realistic",
+      "source": "对手手记：规则书点穿护照",
+      "screenshot": {
+        "nonEmpty": 0.72,
+        "clickOffset": 31
+      },
+      "logs": [
+        "pointerdown at (840,512) mapped to world (771,470)"
+      ],
+      "probe": {
+        "clickHits": 0,
+        "clickOffset": 31
+      }
+    },
+    {
+      "id": "real-hud-clipped-390",
+      "expected": "phaser-ui-safe-area",
+      "tier": "realistic",
+      "source": "移动端 390 宽回归",
+      "screenshot": {
+        "nonEmpty": 0.66,
+        "uiOverflow": true
+      },
+      "logs": [
+        "viewport 390x844; HUD width 512"
+      ],
+      "probe": {
+        "hScroll": true,
+        "uiOutside": true
+      }
+    },
+    {
+      "id": "real-metal-helmet-black",
+      "expected": "three-color-space-and-env",
+      "tier": "realistic",
+      "source": "对手手记：PBR 金属全黑",
+      "screenshot": {
+        "nonEmpty": 0.58,
+        "metalLuma": 3,
+        "meanLuma": 48
+      },
+      "logs": [
+        "THREE.WebGLRenderer: texture colorSpace is NoColorSpace"
+      ],
+      "probe": {
+        "envMap": false,
+        "fps": 60
+      }
+    },
+    {
+      "id": "real-glb-missing-arm",
+      "expected": "three-gltf-load-order",
+      "tier": "realistic",
+      "source": "3D 模型缺件",
+      "screenshot": {
+        "nonEmpty": 0.61,
+        "missingPatches": true
+      },
+      "logs": [
+        "GLTFLoader: mesh 'arm_L' missing after parse"
+      ],
+      "probe": {
+        "meshCount": 5,
+        "expectedMeshes": 7
+      }
+    },
+    {
+      "id": "real-camera-cut-model",
+      "expected": "three-camera-frustum",
+      "tier": "realistic",
+      "source": "相机 near 裁切",
+      "screenshot": {
+        "nonEmpty": 0.49,
+        "targetVisible": false
+      },
+      "logs": [
+        "camera near=1.2; target bbox min z=0.8"
+      ],
+      "probe": {
+        "culled": 4
+      }
+    },
+    {
+      "id": "real-shadow-stripes",
+      "expected": "three-shadow-bias",
+      "tier": "realistic",
+      "source": "阴影条纹",
+      "screenshot": {
+        "nonEmpty": 0.63,
+        "shadowArtifacts": true
+      },
+      "logs": [
+        "shadow acne on floor; bias 0"
+      ],
+      "probe": {
+        "shadowBias": 0
+      }
+    },
+    {
+      "id": "real-38fps-412-drawcalls",
+      "expected": "perf-batch-and-atlas",
+      "tier": "realistic",
+      "source": "性能回归",
+      "screenshot": {
+        "nonEmpty": 0.7
+      },
+      "logs": [
+        "fps 38 after wave 8; draw calls 412"
+      ],
+      "probe": {
+        "fps": 38,
+        "drawCalls": 412,
+        "gcMs": 22
+      }
+    },
+    {
+      "id": "real-case-sensitive-404",
+      "expected": "asset-path",
+      "tier": "realistic",
+      "source": "部署后大小写 404",
+      "screenshot": {
+        "nonEmpty": 0.52,
+        "missingPatches": true
+      },
+      "logs": [
+        "GET /Assets/player.PNG 404 (Not Found)"
+      ],
+      "probe": {
+        "missingAssets": 2
+      }
+    },
+    {
+      "id": "unknown-normal-play",
+      "expected": "unknown",
+      "tier": "unknown",
+      "source": "正常游戏，不应路由",
+      "screenshot": {
+        "nonEmpty": 0.71,
+        "meanLuma": 92
+      },
+      "logs": [
+        "game started; wave 3"
+      ],
+      "probe": {
+        "fps": 60,
+        "entities": 24,
+        "drawCalls": 80
+      }
+    },
+    {
+      "id": "unknown-pause-menu",
+      "expected": "unknown",
+      "tier": "unknown",
+      "source": "暂停菜单，不应路由",
+      "screenshot": {
+        "nonEmpty": 0.64,
+        "meanLuma": 70
+      },
+      "logs": [
+        "user pressed pause"
+      ],
+      "probe": {
+        "paused": true,
+        "fps": 60
+      }
+    },
+    {
+      "id": "unknown-score-only",
+      "expected": "unknown",
+      "tier": "unknown",
+      "source": "只有分数，不应路由",
+      "screenshot": {
+        "nonEmpty": 0.8
+      },
+      "logs": [],
+      "probe": {
+        "score": 1200
+      }
+    },
+    {
+      "id": "unknown-localstorage",
+      "expected": "unknown",
+      "tier": "unknown",
+      "source": "存档配额，不在 12 卡内",
+      "screenshot": {
+        "nonEmpty": 0.62
+      },
+      "logs": [
+        "QuotaExceededError: localStorage quota exceeded"
+      ],
+      "probe": {
+        "saveBytes": 5200000
+      }
+    },
+    {
+      "id": "conflict-fps-shadow",
+      "expected": "perf-batch-and-atlas",
+      "tier": "conflict",
+      "source": "根因是 draw call 爆炸；阴影日志是干扰项",
+      "screenshot": {
+        "nonEmpty": 0.69,
+        "shadowArtifacts": true
+      },
+      "logs": [
+        "shadow acne detected",
+        "fps 40; draw calls 420"
+      ],
+      "probe": {
+        "fps": 40,
+        "drawCalls": 420
+      }
+    },
+    {
+      "id": "conflict-gltf-404",
+      "expected": "three-gltf-load-order",
+      "tier": "conflict",
+      "source": "根因是 GLTF parse error；404 是字体资源干扰",
+      "screenshot": {
+        "nonEmpty": 0.6,
+        "missingPatches": true
+      },
+      "logs": [
+        "GET /fonts/ui.woff2 404",
+        "GLTFLoader: parse error Unexpected token <"
+      ],
+      "probe": {
+        "meshCount": 4,
+        "expectedMeshes": 8,
+        "missingAssets": 1
+      }
+    }
+  ]
+}

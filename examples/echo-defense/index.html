@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO DEFENSE · PLAYSMITH 第二品类实验</title>
+<style>
+  :root {
+    --bg:#05070d; --panel:#0a0f1a; --panel2:#0d1422; --line:#1b2740; --line2:#2b3d5e;
+    --ink:#e9f7ff; --dim:#7e91aa; --acc:#5ef2ff; --acid:#d8ff3e; --red:#ff4d6d;
+    --amber:#ffb347; --violet:#a9c4ff; --green:#37e6a4;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { color-scheme:dark; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--mono); min-height:100vh; }
+  body:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background:
+      radial-gradient(700px 420px at 10% -10%, rgba(94,242,255,.10), transparent 60%),
+      radial-gradient(620px 380px at 96% 12%, rgba(216,255,62,.06), transparent 60%),
+      linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px; }
+  .shell { width:min(1280px, calc(100% - 40px)); margin:0 auto; padding:26px 0 32px; }
+  .top { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+  .eyebrow { display:flex; align-items:center; gap:8px; font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--dim); }
+  .eyebrow .dot { width:7px; height:7px; background:var(--acid); box-shadow:0 0 12px var(--acid); }
+  h1 { margin:10px 0 5px; font-family:var(--sans); font-size:52px; line-height:.92; letter-spacing:-.055em; font-weight:900; }
+  h1 em { color:var(--acc); font-style:normal; }
+  .sub { margin:0; color:var(--dim); font-size:11px; line-height:1.55; max-width:620px; }
+  .sub b { color:var(--ink); font-weight:700; }
+  .status { display:flex; flex-wrap:wrap; gap:7px; justify-content:flex-end; min-width:300px; }
+  .chip { min-width:76px; padding:8px 10px; border:1px solid var(--line2); background:rgba(9,14,24,.8); }
+  .chip span { display:block; font-size:8px; letter-spacing:.16em; color:var(--dim); }
+  .chip b { display:block; margin-top:3px; font-size:17px; line-height:1; color:var(--ink); font-weight:800; }
+  .chip.hot b { color:var(--acc); }
+  .board { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:16px; margin-top:16px; align-items:start; }
+  .stage { position:relative; border:1px solid var(--line2); background:#04060b; box-shadow:0 0 0 1px rgba(94,242,255,.04), 0 18px 50px rgba(0,0,0,.35); }
+  canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#060811; cursor:crosshair; touch-action:manipulation; }
+  .stage-tag { position:absolute; left:10px; top:9px; padding:4px 7px; background:rgba(5,8,14,.72); border:1px solid rgba(94,242,255,.22); font-size:8px; letter-spacing:.15em; color:var(--acc); pointer-events:none; }
+  .stage-hint { position:absolute; right:10px; bottom:9px; padding:4px 7px; background:rgba(5,8,14,.72); border:1px solid rgba(255,255,255,.10); font-size:8px; letter-spacing:.08em; color:var(--dim); pointer-events:none; }
+  .panel { border:1px solid var(--line2); background:linear-gradient(180deg,var(--panel2),var(--panel)); }
+  .panel-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:11px 12px; border-bottom:1px solid var(--line); font-size:9px; letter-spacing:.16em; color:var(--dim); }
+  .panel-head b { color:var(--ink); font-size:10px; }
+  .tower-list { display:grid; gap:0; }
+  .tcard { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--ink); padding:10px 12px; cursor:pointer; font:inherit; }
+  .tcard:hover { background:rgba(94,242,255,.05); }
+  .tcard.sel { background:rgba(94,242,255,.10); box-shadow:inset 3px 0 0 var(--acc); }
+  .tcard .tline { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tcard .tname { font-size:11px; font-weight:800; letter-spacing:.04em; }
+  .tcard .tcn { color:var(--dim); font-size:9px; margin-left:5px; font-weight:400; }
+  .tcard .tcost { color:var(--acid); font-size:11px; font-weight:800; }
+  .tcard .tmeta { margin-top:5px; display:flex; gap:10px; color:var(--dim); font-size:8.5px; }
+  .tcard .bar { display:block; height:3px; margin-top:7px; background:#162035; overflow:hidden; }
+  .tcard .bar i { display:block; height:100%; background:var(--acc); }
+  .tcard[data-type="frost"] .bar i { background:var(--violet); }
+  .tcard[data-type="mortar"] .bar i { background:var(--amber); }
+  .panel-actions { display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 12px; border-bottom:1px solid var(--line); }
+  button.btn { appearance:none; border:1px solid var(--line2); background:#0b1220; color:var(--ink); font:inherit; font-size:9px; letter-spacing:.06em; padding:7px 9px; cursor:pointer; }
+  button.btn:hover { border-color:var(--acc); color:var(--acc); }
+  button.btn.primary { border-color:var(--acc); color:var(--acc); background:rgba(94,242,255,.07); }
+  button.btn.acid { border-color:var(--acid); color:var(--acid); }
+  .log { padding:11px 12px; min-height:76px; max-height:170px; overflow:auto; color:var(--dim); font-size:9px; line-height:1.65; white-space:pre-wrap; }
+  .log b { color:var(--acc); }
+  .log .good { color:var(--green); }
+  .log .bad { color:var(--red); }
+  .foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--dim); font-size:9px; }
+  .foot a { color:var(--acc); text-decoration:none; }
+  .foot a:hover { text-decoration:underline; }
+  .badge { display:inline-block; padding:3px 6px; border:1px solid var(--line2); color:var(--dim); font-size:8px; letter-spacing:.1em; }
+  .toast { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); padding:6px 10px; background:rgba(5,8,14,.92); border:1px solid var(--acc); color:var(--acc); font-size:9px; opacity:0; transition:opacity .18s; pointer-events:none; white-space:nowrap; }
+  .toast.on { opacity:1; }
+  @media (max-width:980px) {
+    .shell { width:min(100% - 24px, 760px); padding-top:18px; }
+    .top { flex-direction:column; gap:14px; }
+    .status { justify-content:flex-start; min-width:0; }
+    h1 { font-size:44px; }
+    .board { grid-template-columns:1fr; }
+    .panel { display:grid; grid-template-columns:1fr 1fr; }
+    .panel-head, .tower-list, .panel-actions, .log { grid-column:1 / -1; }
+    .tower-list { grid-template-columns:repeat(3,1fr); }
+    .tcard { border-right:1px solid var(--line); }
+    .tower-list .tcard:last-child { border-right:0; }
+  }
+  @media (max-width:560px) {
+    .shell { width:calc(100% - 16px); padding-top:12px; }
+    h1 { font-size:36px; }
+    .sub { font-size:10px; }
+    .status { display:grid; grid-template-columns:repeat(2,1fr); width:100%; }
+    .chip { min-width:0; }
+    .stage-tag { font-size:7px; }
+    .stage-hint { display:none; }
+    .panel { display:block; }
+    .tower-list { grid-template-columns:1fr; }
+    .tcard { border-right:0; }
+    .panel-actions .btn { flex:1 1 44%; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> PLAYSMITH / EXPERIMENT 02 · TOWER DEFENSE</div>
+      <h1 id="gameTitle">ECHO <em>DEFENSE</em></h1>
+      <p class="sub"><b>第二品类实验</b>：同一条五函数契约（mount / step / render / snapshot / restore），换一个品类。塔防不是主工作台的自动生成结果；它证明运行时没有焊死在竞技场上。</p>
+    </div>
+    <div class="status" aria-live="polite">
+      <div class="chip"><span>LIVES</span><b id="hudLives">20</b></div>
+      <div class="chip hot"><span>ENERGY</span><b id="hudEnergy">240</b></div>
+      <div class="chip"><span>WAVE</span><b id="hudWave">0/8</b></div>
+      <div class="chip"><span>TIME</span><b id="hudTime">0.0</b></div>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="stage">
+      <canvas id="game" width="960" height="540" aria-label="Echo Defense 塔防战场"></canvas>
+      <div class="stage-tag">LANE 07 · SIGNAL CORRIDOR</div>
+      <div class="stage-hint">点击空格建塔 · 1/2/3 切换</div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head"><b>BUILD / 建塔</b><span>点击格子放置</span></div>
+      <div class="tower-list" id="towerCards"></div>
+      <div class="panel-actions">
+        <button class="btn primary" id="demo" type="button">自动布防</button>
+        <button class="btn" id="pause" type="button">暂停</button>
+        <button class="btn" id="snap" type="button">快照</button>
+        <button class="btn" id="restore" type="button">恢复</button>
+        <button class="btn" id="reset" type="button">重开</button>
+        <button class="btn acid" id="selftest" type="button">运行自检</button>
+      </div>
+      <div class="log" id="out">选择塔型，点击地图上的空格建塔。敌人从左侧红色起点沿虚线走到右侧绿色终点；漏过去扣 LIVES。先点「自动布防」再「运行自检」。</div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>PLAYSMITH · v4.1 experiment · zero dependencies · <span class="badge">MIT</span></span>
+    <span><a href="../../README.md">仓库 README</a> · <a href="../five-functions/index.html">五函数最小集成</a> · <a href="../gate-doctor/index.html">Gate Doctor</a> · <a href="forge.html">AI 生成关卡 →</a></span>
+  </footer>
+</div>
+
+<script src="spec.js"></script>
+<script src="adapter.js"></script>
+<script>
+(function () {
+  "use strict";
+  var spec = window.TD_SPEC;
+  var customSource = "";
+  try {
+    if (location.search.indexOf("custom=1") >= 0) {
+      var custom = localStorage.getItem("ps.td.custom");
+      if (custom) {
+        spec = JSON.parse(custom);
+        customSource = localStorage.getItem("ps.td.customSource") || "CUSTOM";
+      }
+    }
+  } catch (err) {
+    customSource = "";
+  }
+  var canvas = document.getElementById("game");
+  if (customSource && spec.meta && spec.meta.title) {
+    document.getElementById("gameTitle").textContent = spec.meta.title;
+    document.querySelector(".eyebrow").innerHTML = '<span class="dot"></span> PLAYSMITH / EXPERIMENT 02 · GENERATED · ' + customSource;
+    document.title = spec.meta.title + " · ECHO DEFENSE";
+  }
+  var out = document.getElementById("out");
+  var toastEl = document.getElementById("toast");
+  var game = PLAYSMITH_TD.mount(canvas, spec);
+  var saved = null;
+  var paused = false;
+  var last = performance.now();
+  var toastTimer = 0;
+
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1200);
+  }
+
+  function log(text, cls) {
+    out.innerHTML = '<span class="' + (cls || "") + '">' + text + "</span>";
+  }
+
+  function money(n) { return String(Math.floor(n)); }
+
+  function renderHud() {
+    var s = game.stats();
+    document.getElementById("hudLives").textContent = money(s.lives);
+    document.getElementById("hudEnergy").textContent = money(s.energy);
+    document.getElementById("hudWave").textContent = s.wave + "/" + s.waves;
+    document.getElementById("hudTime").textContent = s.t.toFixed(1);
+  }
+
+  function loop(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    game.step(dt);
+    game.render();
+    renderHud();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function select(type) {
+    game.setSelected(type);
+    var cards = document.querySelectorAll(".tcard");
+    for (var i = 0; i < cards.length; i++) cards[i].classList.toggle("sel", cards[i].getAttribute("data-type") === type);
+  }
+
+  function buildCards() {
+    var host = document.getElementById("towerCards");
+    var ids = Object.keys(spec.towers);
+    host.innerHTML = "";
+    ids.forEach(function (id) {
+      var t = spec.towers[id];
+      var b = document.createElement("button");
+      b.className = "tcard" + (id === game.stats().selected ? " sel" : "");
+      b.type = "button";
+      b.setAttribute("data-type", id);
+      b.innerHTML = '<span class="tline"><span class="tname">' + t.name + '<span class="tcn">' + t.cn + "</span></span><span class=\"tcost\">" + t.cost + " E</span></span>" +
+        '<span class="tmeta"><span>RANGE ' + t.range + "</span><span>DMG " + t.damage + "</span><span>" + (t.splash ? "SPLASH " + t.splash : t.slow ? "SLOW " + Math.round(t.slow * 100) + "%" : "SINGLE") + "</span></span>" +
+        '<span class="bar"><i style="width:' + Math.min(100, Math.round((t.damage * t.rate) / 1.4)) + '%"></i></span>';
+      b.addEventListener("click", function () { select(id); toast(t.name + " · " + t.cost + "E"); });
+      host.appendChild(b);
+    });
+  }
+
+  function demoBuild(g) {
+    var plan = [["pulse", 3, 2], ["frost", 5, 2], ["mortar", 8, 4], ["pulse", 9, 4]];
+    var n = 0;
+    for (var i = 0; i < plan.length; i++) {
+      if (g.build(plan[i][0], plan[i][1], plan[i][2])) n++;
+    }
+    return n;
+  }
+
+  document.getElementById("demo").addEventListener("click", function () {
+    var n = demoBuild(game);
+    log("自动布防：放置 <b>" + n + "</b> 座塔。剩余能量 <b>" + game.stats().energy + "</b>。点击「运行自检」验证五函数。", "good");
+    toast("自动布防 · " + n + " towers");
+  });
+
+  document.getElementById("pause").addEventListener("click", function () {
+    paused = !paused;
+    game.setPaused(paused);
+    this.textContent = paused ? "继续" : "暂停";
+    toast(paused ? "已暂停" : "继续");
+  });
+
+  document.getElementById("snap").addEventListener("click", function () {
+    saved = game.snapshot();
+    log("SNAPSHOT  t=" + saved.t.toFixed(2) + "  hash=<b>" + game.hash() + "</b>  enemies=" + saved.enemies.length + "  towers=" + saved.towers.length);
+    toast("快照 " + game.hash());
+  });
+
+  document.getElementById("restore").addEventListener("click", function () {
+    if (!saved) { log("先点一次「快照」。", "bad"); return; }
+    game.restore(saved);
+    log("RESTORED  t=" + saved.t.toFixed(2) + "  hash=<b>" + game.hash() + "</b>  （应与快照 hash 相同）", "good");
+    toast("恢复 " + game.hash());
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    game.reset();
+    saved = null;
+    paused = false;
+    game.setPaused(false);
+    document.getElementById("pause").textContent = "暂停";
+    log("RESET · seed " + spec.meta.seed + " · " + spec.meta.duration + "s · " + spec.waves.length + " waves", "good");
+    toast("重新开始");
+  });
+
+  function selfTest() {
+    var t0 = performance.now();
+    var g = PLAYSMITH_TD.mount(null, spec, { headless: true });
+    demoBuild(g);
+    for (var i = 0; i < 1800; i++) g.step(1 / 60);
+    var h1 = g.hash();
+    var s1 = g.snapshot();
+    for (var j = 0; j < 600; j++) g.step(1 / 60);
+    var h2 = g.hash();
+    g.restore(s1);
+    for (var k = 0; k < 600; k++) g.step(1 / 60);
+    var h3 = g.hash();
+    var finite = isFinite(g.state.t) && isFinite(g.state.lives) && isFinite(g.state.energy) &&
+      g.state.towers.every(function (t) { return isFinite(t.x) && isFinite(t.y); }) &&
+      g.state.enemies.every(function (e) { return isFinite(e.x) && isFinite(e.y) && isFinite(e.hp); });
+    var st = g.stats();
+    var minTowers = customSource ? 1 : 4;
+    var ok = h2 === h3 && finite && st.kills > 0 && st.towers >= minTowers;
+    window.__TD_SELFTEST = {
+      ok: ok, h1: h1, h2: h2, h3: h3, finite: finite, kills: st.kills,
+      leaks: st.leaks, towers: st.towers, status: st.status, t: st.t,
+      ms: Math.round(performance.now() - t0)
+    };
+    log((ok ? "SELF-TEST PASS\n" : "SELF-TEST FAIL\n") +
+      "  1800 steps · hash " + h1 +
+      "\n  +600 steps · hash " + h2 +
+      "\n  restore +600 · hash " + h3 +
+      "\n  deterministic " + (h2 === h3 ? "YES" : "NO") +
+      " · finite " + (finite ? "YES" : "NO") +
+      " · kills " + st.kills + " · leaks " + st.leaks +
+      " · status " + st.status +
+      "\n  " + Math.round(performance.now() - t0) + "ms · window.__TD_SELFTEST 已写入", ok ? "good" : "bad");
+    g.destroy();
+  }
+
+  document.getElementById("selftest").addEventListener("click", selfTest);
+
+  canvas.addEventListener("click", function () {
+    var before = game.stats().towers;
+    setTimeout(function () {
+      var after = game.stats().towers;
+      if (after === before) toast("这里不能建 · 路径/已有塔/能量不足");
+    }, 0);
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "1") select("pulse");
+    if (ev.key === "2") select("frost");
+    if (ev.key === "3") select("mortar");
+    if (ev.key === " ") { ev.preventDefault(); document.getElementById("pause").click(); }
+  });
+
+  buildCards();
+  renderHud();
+  game.render();
+  window.__TD = { game: game, spec: spec, demoBuild: demoBuild, selfTest: selfTest };
+  setTimeout(function () {
+    if (customSource) log("READY · " + customSource + " 生成关卡 · title " + spec.meta.title + " · seed " + spec.meta.seed + "。点击「自动布防」或建塔。", "good");
+    else log("READY · 点击「自动布防」或直接在地图上建塔。", "good");
+  }, 350);
+})();
+</script>
+</body>
+</html>

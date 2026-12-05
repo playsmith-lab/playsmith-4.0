@@ -1,0 +1,41 @@
+{
+  "workbench": {
+    "title": "PLAYSMITH · 玩匠 — 一个工具，两个技能，三种模型",
+    "checks": 10,
+    "score": "100",
+    "link": true,
+    "href": "./examples/echo-defense/index.html",
+    "overflowX": false
+  },
+  "towerDefense": {
+    "before": {
+      "status": "running",
+      "reason": "",
+      "t": 20.616666666666777,
+      "lives": 20,
+      "energy": 103,
+      "wave": 2,
+      "waves": 8,
+      "kills": 8,
+      "leaks": 0,
+      "enemies": 5,
+      "towers": 4,
+      "next": 36,
+      "selected": "pulse",
+      "paused": false
+    },
+    "selftest": {
+      "ok": true,
+      "h1": "f7e84bb7",
+      "h2": "64ee130f",
+      "h3": "64ee130f",
+      "finite": true,
+      "kills": 20,
+      "leaks": 0,
+      "towers": 4,
+      "status": "running",
+      "t": 39.99999999999901,
+      "ms": 5
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "url": "https://software-amazing-sic-gay.trycloudflare.com",
+  "workbench": {
+    "status": 200,
+    "bytes": 1522913,
+    "checks": 10,
+    "secondGenre": true,
+    "score": "100",
+    "overflowX": false
+  },
+  "towerDefense": {
+    "status": 200,
+    "bytes": 17590,
+    "selftest": {
+      "ok": true,
+      "h1": "f7e84bb7",
+      "h2": "64ee130f",
+      "h3": "64ee130f",
+      "finite": true,
+      "kills": 20,
+      "leaks": 0,
+      "towers": 4,
+      "status": "running",
+      "t": 39.99999999999901,
+      "ms": 6
+    }
+  },
+  "forge": {
+    "status": 200,
+    "htmlBytes": 11341,
+    "jsBytes": 20966,
+    "before": { "status": "READY · 默认样例", "source": "SAMPLE" },
+    "after": {
+      "status": "LLM 成功 · 5752ms · qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "source": "LLM",
+      "waves": 6,
+      "title": "霓虹雨夜防",
+      "overflowX": false
+    }
+  },
+  "repoZip": {
+    "status": 200
+  },
+  "note": "公网页面在本机浏览器里可以访问 http://127.0.0.1:8081；换一台没有本地模型的机器会走 FALLBACK。不把本机 LLM 成功说成云端模型成功。"
+}

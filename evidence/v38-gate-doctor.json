@@ -1,0 +1,27 @@
+{
+  "tool": "PLAYSMITH",
+  "version": "3.8.0",
+  "testedAt": "2026-12-02T02:03:40+08:00",
+  "file": "repo/index.html",
+  "browser": "ego-browser 2.2.1",
+  "viewport": "1315x946",
+  "green": {
+    "dialogOpen": true,
+    "checks": 10,
+    "score": "100",
+    "summary": "100/100 · 10/10 通过 · SHIP 候选",
+    "hint": "10/10 绿 · 仍需真人试玩",
+    "screenshot": "evidence/v38-gate-doctor.png"
+  },
+  "syntheticFail": {
+    "dialogOpen": true,
+    "checks": 11,
+    "redRows": 1,
+    "summary": "100/100 · 10/11 通过 · STOP & FIX",
+    "hint": "1 项红 · 先修再交",
+    "list": "11. 新手可进入、但不轻松 / 存活 3.0s（合成 UI 测试，不是真实对局） / 下一步：新手存活过短：先降第一波密度或敌人伤害；过长：加第一波压力。只动一个变量，再复跑。",
+    "note": "Synthetic DOM check used only to verify the red-row rendering path; not a real failing game run.",
+    "screenshot": "evidence/v38-gate-doctor-fail.png"
+  },
+  "boundary": "The embedded Gate Doctor is an advisor. It reads the 10 rendered checks, gives one single-variable next step, and never writes the spec."
+}

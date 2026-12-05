@@ -1,0 +1,24 @@
+{
+  "source": "LLM",
+  "title": "霓虹雨夜守护者",
+  "waves": 6,
+  "warnings": [
+    "曲线已排序/修正为严格递增"
+  ],
+  "selftest": {
+    "ok": true,
+    "source": "LLM",
+    "title": "霓虹雨夜守护者",
+    "seed": 10000,
+    "h1": "588ee7ad",
+    "h2": "f34eeb9a",
+    "h3": "f34eeb9a",
+    "finite": true,
+    "kills": 17,
+    "leaks": 0,
+    "towers": 4,
+    "t": 39.99999999999901,
+    "ms": 5
+  },
+  "note": "真实浏览器：本地 llama.cpp Qwen2.5-1.5B 输出曲线 JSON；编译器展开 6 波后自检 PASS。曲线越界时被排序/夹取，页面明确记录。"
+}

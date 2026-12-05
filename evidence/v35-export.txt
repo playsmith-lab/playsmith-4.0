@@ -1,0 +1,71 @@
+{
+  "copy": {
+    "has9to45": true,
+    "has27": true,
+    "has56": false,
+    "hero": [
+      "PLAYSMITH",
+      "玩匠",
+      "总览",
+      "工具",
+      "工作流",
+      "试玩",
+      "样例",
+      "实测",
+      "NPC Lab",
+      "技能一 · GAZE"
+    ]
+  },
+  "forged": {
+    "pass10": true,
+    "refused": false,
+    "source": "INTENT\n—",
+    "lines": [
+      "07",
+      "/ DOWNLOAD",
+      "三件套，",
+      "今天就能拿走。",
+      "工具源码已经在开源仓库里；两个技能已经是标准 .skill 包——和 game-super-power.skill 同一种格式：ZIP 容器、顶层同名文件夹、SKILL.md 的 name / description / license / compatibility / metadata.version，外加 references/。下载后直接导入；只认文件夹的工具，把后缀改回 .zip 解压即可。",
+      "开源仓库 · 工具源码 ↗",
+      "先看工具说明 ↑",
+      "FORMAT CHECK",
+      ".skill = ZIP + top-folder/ + SKILL.md + references/",
+      "S·01 / GAZE",
+      "SKILL · 7.8 KB",
+      "GAZE 急诊科",
+      "12 张症状卡 + 分诊模板 + 完整 SKILL.md。给 27B / Gemma4-31B：截图、日志、探针 → 分诊单。",
+      "下载 GAZE.skill ↓ 先看 GAZE 档案 ↑",
+      "S·02 / DISCIPLINE · V1.5",
+      "SKILL · 233.8 KB",
+      "交付纪律",
+      "9 行提示词 + 验收清单 + 完整 SKILL.md。强模型通用：V4.1 / 千问4 / Kimi K3.1 Pro / GM 5.4 / Claude / GPT；V4.1 提升最大。",
+      "下载 delivery-discipline-1.5.skill ↓ 先看交付纪律档案 ↑",
+      "STEP 01",
+      "下载 .skill，不用解压。它就是标准 ZIP 包；要检查内容时把后缀改回 .zip 即可。",
+      "STEP 02",
+      "支持 .skill 导入的工具直接导入；只认文件夹的工具，解压后把整个 gaze/ 或 delivery-discipline/ 放进 skills 目录。",
+      "STEP 03",
+      "新开会话，直接说：“用 GAZE 看这个报错”或“按交付纪律做这个页面”。"
+    ]
+  },
+  "exported": {
+    "name": "playsmith-neon-requiem.html",
+    "bytes": 60664,
+    "hasPlayer": true,
+    "hasTitle": true
+  },
+  "toast": [
+    "导出单文件 HTML",
+    "SELF-TEST PASS · 800×450 · Δ6% MOVING · 0 ERR",
+    "EXPORT single-file html · 59 KB · 0 dependencies",
+    "SELF-TEST 载入导出的单文件（离屏 iframe）· 读像素 · 收 console error",
+    "SELF-TEST PASS · canvas 800×450 · 53% 亮像素 · 帧间差异 6% · 0 error · 单文件自启动并在动",
+    "PASS",
+    "导出行为 JSON",
+    "FAIL 01 / 过度验收",
+    "FAIL 02 / 假验收",
+    "已导出单文件 · 59 KB · 正在自检"
+  ],
+  "shot": "C:/Users/Administrator/ego/play-smith-v34-20261202/shots/v35-export-final.png"
+}
+

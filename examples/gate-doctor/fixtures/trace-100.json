@@ -1,0 +1,331 @@
+{
+  "tool": "PLAYSMITH",
+  "version": "1.0",
+  "createdAt": "2026-12-01T16:47:29.055Z",
+  "brief": "霓虹竞技场：弹幕很密、走位要稳、新手也要能活过一分钟。",
+  "specHash": "92938d38",
+  "score": 100,
+  "spec": {
+    "specVersion": "1.0",
+    "meta": {
+      "id": "neon-requiem",
+      "title": "NEON REQUIEM",
+      "cn": "霓虹安魂曲",
+      "genre": "arena",
+      "tagline": "在坍缩的霓虹城里，活过每一波回声。",
+      "author": "PLAYSMITH",
+      "seed": 42,
+      "duration": 150,
+      "winOnBoss": false,
+      "difficulty": "standard",
+      "palette": "neon",
+      "power": 1.3179259259259257
+    },
+    "player": {
+      "hp": 139,
+      "speed": 300,
+      "radius": 13,
+      "iframe": 0.67,
+      "armor": 0,
+      "dash": {
+        "cd": 1.6,
+        "time": 0.16,
+        "iframe": 0.24,
+        "speed": 980
+      },
+      "weapon": {
+        "name": "PULSE",
+        "damage": 8,
+        "rate": 8,
+        "speed": 980,
+        "spread": 2.2,
+        "count": 1,
+        "pierce": 0,
+        "life": 0.9
+      }
+    },
+    "enemies": {
+      "drone": {
+        "hp": 30,
+        "speed": 152,
+        "radius": 13,
+        "dmg": 9,
+        "xp": 1
+      },
+      "weaver": {
+        "hp": 46,
+        "speed": 92,
+        "radius": 15,
+        "dmg": 8,
+        "xp": 2,
+        "fire": {
+          "rate": 1.9,
+          "speed": 320,
+          "dmg": 6,
+          "count": 3,
+          "spread": 16
+        }
+      },
+      "charger": {
+        "hp": 78,
+        "speed": 96,
+        "radius": 17,
+        "dmg": 21,
+        "xp": 3,
+        "charge": {
+          "range": 380,
+          "windup": 0.55,
+          "speed": 760,
+          "time": 0.36
+        }
+      },
+      "splitter": {
+        "hp": 62,
+        "speed": 82,
+        "radius": 20,
+        "dmg": 11,
+        "xp": 3
+      },
+      "mite": {
+        "hp": 14,
+        "speed": 168,
+        "radius": 9,
+        "dmg": 4,
+        "xp": 1
+      },
+      "warden": {
+        "hp": 3400,
+        "speed": 56,
+        "radius": 46,
+        "dmg": 18,
+        "xp": 20,
+        "boss": true
+      }
+    },
+    "economy": {
+      "drop": 0.55,
+      "magnet": 110,
+      "heal": 0.06
+    },
+    "juice": {
+      "shake": 1,
+      "hitstop": 1,
+      "bloom": 0.9
+    },
+    "waves": [
+      {
+        "at": 0,
+        "count": 8,
+        "types": [
+          "drone"
+        ],
+        "hp": 0.9,
+        "speed": 0.9,
+        "gap": 0.84
+      },
+      {
+        "at": 17,
+        "count": 14,
+        "types": [
+          "drone",
+          "weaver"
+        ],
+        "hp": 1,
+        "speed": 1,
+        "gap": 0.46
+      },
+      {
+        "at": 34,
+        "count": 19,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.05,
+        "speed": 1.03,
+        "gap": 0.41
+      },
+      {
+        "at": 53,
+        "count": 22,
+        "types": [
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.14,
+        "speed": 1.05,
+        "gap": 0.36
+      },
+      {
+        "at": 72,
+        "count": 27,
+        "types": [
+          "drone",
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.32,
+        "speed": 1.08,
+        "gap": 0.31
+      },
+      {
+        "at": 92,
+        "count": 24,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.5,
+        "speed": 1.12,
+        "gap": 0.29
+      },
+      {
+        "at": 110,
+        "count": 19,
+        "types": [
+          "splitter",
+          "charger",
+          "weaver"
+        ],
+        "hp": 1.6,
+        "speed": 1.14,
+        "gap": 0.34
+      },
+      {
+        "at": 128,
+        "count": 16,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.08,
+        "speed": 1.04,
+        "gap": 0.2
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "compile",
+      "label": "规格通过 schema 编译",
+      "pass": true,
+      "detail": "8 波 · 6 种敌人",
+      "weight": 10
+    },
+    {
+      "id": "execute",
+      "label": "全部试玩完整执行",
+      "pass": true,
+      "detail": "9 局 · 52,786 步",
+      "weight": 10
+    },
+    {
+      "id": "softlock",
+      "label": "无死锁 / 无超时",
+      "pass": true,
+      "detail": "所有对局在时限内结束",
+      "weight": 10
+    },
+    {
+      "id": "determinism",
+      "label": "同种子逐帧可复现",
+      "pass": true,
+      "detail": "hash 071f0cf6 / 071f0cf6",
+      "weight": 8
+    },
+    {
+      "id": "band_vet",
+      "label": "老手落在目标难度带",
+      "pass": true,
+      "detail": "存活 150.0s · 波次 8",
+      "weight": 20
+    },
+    {
+      "id": "band_rookie",
+      "label": "新手可进入、但不轻松",
+      "pass": true,
+      "detail": "存活 78.5s",
+      "weight": 14
+    },
+    {
+      "id": "spread",
+      "label": "三种人格产生差异",
+      "pass": true,
+      "detail": "差值 71.5s（≥8s）",
+      "weight": 8
+    },
+    {
+      "id": "not_sponge",
+      "label": "击杀不拖沓",
+      "pass": true,
+      "detail": "平均 4.8 命中 / 击杀",
+      "weight": 8
+    },
+    {
+      "id": "progression",
+      "label": "成长曲线成立",
+      "pass": true,
+      "detail": "老手 6 级（≥5）· 总击杀 189",
+      "weight": 6
+    },
+    {
+      "id": "burst",
+      "label": "不存在不可反应的爆发",
+      "pass": true,
+      "detail": "最大 1s 掉血 18",
+      "weight": 6
+    }
+  ],
+  "evidence": {
+    "seeds": [
+      11,
+      42,
+      77
+    ],
+    "personas": [
+      "rookie",
+      "veteran",
+      "chaos"
+    ],
+    "totalRuns": 9,
+    "elapsedMs": 409,
+    "determinism": "hash 071f0cf6 / 071f0cf6"
+  },
+  "ledger": [
+    {
+      "k": "BASELINE",
+      "v": 100,
+      "state": "",
+      "note": "0 ISSUE",
+      "detail": ""
+    },
+    {
+      "k": "SHIPPED",
+      "v": 100,
+      "state": "ok",
+      "note": "VERIFIED"
+    }
+  ],
+  "agentLog": [
+    "00.17",
+    "studio ready · deterministic arena runtime",
+    "00.17",
+    "runtime arena@1.0 · 1280×720 · fixed step 1/60 · rng mulberry32",
+    "00.17",
+    "spec clamp ok · 8 waves · 6 enemy types",
+    "00.17",
+    "loaded neon-requiem · 100/100 · hash 92938d38",
+    "00.17",
+    "gate pending · 3 personas × 3 seeds · 复跑中",
+    "00.17",
+    "press AI 接管 / 人类试玩 to swap control",
+    "00.59",
+    "BOOT GATE · 100/100 · 9 runs · hash 92938d38"
+  ],
+  "iterations": []
+}

@@ -1,0 +1,124 @@
+{
+  "endpoint": "http://127.0.0.1:8081/v1",
+  "startedAt": "2026-12-01T17:42:13.835Z",
+  "before": {
+    "buttons": 1,
+    "brief": "霓虹竞技场：弹幕很密、走位要稳、新手也要能活过一分钟。",
+    "state": "ON",
+    "note": "本地端点已启用 · http://127.0.0.1:8081/v1",
+    "score": "SCORE\n100",
+    "intent": "INTENT\n—"
+  },
+  "samples": [
+    {
+      "score": "SCORE\n100",
+      "intent": "INTENT\n—",
+      "logLen": 105,
+      "hasReady": false,
+      "fallback": false,
+      "llmOk": false,
+      "tail": [
+        "00.00",
+        "PLAYSMITH AGENT v1.0 · session start",
+        "00.26",
+        "PARSE brief · 27 chars · 魔搭推理 Qwen/Qwen2.5-1.5B-Instruct"
+      ]
+    },
+    {
+      "score": "SCORE\n100",
+      "intent": "INTENT\n—",
+      "logLen": 105,
+      "hasReady": false,
+      "fallback": false,
+      "llmOk": false,
+      "tail": [
+        "00.00",
+        "PLAYSMITH AGENT v1.0 · session start",
+        "00.26",
+        "PARSE brief · 27 chars · 魔搭推理 Qwen/Qwen2.5-1.5B-Instruct"
+      ]
+    },
+    {
+      "score": "SCORE\n100",
+      "intent": "INTENT\n—",
+      "logLen": 105,
+      "hasReady": false,
+      "fallback": false,
+      "llmOk": false,
+      "tail": [
+        "00.00",
+        "PLAYSMITH AGENT v1.0 · session start",
+        "00.26",
+        "PARSE brief · 27 chars · 魔搭推理 Qwen/Qwen2.5-1.5B-Instruct"
+      ]
+    },
+    {
+      "score": "SCORE\n100",
+      "intent": "INTENT\n3/4",
+      "logLen": 1371,
+      "hasReady": false,
+      "fallback": false,
+      "llmOk": false,
+      "tail": [
+        "patch 1: player.hp ×1.50 → 102 · invuln +0.16 → 0.81s · enemy.dmg ×0.90 · wave.count ×0.96",
+        "04.00",
+        "round 1 → 100/100 · ACCEPTED · bandDist 37.4",
+        "04.01",
+        "CANDIDATE RUN 100/100"
+      ]
+    },
+    {
+      "score": "SCORE\n100",
+      "intent": "INTENT\n3/4",
+      "logLen": 1409,
+      "hasReady": true,
+      "fallback": false,
+      "llmOk": false,
+      "tail": [
+        "round 1 → 100/100 · ACCEPTED · bandDist 37.4",
+        "04.01",
+        "CANDIDATE RUN 100/100",
+        "04.36",
+        "BUILD READY · 可试玩 · 可导出 · 证据已更新"
+      ]
+    }
+  ],
+  "after": {
+    "score": "SCORE\n100",
+    "intent": "INTENT\n3/4",
+    "sourceChip": "3/4",
+    "llmState": "ON",
+    "llmNote": "上次：LLM 成功 · models\\qwen2.5-1.5b-instruct-q4_k_m.gguf · 2820ms",
+    "hasSourceLLM": false,
+    "log": [
+      "run 4/9 · veteran/11 · dead 56.8s",
+      "03.69",
+      "run 5/9 · veteran/42 · dead 55.5s",
+      "03.71",
+      "run 6/9 · veteran/77 · dead 53.0s",
+      "03.72",
+      "run 7/9 · chaos/11 · dead 31.9s",
+      "03.74",
+      "run 8/9 · chaos/42 · dead 26.7s",
+      "03.76",
+      "run 9/9 · chaos/77 · dead 41.4s",
+      "03.79",
+      "BASELINE score 60/100 · 1 issue(s)",
+      "03.79",
+      "P1 EARLY_WALL · 老手在 55s 被压死（目标带 100–150s），难度墙过早",
+      "03.79",
+      "REPAIR round 1 · 1 fixable issue(s)",
+      "03.79",
+      "patch 1: player.hp ×1.50 → 102 · invuln +0.16 → 0.81s · enemy.dmg ×0.90 · wave.count ×0.96",
+      "04.00",
+      "round 1 → 100/100 · ACCEPTED · bandDist 37.4",
+      "04.01",
+      "CANDIDATE RUN 100/100",
+      "04.36",
+      "BUILD READY · 可试玩 · 可导出 · 证据已更新"
+    ],
+    "errors": [],
+    "exportDisabled": false
+  },
+  "endedAt": "2026-12-01T17:42:20.413Z"
+}

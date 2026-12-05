@@ -1,0 +1,34 @@
+{
+  "base": "https://software-amazing-sic-gay.trycloudflare.com",
+  "startedAt": "2026-12-01T17:44:56.765Z",
+  "boot": {
+    "title": "PLAYSMITH · 玩匠 — 一个工具，两个技能，三种模型",
+    "href": "https://software-amazing-sic-gay.trycloudflare.com/",
+    "endpointInput": true,
+    "endpointLabel": "OpenAI 兼容 Base URL（可选；本地如 http://127.0.0.1:8081/v1）",
+    "bodyLen": 28318
+  },
+  "forge": {
+    "score": "SCORE\n100",
+    "spec": "SPEC\nab5bca75",
+    "logTail": [
+      "01.18",
+      "round 1 → 100/100 · ACCEPTED · bandDist 36.6",
+      "01.19",
+      "CANDIDATE RUN 100/100",
+      "01.53",
+      "BUILD READY · 可试玩 · 可导出 · 证据已更新"
+    ],
+    "exportDisabled": false,
+    "horizontal": false
+  },
+  "doctor": {
+    "title": "GATE DOCTOR · PLAYSMITH 闸门急诊",
+    "score": "62/100",
+    "verdict": "STOP & FIX",
+    "dx": 4,
+    "failGates": 4,
+    "horizontal": false
+  },
+  "endedAt": "2026-12-01T17:45:11.782Z"
+}

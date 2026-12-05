@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE DOCTOR · PLAYSMITH 闸门急诊</title>
+<style>
+  :root{
+    --paper:#f3ead4; --paper2:#fbf6e8; --ink:#111110; --muted:#5c5648;
+    --red:#ff4a2b; --yellow:#ffd23f; --blue:#2148ff; --violet:#c8b4ff;
+    --green:#0f8a4a; --line:3px solid var(--ink);
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    --sans:"Helvetica Neue","Microsoft YaHei","PingFang SC",Arial,sans-serif;
+    --display:"Arial Black","Helvetica Neue","Microsoft YaHei",sans-serif;
+    --shadow:8px 8px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:15px; line-height:1.55;
+    background-image:radial-gradient(rgba(17,17,16,.12) .8px,transparent .8px);
+    background-size:18px 18px;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 18px 42px}
+  .topbar{
+    background:var(--ink);color:var(--paper);border-bottom:var(--line);
+    position:sticky;top:0;z-index:20;
+  }
+  .topbar-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{width:28px;height:28px;background:var(--yellow);border:2px solid var(--paper);display:grid;place-items:center;font:900 15px/1 var(--display);color:var(--ink);flex:0 0 auto}
+  .brand b{font:900 15px/1 var(--display);letter-spacing:.04em;white-space:nowrap}
+  .brand small{font:700 9px/1.2 var(--mono);letter-spacing:.16em;color:#c9c2b0;white-space:nowrap}
+  .topnav{display:flex;gap:14px;flex-wrap:wrap;font:700 10px/1.2 var(--mono);letter-spacing:.06em}
+  .topnav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+  .topnav a:hover{border-color:var(--yellow);color:var(--yellow)}
+  .hero{padding:34px 0 20px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:end}
+  .kicker{font:700 10px/1.2 var(--mono);letter-spacing:.18em;color:var(--red);margin:0 0 10px}
+  h1{font:900 clamp(34px,5.6vw,72px)/.92 var(--display);letter-spacing:-.02em;margin:0}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero p{max-width:58ch;margin:14px 0 0;color:#38342a;font-size:15px}
+  .hero-card{border:var(--line);background:var(--yellow);box-shadow:var(--shadow);padding:14px 16px;transform:rotate(-1deg)}
+  .hero-card b{display:block;font:900 13px/1.2 var(--mono);letter-spacing:.08em;margin-bottom:6px}
+  .hero-card code{font:700 11px/1.5 var(--mono);background:var(--ink);color:var(--paper);padding:2px 5px}
+  .hero-card small{display:block;margin-top:8px;font:700 10px/1.45 var(--mono);color:#4b3c00}
+  .layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:10px}
+  .card{border:var(--line);background:var(--paper2);box-shadow:var(--shadow);min-width:0}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:var(--line);background:var(--ink);color:var(--paper)}
+  .card-h b{font:900 10px/1.2 var(--mono);letter-spacing:.14em}
+  .card-h span{font:700 9px/1.2 var(--mono);color:var(--yellow);letter-spacing:.08em}
+  .card-b{padding:14px}
+  .drop{
+    display:block;
+    border:3px dashed var(--ink);background:#fffdf4;padding:20px 14px;text-align:center;
+    cursor:pointer;transition:background .15s,transform .15s;
+  }
+  .drop:hover,.drop:focus-within,.drop.drag{background:var(--yellow);transform:translate(-2px,-2px)}
+  .drop b{display:block;font:900 15px/1.25 var(--display);letter-spacing:.01em}
+  .drop small{display:block;margin-top:6px;font:700 10px/1.5 var(--mono);color:var(--muted)}
+  .drop .fileline{display:block;margin-top:8px;font:700 10px/1.4 var(--mono);color:var(--blue);word-break:break-all}
+  .sr{display:none}
+  .or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font:700 9px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+  .or::before,.or::after{content:"";height:2px;background:var(--ink);flex:1}
+  textarea{
+    width:100%;min-height:148px;resize:vertical;border:2px solid var(--ink);background:#fffdf4;
+    padding:10px;font:12px/1.5 var(--mono);color:var(--ink);outline:none;
+  }
+  textarea:focus{box-shadow:4px 4px 0 var(--yellow)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{
+    border:2px solid var(--ink);background:var(--paper2);padding:8px 11px;cursor:pointer;
+    font:800 10px/1.2 var(--mono);letter-spacing:.04em;box-shadow:3px 3px 0 var(--ink);
+    transition:transform .08s,box-shadow .08s,background .12s;
+  }
+  .btn:hover{background:var(--yellow);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:hover{background:#ff2d0a}
+  .btn.ghost{background:transparent;box-shadow:none;border-style:dashed}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .status{min-height:20px;margin-top:10px;font:700 10px/1.45 var(--mono);color:var(--muted);word-break:break-word}
+  .status.ok{color:var(--green)} .status.bad{color:var(--red)} .status.busy{color:var(--blue)}
+  .hint{margin:12px 0 0;padding:10px 12px;border-left:5px solid var(--blue);background:#e9edff;font:700 10.5px/1.55 var(--mono);color:#1d2a66}
+  .result-empty{padding:26px 16px;text-align:center;border:3px dashed #9c927c;background:#fffdf4}
+  #result{scroll-margin-top:86px}
+  .result-empty b{display:block;font:900 18px/1.2 var(--display);margin-bottom:6px}
+  .result-empty p{margin:0;color:var(--muted);font-size:13px}
+  .summary{padding:14px;border-bottom:var(--line);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;background:#fffdf4}
+  .score{font:900 clamp(44px,7vw,76px)/.85 var(--display);letter-spacing:-.04em}
+  .score small{font:800 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin-left:6px}
+  .verdict{display:inline-block;margin-top:8px;padding:4px 8px;border:2px solid var(--ink);background:var(--yellow);font:900 10px/1 var(--mono);letter-spacing:.1em}
+  .verdict.ship{background:#b8f5cf}.verdict.repair{background:var(--yellow)}.verdict.stop{background:var(--red);color:#fff}
+  .meta{display:flex;flex-direction:column;gap:5px;align-items:flex-end;text-align:right;font:700 10px/1.3 var(--mono);color:var(--muted);max-width:190px}
+  .meta b{color:var(--ink)}
+  .meta .hash{word-break:break-all;color:var(--blue)}
+  .statline{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--line);background:var(--ink);color:var(--paper)}
+  .stat{padding:8px 10px;border-right:2px solid #3a382f}
+  .stat:last-child{border-right:0}
+  .stat small{display:block;font:700 8px/1.2 var(--mono);letter-spacing:.12em;color:#bcb4a0;margin-bottom:3px}
+  .stat b{font:900 14px/1.1 var(--mono);color:var(--yellow);word-break:break-all}
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 14px 0}
+  .section-h h2{font:900 13px/1.2 var(--display);letter-spacing:.04em;margin:0}
+  .section-h span{font:700 9px/1.2 var(--mono);color:var(--muted)}
+  .gates{padding:8px 14px 14px;display:flex;flex-direction:column;gap:0}
+  .gate{
+    display:grid;grid-template-columns:28px minmax(0,1fr) 48px 40px;
+    grid-template-areas:"idx name res wt" ". detail detail detail";
+    gap:2px 8px;padding:7px 0;border-bottom:2px solid #d9d0bd;align-items:center;
+  }
+  .gate:last-child{border-bottom:0}
+  .gate .idx{grid-area:idx;font:800 10px/1 var(--mono);color:var(--muted)}
+  .gate .name{grid-area:name;min-width:0}
+  .gate .name b{display:block;font:900 10px/1.2 var(--mono);letter-spacing:.02em;word-break:break-word}
+  .gate .name small{display:block;font:600 10.5px/1.35 var(--sans);color:#4c473b}
+  .gate .res{grid-area:res;font:900 9px/1 var(--mono);letter-spacing:.06em;text-align:center;border:2px solid var(--ink);padding:4px 2px}
+  .gate.pass .res{background:#b8f5cf}
+  .gate.fail .res{background:var(--red);color:#fff}
+  .gate .wt{grid-area:wt;font:800 10px/1 var(--mono);text-align:right;color:var(--muted)}
+  .gate .detail{grid-area:detail;margin:2px 0 0;font:600 10px/1.45 var(--mono);color:#575143;word-break:break-word}
+  .gate.fail{background:#fff0ec}
+  .gate.fail .name b{color:var(--red)}
+  .dx-wrap{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+  .all-clear{border:2px solid var(--ink);background:#e7fbef;padding:12px 13px;font:700 11px/1.55 var(--mono)}
+  .all-clear b{display:block;font:900 14px/1.2 var(--display);margin-bottom:3px}
+  .dx{border:2px solid var(--ink);border-left:9px solid var(--red);background:#fffdf4;padding:11px 12px;box-shadow:4px 4px 0 #cfc5ae}
+  .dx-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+  .dx-h .tag{font:900 9px/1 var(--mono);background:var(--ink);color:var(--yellow);padding:4px 6px;letter-spacing:.08em}
+  .dx-h .conf{font:700 9px/1.2 var(--mono);color:var(--muted)}
+  .dx h3{font:900 14px/1.25 var(--display);margin:8px 0 4px}
+  .dx p{margin:4px 0;font-size:12px;line-height:1.55}
+  .dx .why{color:#37322a}
+  .dx .next{border-top:2px solid #e3dac7;padding-top:6px;margin-top:7px}
+  .dx .next b{font:900 9px/1 var(--mono);letter-spacing:.08em;color:var(--blue)}
+  .changes{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .changes li{font:700 10px/1.45 var(--mono);background:#f2ecdc;border:1px solid #cfc5ae;padding:4px 6px;word-break:break-word}
+  .changes code{color:var(--blue)}
+  .patch{margin:0 14px 14px;border:2px solid var(--ink);background:#10100f;color:#d8f7c8;max-height:300px;overflow:auto;padding:10px;font:10.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word}
+  .patch.empty{background:#fffdf4;color:var(--muted);border-style:dashed}
+  .foot{border-top:var(--line);margin-top:24px;padding:14px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:700 10px/1.5 var(--mono);color:#4d473a}
+  .foot b{color:var(--red)}
+  .toast{
+    position:fixed;left:50%;bottom:18px;transform:translate(-50%,120%);z-index:50;
+    background:var(--ink);color:var(--paper);border:2px solid var(--yellow);
+    padding:9px 14px;font:800 10px/1.3 var(--mono);max-width:min(520px,calc(100vw - 24px));
+    transition:transform .18s ease;box-shadow:5px 5px 0 rgba(0,0,0,.25);word-break:break-word;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;align-items:start}
+    .hero-card{max-width:520px;transform:none}
+    .layout{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 10px 30px}
+    .topbar-in{padding:8px 10px;gap:8px}
+    .topnav{gap:9px;font-size:9px}
+    .brand small{display:none}
+    .hero{padding:22px 0 12px}
+    .hero p{font-size:13px}
+    .hero-card{padding:11px 12px}
+    .card-b{padding:10px}
+    .summary{padding:11px;grid-template-columns:1fr}
+    .meta{align-items:flex-start;text-align:left;max-width:none}
+    .statline{grid-template-columns:repeat(2,1fr)}
+    .stat{border-right:2px solid #3a382f;border-bottom:2px solid #3a382f}
+    .stat:nth-child(2n){border-right:0}
+    .stat:nth-child(n+3){border-bottom:0}
+    .gate{grid-template-columns:24px minmax(0,1fr) 44px 34px;gap:2px 5px}
+    .gate .name small{font-size:9.5px}
+    .section-h{padding:10px 10px 0}
+    .gates{padding:6px 10px 10px}
+    .dx-wrap{padding:0 10px 10px}
+    .patch{margin:0 10px 10px}
+    .btn{padding:7px 9px}
+    .foot{margin-top:18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark">G</span>
+      <div>
+        <b>GATE DOCTOR</b>
+        <small>PLAYSMITH / 闸门急诊 v1.0</small>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="../../index.html">← 回工作台</a>
+      <a href="../../docs/judging-map.md">评分对照</a>
+      <a href="../../README.md">仓库 README</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">TRACE IN → NEXT EXPERIMENT OUT</p>
+      <h1>别猜了。<br>让<em>闸门</em>告诉你下一步。</h1>
+      <p>把 PLAYSMITH 导出的 <code>trace.json</code> 丢进来。它不跑游戏、不假装修复，只做三件事：读出哪一项闸门失败、解释为什么、给一个单变量数值实验。</p>
+    </div>
+    <aside class="hero-card">
+      <b>INPUT / 一份 trace</b>
+      <code>tool: PLAYSMITH · 10 checks</code>
+      <small>输出：失败原因 + 候选 spec 改动 + 可复跑诊断.md。所有建议都必须在工作台重新铸造后复跑 10 项闸门，才算数。</small>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <section class="card" aria-label="输入 trace">
+      <div class="card-h"><b>01 / LOAD TRACE</b><span>LOCAL ONLY · 不上传</span></div>
+      <div class="card-b">
+        <label class="drop" id="drop" for="fileInput" tabindex="0">
+          <b>拖入 trace.json，或点击选择</b>
+          <small>从工作台点「TRACE .json」导出；文件只在本页解析</small>
+          <span class="fileline" id="fileName">未选择文件</span>
+          <input class="sr" id="fileInput" type="file" accept=".json,application/json">
+        </label>
+
+        <div class="or">OR PASTE JSON</div>
+        <textarea id="traceText" spellcheck="false" placeholder='把 trace.json 全文粘贴到这里，例如：&#10;{"tool":"PLAYSMITH","checks":[...],"spec":{...}}'></textarea>
+
+        <div class="btn-row">
+          <button class="btn primary" id="diagnoseBtn" type="button">诊断这份 trace →</button>
+          <button class="btn" id="sample100Btn" type="button">载入 100 分样例</button>
+          <button class="btn" id="sampleFailBtn" type="button">载入失败样例</button>
+          <button class="btn ghost" id="clearBtn" type="button">清空</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">等待输入。不会上传任何内容。</p>
+
+        <p class="hint">公平边界：本页只解释 trace 里的 <b>checks / spec / evidence</b>。它不知道你的美术、叙事、手感，也不替评委打分。建议是实验方向，不是“保证过闸”的配方。</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="诊断结果">
+      <div class="card-h"><b>02 / DIAGNOSIS</b><span id="diagChip">NO TRACE</span></div>
+      <div id="result">
+        <div class="result-empty">
+          <b>还没有 trace。</b>
+          <p>先载入右侧样例，或把工作台导出的 JSON 拖进来。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span><b>GATE DOCTOR</b> · 10 gates · zero dependencies · MIT</span>
+    <span>它不给“感觉”，只给下一次可复跑的实验。</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="sample100">{
+  "tool": "PLAYSMITH",
+  "version": "1.0",
+  "createdAt": "2026-12-01T16:47:29.055Z",
+  "brief": "霓虹竞技场：弹幕很密、走位要稳、新手也要能活过一分钟。",
+  "specHash": "92938d38",
+  "score": 100,
+  "spec": {
+    "specVersion": "1.0",
+    "meta": {
+      "id": "neon-requiem",
+      "title": "NEON REQUIEM",
+      "cn": "霓虹安魂曲",
+      "genre": "arena",
+      "tagline": "在坍缩的霓虹城里，活过每一波回声。",
+      "author": "PLAYSMITH",
+      "seed": 42,
+      "duration": 150,
+      "winOnBoss": false,
+      "difficulty": "standard",
+      "palette": "neon",
+      "power": 1.3179259259259257
+    },
+    "player": {
+      "hp": 139,
+      "speed": 300,
+      "radius": 13,
+      "iframe": 0.67,
+      "armor": 0,
+      "dash": {
+        "cd": 1.6,
+        "time": 0.16,
+        "iframe": 0.24,
+        "speed": 980
+      },
+      "weapon": {
+        "name": "PULSE",
+        "damage": 8,
+        "rate": 8,
+        "speed": 980,
+        "spread": 2.2,
+        "count": 1,
+        "pierce": 0,
+        "life": 0.9
+      }
+    },
+    "enemies": {
+      "drone": {
+        "hp": 30,
+        "speed": 152,
+        "radius": 13,
+        "dmg": 9,
+        "xp": 1
+      },
+      "weaver": {
+        "hp": 46,
+        "speed": 92,
+        "radius": 15,
+        "dmg": 8,
+        "xp": 2,
+        "fire": {
+          "rate": 1.9,
+          "speed": 320,
+          "dmg": 6,
+          "count": 3,
+          "spread": 16
+        }
+      },
+      "charger": {
+        "hp": 78,
+        "speed": 96,
+        "radius": 17,
+        "dmg": 21,
+        "xp": 3,
+        "charge": {
+          "range": 380,
+          "windup": 0.55,
+          "speed": 760,
+          "time": 0.36
+        }
+      },
+      "splitter": {
+        "hp": 62,
+        "speed": 82,
+        "radius": 20,
+        "dmg": 11,
+        "xp": 3
+      },
+      "mite": {
+        "hp": 14,
+        "speed": 168,
+        "radius": 9,
+        "dmg": 4,
+        "xp": 1
+      },
+      "warden": {
+        "hp": 3400,
+        "speed": 56,
+        "radius": 46,
+        "dmg": 18,
+        "xp": 20,
+        "boss": true
+      }
+    },
+    "economy": {
+      "drop": 0.55,
+      "magnet": 110,
+      "heal": 0.06
+    },
+    "juice": {
+      "shake": 1,
+      "hitstop": 1,
+      "bloom": 0.9
+    },
+    "waves": [
+      {
+        "at": 0,
+        "count": 8,
+        "types": [
+          "drone"
+        ],
+        "hp": 0.9,
+        "speed": 0.9,
+        "gap": 0.84
+      },
+      {
+        "at": 17,
+        "count": 14,
+        "types": [
+          "drone",
+          "weaver"
+        ],
+        "hp": 1,
+        "speed": 1,
+        "gap": 0.46
+      },
+      {
+        "at": 34,
+        "count": 19,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.05,
+        "speed": 1.03,
+        "gap": 0.41
+      },
+      {
+        "at": 53,
+        "count": 22,
+        "types": [
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.14,
+        "speed": 1.05,
+        "gap": 0.36
+      },
+      {
+        "at": 72,
+        "count": 27,
+        "types": [
+          "drone",
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.32,
+        "speed": 1.08,
+        "gap": 0.31
+      },
+      {
+        "at": 92,
+        "count": 24,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.5,
+        "speed": 1.12,
+        "gap": 0.29
+      },
+      {
+        "at": 110,
+        "count": 19,
+        "types": [
+          "splitter",
+          "charger",
+          "weaver"
+        ],
+        "hp": 1.6,
+        "speed": 1.14,
+        "gap": 0.34
+      },
+      {
+        "at": 128,
+        "count": 16,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.08,
+        "speed": 1.04,
+        "gap": 0.2
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "compile",
+      "label": "规格通过 schema 编译",
+      "pass": true,
+      "detail": "8 波 · 6 种敌人",
+      "weight": 10
+    },
+    {
+      "id": "execute",
+      "label": "全部试玩完整执行",
+      "pass": true,
+      "detail": "9 局 · 52,786 步",
+      "weight": 10
+    },
+    {
+      "id": "softlock",
+      "label": "无死锁 / 无超时",
+      "pass": true,
+      "detail": "所有对局在时限内结束",
+      "weight": 10
+    },
+    {
+      "id": "determinism",
+      "label": "同种子逐帧可复现",
+      "pass": true,
+      "detail": "hash 071f0cf6 / 071f0cf6",
+      "weight": 8
+    },
+    {
+      "id": "band_vet",
+      "label": "老手落在目标难度带",
+      "pass": true,
+      "detail": "存活 150.0s · 波次 8",
+      "weight": 20
+    },
+    {
+      "id": "band_rookie",
+      "label": "新手可进入、但不轻松",
+      "pass": true,
+      "detail": "存活 78.5s",
+      "weight": 14
+    },
+    {
+      "id": "spread",
+      "label": "三种人格产生差异",
+      "pass": true,
+      "detail": "差值 71.5s（≥8s）",
+      "weight": 8
+    },
+    {
+      "id": "not_sponge",
+      "label": "击杀不拖沓",
+      "pass": true,
+      "detail": "平均 4.8 命中 / 击杀",
+      "weight": 8
+    },
+    {
+      "id": "progression",
+      "label": "成长曲线成立",
+      "pass": true,
+      "detail": "老手 6 级（≥5）· 总击杀 189",
+      "weight": 6
+    },
+    {
+      "id": "burst",
+      "label": "不存在不可反应的爆发",
+      "pass": true,
+      "detail": "最大 1s 掉血 18",
+      "weight": 6
+    }
+  ],
+  "evidence": {
+    "seeds": [
+      11,
+      42,
+      77
+    ],
+    "personas": [
+      "rookie",
+      "veteran",
+      "chaos"
+    ],
+    "totalRuns": 9,
+    "elapsedMs": 409,
+    "determinism": "hash 071f0cf6 / 071f0cf6"
+  },
+  "ledger": [
+    {
+      "k": "BASELINE",
+      "v": 100,
+      "state": "",
+      "note": "0 ISSUE",
+      "detail": ""
+    },
+    {
+      "k": "SHIPPED",
+      "v": 100,
+      "state": "ok",
+      "note": "VERIFIED"
+    }
+  ],
+  "agentLog": [
+    "00.17",
+    "studio ready · deterministic arena runtime",
+    "00.17",
+    "runtime arena@1.0 · 1280×720 · fixed step 1/60 · rng mulberry32",
+    "00.17",
+    "spec clamp ok · 8 waves · 6 enemy types",
+    "00.17",
+    "loaded neon-requiem · 100/100 · hash 92938d38",
+    "00.17",
+    "gate pending · 3 personas × 3 seeds · 复跑中",
+    "00.17",
+    "press AI 接管 / 人类试玩 to swap control",
+    "00.59",
+    "BOOT GATE · 100/100 · 9 runs · hash 92938d38"
+  ],
+  "iterations": []
+}</script>
+<script type="application/json" id="sampleFail">{
+  "tool": "PLAYSMITH",
+  "version": "1.0",
+  "createdAt": "2026-12-01T16:47:29.055Z",
+  "brief": "霓虹竞技场：弹幕很密、走位要稳、新手也要能活过一分钟。",
+  "specHash": "92938d38",
+  "score": 62,
+  "spec": {
+    "specVersion": "1.0",
+    "meta": {
+      "id": "neon-requiem",
+      "title": "NEON REQUIEM",
+      "cn": "霓虹安魂曲",
+      "genre": "arena",
+      "tagline": "在坍缩的霓虹城里，活过每一波回声。",
+      "author": "PLAYSMITH",
+      "seed": 42,
+      "duration": 150,
+      "winOnBoss": false,
+      "difficulty": "standard",
+      "palette": "neon",
+      "power": 1.3179259259259257
+    },
+    "player": {
+      "hp": 139,
+      "speed": 300,
+      "radius": 13,
+      "iframe": 0.67,
+      "armor": 0,
+      "dash": {
+        "cd": 1.6,
+        "time": 0.16,
+        "iframe": 0.24,
+        "speed": 980
+      },
+      "weapon": {
+        "name": "PULSE",
+        "damage": 8,
+        "rate": 8,
+        "speed": 980,
+        "spread": 2.2,
+        "count": 1,
+        "pierce": 0,
+        "life": 0.9
+      }
+    },
+    "enemies": {
+      "drone": {
+        "hp": 30,
+        "speed": 152,
+        "radius": 13,
+        "dmg": 9,
+        "xp": 1
+      },
+      "weaver": {
+        "hp": 46,
+        "speed": 92,
+        "radius": 15,
+        "dmg": 8,
+        "xp": 2,
+        "fire": {
+          "rate": 1.9,
+          "speed": 320,
+          "dmg": 6,
+          "count": 3,
+          "spread": 16
+        }
+      },
+      "charger": {
+        "hp": 78,
+        "speed": 96,
+        "radius": 17,
+        "dmg": 21,
+        "xp": 3,
+        "charge": {
+          "range": 380,
+          "windup": 0.55,
+          "speed": 760,
+          "time": 0.36
+        }
+      },
+      "splitter": {
+        "hp": 62,
+        "speed": 82,
+        "radius": 20,
+        "dmg": 11,
+        "xp": 3
+      },
+      "mite": {
+        "hp": 14,
+        "speed": 168,
+        "radius": 9,
+        "dmg": 4,
+        "xp": 1
+      },
+      "warden": {
+        "hp": 3400,
+        "speed": 56,
+        "radius": 46,
+        "dmg": 18,
+        "xp": 20,
+        "boss": true
+      }
+    },
+    "economy": {
+      "drop": 0.55,
+      "magnet": 110,
+      "heal": 0.06
+    },
+    "juice": {
+      "shake": 1,
+      "hitstop": 1,
+      "bloom": 0.9
+    },
+    "waves": [
+      {
+        "at": 0,
+        "count": 8,
+        "types": [
+          "drone"
+        ],
+        "hp": 0.9,
+        "speed": 0.9,
+        "gap": 0.84
+      },
+      {
+        "at": 17,
+        "count": 14,
+        "types": [
+          "drone",
+          "weaver"
+        ],
+        "hp": 1,
+        "speed": 1,
+        "gap": 0.46
+      },
+      {
+        "at": 34,
+        "count": 19,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.05,
+        "speed": 1.03,
+        "gap": 0.41
+      },
+      {
+        "at": 53,
+        "count": 22,
+        "types": [
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.14,
+        "speed": 1.05,
+        "gap": 0.36
+      },
+      {
+        "at": 72,
+        "count": 27,
+        "types": [
+          "drone",
+          "weaver",
+          "charger",
+          "splitter"
+        ],
+        "hp": 1.32,
+        "speed": 1.08,
+        "gap": 0.31
+      },
+      {
+        "at": 92,
+        "count": 24,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.5,
+        "speed": 1.12,
+        "gap": 0.29
+      },
+      {
+        "at": 110,
+        "count": 19,
+        "types": [
+          "splitter",
+          "charger",
+          "weaver"
+        ],
+        "hp": 1.6,
+        "speed": 1.14,
+        "gap": 0.34
+      },
+      {
+        "at": 128,
+        "count": 16,
+        "types": [
+          "drone",
+          "weaver",
+          "charger"
+        ],
+        "hp": 1.08,
+        "speed": 1.04,
+        "gap": 0.2
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "compile",
+      "label": "规格通过 schema 编译",
+      "pass": true,
+      "detail": "8 波 · 6 种敌人",
+      "weight": 10
+    },
+    {
+      "id": "execute",
+      "label": "全部试玩完整执行",
+      "pass": true,
+      "detail": "9 局 · 52,786 步",
+      "weight": 10
+    },
+    {
+      "id": "softlock",
+      "label": "无死锁 / 无超时",
+      "pass": true,
+      "detail": "所有对局在时限内结束",
+      "weight": 10
+    },
+    {
+      "id": "determinism",
+      "label": "同种子逐帧可复现",
+      "pass": false,
+      "detail": "hash 071f0cf6 / 9e2c1b44",
+      "weight": 8
+    },
+    {
+      "id": "band_vet",
+      "label": "老手落在目标难度带",
+      "pass": true,
+      "detail": "存活 150.0s · 波次 8",
+      "weight": 20
+    },
+    {
+      "id": "band_rookie",
+      "label": "新手可进入、但不轻松",
+      "pass": false,
+      "detail": "存活 31.2s",
+      "weight": 14
+    },
+    {
+      "id": "spread",
+      "label": "三种人格产生差异",
+      "pass": true,
+      "detail": "差值 71.5s（≥8s）",
+      "weight": 8
+    },
+    {
+      "id": "not_sponge",
+      "label": "击杀不拖沓",
+      "pass": true,
+      "detail": "平均 4.8 命中 / 击杀",
+      "weight": 8
+    },
+    {
+      "id": "progression",
+      "label": "成长曲线成立",
+      "pass": false,
+      "detail": "老手 3 级（\u003c5）· 总击杀 41",
+      "weight": 6
+    },
+    {
+      "id": "burst",
+      "label": "不存在不可反应的爆发",
+      "pass": false,
+      "detail": "最大 1s 掉血 71",
+      "weight": 6
+    }
+  ],
+  "evidence": {
+    "seeds": [
+      11,
+      42,
+      77
+    ],
+    "personas": [
+      "rookie",
+      "veteran",
+      "chaos"
+    ],
+    "totalRuns": 9,
+    "elapsedMs": 409,
+    "determinism": "hash 071f0cf6 / 071f0cf6"
+  },
+  "ledger": [
+    {
+      "k": "BASELINE",
+      "v": 100,
+      "state": "",
+      "note": "0 ISSUE",
+      "detail": ""
+    },
+    {
+      "k": "SHIPPED",
+      "v": 100,
+      "state": "ok",
+      "note": "VERIFIED"
+    }
+  ],
+  "agentLog": [
+    "00.17",
+    "studio ready · deterministic arena runtime",
+    "00.17",
+    "runtime arena@1.0 · 1280×720 · fixed step 1/60 · rng mulberry32",
+    "00.17",
+    "spec clamp ok · 8 waves · 6 enemy types",
+    "00.17",
+    "loaded neon-requiem · 100/100 · hash 92938d38",
+    "00.17",
+    "gate pending · 3 personas × 3 seeds · 复跑中",
+    "00.17",
+    "press AI 接管 / 人类试玩 to swap control",
+    "00.59",
+    "BOOT GATE · 100/100 · 9 runs · hash 92938d38"
+  ],
+  "iterations": []
+}</script>
+<script src="doctor.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { diag:null, name:"" };
+  var sample100 = JSON.parse($("sample100").textContent);
+  var sampleFail = JSON.parse($("sampleFail").textContent);
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function pad2(n){ return String(n).padStart(2,"0"); }
+  function fmt(n){ return n == null ? "—" : String(n); }
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function setStatus(msg, cls){
+    var s = $("status"); s.textContent = msg; s.className = "status" + (cls ? " " + cls : "");
+  }
+  function setDiagChip(d){
+    var c = $("diagChip");
+    if(!d){ c.textContent = "NO TRACE"; return; }
+    c.textContent = d.verdict + " · " + d.passed + "/" + d.total;
+  }
+
+  function render(d){
+    state.diag = d;
+    setDiagChip(d);
+    var verdictClass = d.verdict === "SHIP" ? "ship" : d.verdict === "REPAIR" ? "repair" : "stop";
+    var rows = d.rows.map(function(r){
+      return '<div class="gate ' + (r.pass ? "pass" : "fail") + '">' +
+        '<span class="idx">' + pad2(r.index) + '</span>' +
+        '<span class="name"><b>' + esc(r.id) + '</b><small>' + esc(r.label) + '</small></span>' +
+        '<span class="res">' + (r.pass ? "PASS" : "FAIL") + '</span>' +
+        '<span class="wt">w' + r.weight + '</span>' +
+        '<p class="detail">' + esc(r.detail || "—") + '</p>' +
+      '</div>';
+    }).join("");
+
+    var dx = "";
+    if(d.diagnoses.length){
+      dx = d.diagnoses.map(function(x){
+        var changes = x.changes.length ? '<ul class="changes">' + x.changes.map(function(c){
+          return '<li><code>' + esc(c.path) + '</code> ' + c.from + ' → ' + c.to + ' <b>(' + esc(c.delta) + ')</b> · ' + esc(c.reason) + '</li>';
+        }).join("") + '</ul>' : '<p class="next" style="border:0;padding:0;margin-top:6px"><b>没有数值补丁</b> · 这类失败先修 schema/代码/时序，调数值只会掩盖问题。</p>';
+        return '<article class="dx">' +
+          '<div class="dx-h"><span class="tag">' + esc(x.gate) + '</span><span class="conf">权重 ' + x.weight + ' · 置信度 ' + esc(x.confidence) + '</span></div>' +
+          '<h3>' + esc(x.title) + '</h3>' +
+          '<p class="why"><b>为什么：</b>' + esc(x.why) + '</p>' +
+          '<p class="next"><b>下一步：</b>' + esc(x.next) + '</p>' +
+          changes +
+        '</article>';
+      }).join("");
+    }else{
+      dx = '<div class="all-clear"><b>10/10 全绿。</b>这份 trace 没有失败闸门。下一步不是继续调数值，而是换一条 brief、换一个品类假设，或做外部盲测。没有失败时，任何“再改一点”都是在没有证据的情况下动刀。</div>';
+    }
+
+    var patchText = d.patchedSpec ? JSON.stringify(d.patchedSpec, null, 2) : "没有可生成的 spec 补丁：这份 trace 没有 spec，或失败不是数值问题。";
+    var patchClass = d.patchedSpec && d.changes.length ? "patch" : "patch empty";
+
+    $("result").innerHTML =
+      '<div class="summary">' +
+        '<div><div class="score">' + d.score + '<small>/100</small></div><span class="verdict ' + verdictClass + '">' + esc(d.verdict) + '</span></div>' +
+        '<div class="meta">' +
+          '<span>SPEC <b>' + esc(d.specTitle || "—") + '</b></span>' +
+          '<span>HASH <b class="hash">' + esc(d.specHash || "—") + '</b></span>' +
+          '<span>RUNS <b>' + fmt(d.evidence.totalRuns) + '</b> · SEEDS <b>' + (d.evidence.seeds.length ? d.evidence.seeds.join("/") : "—") + '</b></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="statline">' +
+        '<div class="stat"><small>GATES</small><b>' + d.passed + "/" + d.total + '</b></div>' +
+        '<div class="stat"><small>FAILED</small><b>' + d.diagnoses.length + '</b></div>' +
+        '<div class="stat"><small>PATCH FIELDS</small><b>' + d.changes.length + '</b></div>' +
+        '<div class="stat"><small>VERDICT</small><b>' + esc(d.verdict) + '</b></div>' +
+      '</div>' +
+      '<div class="section-h"><h2>10 GATES / 逐项</h2><span>weights from trace</span></div>' +
+      '<div class="gates">' + rows + '</div>' +
+      '<div class="section-h"><h2>DIAGNOSIS / 失败诊断</h2><span>' + d.diagnoses.length + ' 项失败</span></div>' +
+      '<div class="dx-wrap">' + dx + '</div>' +
+      '<div class="section-h"><h2>NEXT SPEC / 候选补丁</h2><span>不会自动应用</span></div>' +
+      '<pre class="' + patchClass + '" id="patchPre">' + esc(patchText) + '</pre>' +
+      '<div class="card-b" style="border-top:2px solid var(--ink);display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn" id="copySpecBtn" type="button">复制修正后的 spec</button>' +
+        '<button class="btn" id="exportMdBtn" type="button">导出诊断 .md</button>' +
+        '<button class="btn ghost" id="copyChangesBtn" type="button">复制改动清单</button>' +
+      '</div>';
+
+    $("copySpecBtn").addEventListener("click", function(){
+      if(!d.patchedSpec){ toast("没有 spec 补丁可复制"); return; }
+      copyText(JSON.stringify(d.patchedSpec, null, 2), "已复制修正后的 spec（候选，不是保证过闸）");
+    });
+    $("copyChangesBtn").addEventListener("click", function(){
+      if(!d.changes.length){ toast("没有数值改动"); return; }
+      var text = d.changes.map(function(c){ return c.path + " " + c.from + " -> " + c.to + " (" + c.delta + ") · " + c.reason; }).join("\n");
+      copyText(text, "已复制 " + d.changes.length + " 条改动");
+    });
+    $("exportMdBtn").addEventListener("click", function(){ exportMarkdown(d); });
+  }
+
+  function copyText(text, msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(msg); }).catch(function(){ fallbackCopy(text, msg); });
+    }else{
+      fallbackCopy(text, msg);
+    }
+  }
+  function fallbackCopy(text, msg){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(msg); }catch(e){ toast("复制失败：浏览器不允许"); }
+    document.body.removeChild(ta);
+  }
+  function exportMarkdown(d){
+    var blob = new Blob([d.markdown], { type:"text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "gate-doctor-" + (d.specHash || "trace") + ".md";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    toast("已生成诊断 .md");
+  }
+
+  function loadText(text, name){
+    if(!text || !String(text).trim()){ setStatus("内容为空。", "bad"); return; }
+    setStatus("解析中…", "busy");
+    var trace;
+    try{ trace = JSON.parse(text); }
+    catch(e){ setStatus("JSON 解析失败：" + e.message, "bad"); return; }
+    var d;
+    try{ d = window.GateDoctor.diagnose(trace); }
+    catch(e){ setStatus("诊断失败：" + e.message, "bad"); return; }
+    state.name = name || "trace.json";
+    $("fileName").textContent = state.name;
+    render(d);
+    setStatus("已诊断：" + d.passed + "/" + d.total + " 通过 · " + d.diagnoses.length + " 项失败 · " + d.changes.length + " 个候选改动。", d.diagnoses.length ? "bad" : "ok");
+    $("result").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  function readFile(file){
+    if(!file) return;
+    if(file.size > 8 * 1024 * 1024){ setStatus("文件超过 8 MB；trace 通常只有几 KB。", "bad"); return; }
+    file.text().then(function(text){ loadText(text, file.name); }).catch(function(e){ setStatus("读文件失败：" + e.message, "bad"); });
+  }
+
+  $("fileInput").addEventListener("change", function(e){ readFile(e.target.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){ $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.add("drag"); }); });
+  ["dragleave","drop"].forEach(function(ev){ $("drop").addEventListener(ev, function(e){ e.preventDefault(); $("drop").classList.remove("drag"); }); });
+  $("drop").addEventListener("drop", function(e){ if(e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+  $("drop").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("fileInput").click(); } });
+
+  $("diagnoseBtn").addEventListener("click", function(){ loadText($("traceText").value, "pasted-trace.json"); });
+  $("sample100Btn").addEventListener("click", function(){
+    $("traceText").value = JSON.stringify(sample100, null, 2);
+    loadText($("traceText").value, "trace-100.json");
+  });
+  $("sampleFailBtn").addEventListener("click", function(){
+    $("traceText").value = JSON.stringify(sampleFail, null, 2);
+    loadText($("traceText").value, "trace-fail.json");
+  });
+  $("clearBtn").addEventListener("click", function(){
+    $("traceText").value = ""; $("fileInput").value = ""; $("fileName").textContent = "未选择文件";
+    state.diag = null; setDiagChip(null);
+    $("result").innerHTML = '<div class="result-empty"><b>还没有 trace。</b><p>先载入右侧样例，或把工作台导出的 JSON 拖进来。</p></div>';
+    setStatus("已清空。等待输入。", "");
+  });
+
+  // Deep link from the workbench: #fail loads the real 62/100 trace, #100 loads the green sample.
+  if(location.hash === "#fail"){
+    $("sampleFailBtn").click();
+  }else if(location.hash === "#100"){
+    $("sample100Btn").click();
+  }
+
+  setStatus("等待输入。不会上传任何内容。", "");
+})();
+</script>
+</body>
+</html>

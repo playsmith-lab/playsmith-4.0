@@ -1,0 +1,23 @@
+{
+  "before": {
+    "checks": 10,
+    "button": true,
+    "hint": "10/10 绿 · 仍需真人试玩"
+  },
+  "modal": {
+    "open": true,
+    "summary": "100\n/100 · 10/10 通过 · SHIP 候选",
+    "realButton": true
+  },
+  "real": {
+    "frameVisible": true,
+    "currentHidden": true,
+    "iframeSrc": "./examples/gate-doctor/index.html#fail"
+  },
+  "pageFail": {
+    "text": "G\nGATE DOCTOR PLAYSMITH / 闸门急诊 v1.0\n← 回工作台\n评分对照\n仓库 README\n\nTRACE IN → NEXT EXPERIMENT OUT\n\n别猜了。\n让闸门告诉你下一步。\n\n把 PLAYSMITH 导出的 trace.json 丢进来。它不跑游戏、不假装修复，只做三件事：读出哪一项闸门失败、解释为什么、给一个单变量数值实验。\n\nINPUT / 一份 trace\ntool: PLAYSMITH · 10 checks\n输出：失败原因 + 候选 spec 改动 + 可复跑诊断.md。所有建议都必须在工作台重新铸造后复跑 10 项闸门，才算数。\n01 / LOAD TRACE\nLOCAL ONLY · 不上传\n拖入 trace.json，或点击选择\n从工作台点「TRACE .json」导出；文件只在本页解析\ntrace-fail.json\nOR PASTE JSON\n诊断这份 trace →\n载入 100 分样例\n载入失败样例\n清空\n\n等待输入。不会上传任何内容。\n\n公平边界：本页只解释 trace 里的 checks / spec / evidence。它不知道你的美术、叙事、手感，也不替评委打分。建议是实验方向，不是“保证过闸”的配方。\n\n02 / DIAGNOSIS\nSTOP & FIX · 6/10\n62/100\nSTOP & FIX\nSPEC NEON REQUIEM\nHASH 92938d38\nRUNS 9 · SEEDS 11/42/77\nGATES\n6/10\nFAILED\n4\nPATCH FIELDS\n14\nVERDICT\nSTOP & FIX\n10 GATES / 逐项\nweights from trace\n01\ncompile\n规格通过 schema 编译\nPASS\nw10\n\n8 波 · 6 种敌人\n\n02\nexecute\n全部试玩完整执行\nPASS\nw10\n\n9 局 · 52,786 步\n\n03\nsoftlock\n无死锁 / 无超时\nPASS\nw10\n\n所有对局在时限内结束\n\n04\ndeterminism\n同种子逐帧可复现\nFAIL\nw8\n\nhash 071f0cf6 / 9e2c1b44\n\n05\nband_vet\n老手落在目标难度带\nPASS\nw20\n\n存活 150.0s · 波次 8\n\n06\nband_rookie\n新手可进入、但不轻松\nFAIL\nw14\n\n存活 31.2s\n\n07\nspread\n三种人格产生差异\nPASS\nw8\n\n差值 71.5s（≥8s）\n\n08\nnot_sponge\n击杀不拖沓\nPASS\nw8\n\n平均 4.8 命中 / 击杀\n\n09\nprogression\n成长曲线成立\nFAIL\nw6\n\n老手 3 级（<5）· 总击杀 41\n\n10\nburst\n不存在不可反应的爆发\nFAIL",
+    "has62": true,
+    "hasStop": true,
+    "has4": true
+  }
+}

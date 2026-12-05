@@ -1,0 +1,155 @@
+{
+  "version": "1.5",
+  "page": "echo-defense",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=375 viewport=390"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=491"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=753 viewport=768"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=509"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=1440 viewport=1440"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=509"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "skipped: desktop pointer, not a touch target"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  ],
+  "layout390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "canvas": [
+      358,
+      201
+    ],
+    "status": [
+      359,
+      101
+    ],
+    "towerList": [
+      358,
+      177
+    ],
+    "overflowX": false,
+    "towerCards": 3
+  }
+}

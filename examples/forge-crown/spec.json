@@ -1,0 +1,204 @@
+{
+  "specVersion": "1.0",
+  "meta": {
+    "id": "forge-crown",
+    "title": "FORGE CROWN",
+    "cn": "锻炉王冠",
+    "genre": "arena",
+    "tagline": "在锻炉熄灭前，守住最后一炉火。",
+    "author": "PLAYSMITH",
+    "seed": 9917,
+    "duration": 150,
+    "winOnBoss": false,
+    "difficulty": "standard",
+    "palette": "mono",
+    "power": 0.55
+  },
+  "player": {
+    "hp": 92,
+    "speed": 282,
+    "radius": 13,
+    "iframe": 0.51,
+    "armor": 0,
+    "dash": {
+      "cd": 1.6,
+      "time": 0.16,
+      "iframe": 0.24,
+      "speed": 980
+    },
+    "weapon": {
+      "name": "PULSE",
+      "damage": 12,
+      "rate": 6.2,
+      "speed": 980,
+      "spread": 2.2,
+      "count": 1,
+      "pierce": 0,
+      "life": 0.9
+    }
+  },
+  "enemies": {
+    "drone": {
+      "hp": 30,
+      "speed": 152,
+      "radius": 13,
+      "dmg": 12,
+      "xp": 1
+    },
+    "weaver": {
+      "hp": 46,
+      "speed": 92,
+      "radius": 15,
+      "dmg": 10,
+      "xp": 2,
+      "fire": {
+        "rate": 1.9,
+        "speed": 320,
+        "dmg": 8,
+        "count": 3,
+        "spread": 16
+      }
+    },
+    "charger": {
+      "hp": 78,
+      "speed": 96,
+      "radius": 17,
+      "dmg": 28,
+      "xp": 3,
+      "charge": {
+        "range": 380,
+        "windup": 0.55,
+        "speed": 760,
+        "time": 0.36
+      }
+    },
+    "splitter": {
+      "hp": 62,
+      "speed": 82,
+      "radius": 20,
+      "dmg": 14,
+      "xp": 3
+    },
+    "mite": {
+      "hp": 14,
+      "speed": 168,
+      "radius": 9,
+      "dmg": 6,
+      "xp": 1
+    },
+    "warden": {
+      "hp": 3400,
+      "speed": 56,
+      "radius": 46,
+      "dmg": 24,
+      "xp": 20,
+      "boss": true
+    }
+  },
+  "economy": {
+    "drop": 0.55,
+    "magnet": 110,
+    "heal": 0.06
+  },
+  "juice": {
+    "shake": 1,
+    "hitstop": 1,
+    "bloom": 0.9
+  },
+  "waves": [
+    {
+      "at": 0,
+      "count": 8,
+      "types": [
+        "drone"
+      ],
+      "hp": 1.01,
+      "speed": 0.9,
+      "gap": 0.7
+    },
+    {
+      "at": 17,
+      "count": 14,
+      "types": [
+        "drone",
+        "weaver"
+      ],
+      "hp": 1.12,
+      "speed": 1,
+      "gap": 0.38
+    },
+    {
+      "at": 34,
+      "count": 20,
+      "types": [
+        "drone",
+        "weaver",
+        "charger"
+      ],
+      "hp": 1.18,
+      "speed": 1.03,
+      "gap": 0.34
+    },
+    {
+      "at": 53,
+      "count": 22,
+      "types": [
+        "weaver",
+        "charger",
+        "splitter"
+      ],
+      "hp": 1.28,
+      "speed": 1.05,
+      "gap": 0.3
+    },
+    {
+      "at": 72,
+      "count": 27,
+      "types": [
+        "drone",
+        "weaver",
+        "charger",
+        "splitter"
+      ],
+      "hp": 1.48,
+      "speed": 1.08,
+      "gap": 0.26
+    },
+    {
+      "at": 92,
+      "count": 25,
+      "types": [
+        "drone",
+        "weaver",
+        "charger"
+      ],
+      "hp": 1.68,
+      "speed": 1.12,
+      "gap": 0.24
+    },
+    {
+      "at": 110,
+      "count": 20,
+      "types": [
+        "splitter",
+        "charger",
+        "weaver"
+      ],
+      "hp": 1.79,
+      "speed": 1.14,
+      "gap": 0.28
+    },
+    {
+      "at": 128,
+      "count": 14,
+      "types": [
+        "drone",
+        "weaver",
+        "charger"
+      ],
+      "hp": 1.21,
+      "speed": 1.04,
+      "gap": 0.2
+    }
+  ]
+}

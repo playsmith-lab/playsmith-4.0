@@ -1,0 +1,13 @@
+PLAYSMITH v3.4 repo · static server smoke test
+Date: 2026-12-02 (Asia/Shanghai)
+Command: node tools/serve.mjs --port 8127
+
+200  1201714 B  /
+200     3477 B  /examples/ash-vector/spec.json
+200     6990 B  /examples/five-functions/
+200     9001 B  /skills/gaze/SKILL.md
+
+Notes:
+- `/` serves index.html.
+- Directory URLs now resolve to their index.html (fixed after the first smoke test returned 404 for /examples/five-functions/).
+- No dependencies; Node http/fs only.

@@ -1,0 +1,38 @@
+{
+  "page": "echo-defense/index.html",
+  "pointerBuild": {
+    "towers": 1,
+    "energy": 205,
+    "selected": "pulse"
+  },
+  "demo": {
+    "status": "running",
+    "reason": "",
+    "t": 0.2833333333333333,
+    "lives": 20,
+    "energy": 55,
+    "wave": 1,
+    "waves": 8,
+    "kills": 0,
+    "leaks": 0,
+    "enemies": 1,
+    "towers": 4,
+    "next": 18,
+    "selected": "pulse",
+    "paused": false
+  },
+  "selftest": {
+    "ok": true,
+    "h1": "f7e84bb7",
+    "h2": "64ee130f",
+    "h3": "64ee130f",
+    "finite": true,
+    "kills": 20,
+    "leaks": 0,
+    "towers": 4,
+    "status": "running",
+    "t": 39.99999999999901,
+    "ms": 5
+  },
+  "checkedAt": "2026-12-01T19:18:15.150Z"
+}

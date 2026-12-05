@@ -1,0 +1,10 @@
+PLAYSMITH v3.8 export regression
+2026-12-02 02:06 CST
+browser: ego-browser 2.2.1
+page: repo/index.html (1,520,447 B)
+
+EXPORT single-file html · 59 KB · 0 dependencies
+SELF-TEST 载入导出的单文件（离屏 iframe）· 读像素 · 收 console error
+SELF-TEST PASS · canvas 800×450 · 53% 亮像素 · 帧间差异 6% · 0 error · 单文件自启动并在动
+
+score 100 · checks 10/10

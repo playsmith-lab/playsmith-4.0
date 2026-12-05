@@ -1,0 +1,43 @@
+{
+  "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.3/skills/delivery-discipline-1.4/demo/clean.html",
+  "viewport": "390x844",
+  "verdict": "PASS",
+  "failed": [],
+  "checks": [
+    {
+      "id": "no-horizontal-scroll",
+      "ok": true,
+      "detail": "scrollWidth=390 viewport=390"
+    },
+    {
+      "id": "first-screen-content",
+      "ok": true,
+      "detail": "text=88"
+    },
+    {
+      "id": "no-text-overflow",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "images-loaded",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "tap-targets-32",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "no-offscreen-fixed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "id": "no-console-errors",
+      "ok": true,
+      "detail": "0"
+    }
+  ]
+}

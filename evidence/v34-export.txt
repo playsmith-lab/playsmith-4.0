@@ -1,0 +1,36 @@
+PLAYSMITH v3.4 workbench · browser probe
+Date: 2026-12-02 (Asia/Shanghai)
+Browser: ego-browser (Chromium), local file:// load
+
+1) Copy consistency after the 27→9–45 fix
+   body contains "9–45 局"      true
+   body contains "56KB"          false
+   body contains "36 局"         false
+   toast after forge:            "铸造完成 · 100/100 · 36 局" (36 = 9 runs × 4 passes, total across repairs)
+   page stat row:                "3 个人，9 局" / "9 局 · 24,715 步"
+
+2) Forge
+   10/10 gates                  PASS
+   refused                      false
+   source chip                  INTENT 4/4
+
+3) Export (intercepted blob, no browser download prompt)
+   filename                     playsmith-glass-orbit.html
+   bytes                        60,879
+   contains PLAYSMITH_PLAYER    true
+   self-test line               SELF-TEST PASS · canvas 800×450 · 53% 亮像素 · 帧间差异 2% · 0 error · 单文件自启动并在动
+   toast                        BUILD READY · 可试玩 · 可导出 · 证据已更新
+                                EXPORT single-file html · 59 KB · 0 dependencies
+
+4) Trace JSON (earlier probe, evidence/trace-sample.json)
+   tool/version                 PLAYSMITH 1.0
+   score                        100
+   checks                       10 / 10 pass
+   specHash                     92938d38
+   seeds                        [11, 42, 77]
+   personas                     [rookie, veteran, chaos]
+   totalRuns                    9 (this run; 0 repairs)
+   ledger                       2
+   agentLog                     14 lines
+
+Screenshot: evidence/v34-export-pass.png

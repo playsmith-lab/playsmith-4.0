@@ -1,0 +1,859 @@
+{
+  "generated_at": "2026-12-01T16:26:52.705Z",
+  "fixtures_version": "1.0.0",
+  "router": "gaze-triage-1.2",
+  "metrics": {
+    "total": 40,
+    "cards": 12,
+    "top1_accuracy": 97.5,
+    "top2_recall": 100,
+    "unknown_accuracy": 100,
+    "false_route_rate": 0,
+    "misroute_rate": 0,
+    "avg_confidence_correct": 0.6,
+    "visual_only_cases": 4
+  },
+  "misses": [
+    {
+      "case": "conflict-fps-shadow",
+      "expected": "perf-batch-and-atlas",
+      "routed": "three-shadow-bias",
+      "confidence": 0.68,
+      "runner_up": {
+        "id": "perf-batch-and-atlas",
+        "confidence": 0.35
+      },
+      "tier": "conflict"
+    }
+  ],
+  "results": [
+    {
+      "case": "syn-phaser-scene-boot-order-clear",
+      "tier": "synthetic-clear",
+      "routed": "phaser-scene-boot-order",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-arcade-physics",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.01 · meanLuma=3",
+        "listen": "TypeError: Cannot read properties of undefined (reading 'add') at Scene.create (game.js:47)",
+        "probe": "{\"entities\":0,\"fps\":60}"
+      },
+      "verify": "node scripts/probe.mjs --expect entities>0 --runs 3",
+      "first_move": "先查 scene 的 preload/create 顺序和 physics 插件注册，不要先改业务代码。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "phaser-scene-boot-order",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-phaser-scene-boot-order-thin-log",
+      "tier": "synthetic-thin",
+      "routed": "phaser-scene-boot-order",
+      "confidence": 0.45,
+      "runner_up": {
+        "id": "phaser-arcade-physics",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "TypeError: Cannot read properties of undefined (reading 'add') at Scene.create (game.js:47)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect entities>0 --runs 3",
+      "first_move": "先查 scene 的 preload/create 顺序和 physics 插件注册，不要先改业务代码。",
+      "visual_only": false,
+      "note": "log",
+      "expected": "phaser-scene-boot-order",
+      "source": "generated; only log channel"
+    },
+    {
+      "case": "syn-phaser-arcade-physics-clear",
+      "tier": "synthetic-clear",
+      "routed": "phaser-arcade-physics",
+      "confidence": 0.88,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "TypeError: this.physics.add.collider is not a function",
+        "probe": "{\"collisions\":0,\"wallPass\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect collisions>0 --seconds 10",
+      "first_move": "确认 Arcade Physics 已启用，碰撞体尺寸与 setCollideWorldBounds 配置正确。",
+      "visual_only": false,
+      "note": "log probe",
+      "expected": "phaser-arcade-physics",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-phaser-arcade-physics-thin-probe",
+      "tier": "synthetic-thin",
+      "routed": "phaser-arcade-physics",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "(no log)",
+        "probe": "{\"collisions\":0,\"wallPass\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect collisions>0 --seconds 10",
+      "first_move": "确认 Arcade Physics 已启用，碰撞体尺寸与 setCollideWorldBounds 配置正确。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "phaser-arcade-physics",
+      "source": "generated; only probe channel"
+    },
+    {
+      "case": "syn-phaser-input-pointer-clear",
+      "tier": "synthetic-clear",
+      "routed": "phaser-input-pointer",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "{\"clickOffset\":24}",
+        "listen": "pointerdown handler failed: event target is null",
+        "probe": "{\"clickHits\":0,\"clickOffset\":24}"
+      },
+      "verify": "node scripts/probe.mjs --expect clickHits>0 --taps 100",
+      "first_move": "先对 canvas 的 CSS 尺寸与内部 resolution，再查 setInteractive()。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "phaser-input-pointer",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-phaser-input-pointer-thin-probe",
+      "tier": "synthetic-thin",
+      "routed": "phaser-input-pointer",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "(no log)",
+        "probe": "{\"clickHits\":0,\"clickOffset\":24}"
+      },
+      "verify": "node scripts/probe.mjs --expect clickHits>0 --taps 100",
+      "first_move": "先对 canvas 的 CSS 尺寸与内部 resolution，再查 setInteractive()。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "phaser-input-pointer",
+      "source": "generated; only probe channel"
+    },
+    {
+      "case": "syn-phaser-ui-safe-area-clear",
+      "tier": "synthetic-clear",
+      "routed": "phaser-ui-safe-area",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.62 · uiOverflow",
+        "listen": "UI overflow: button outside canvas safe area",
+        "probe": "{\"hScroll\":true,\"uiOutside\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect uiOutside=0 --widths 390,768,1440",
+      "first_move": "先量 getBoundingClientRect()，再改布局；不要靠目测。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "phaser-ui-safe-area",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-phaser-ui-safe-area-thin-shot",
+      "tier": "synthetic-thin",
+      "routed": "phaser-ui-safe-area",
+      "confidence": 0.15,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "only screenshot; visual-only evidence",
+        "listen": "(no log)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect uiOutside=0 --widths 390,768,1440",
+      "first_move": "先量 getBoundingClientRect()，再改布局；不要靠目测。",
+      "visual_only": true,
+      "note": "shot",
+      "expected": "phaser-ui-safe-area",
+      "source": "generated; only shot channel"
+    },
+    {
+      "case": "syn-three-color-space-and-env-clear",
+      "tier": "synthetic-clear",
+      "routed": "three-color-space-and-env",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "meanLuma=42 · metalLuma=4",
+        "listen": "THREE.WebGLRenderer: outputColorSpace is not sRGB; envMap is null",
+        "probe": "{\"envMap\":false}"
+      },
+      "verify": "node scripts/probe.mjs --expect envMap=true metalLuma>12",
+      "first_move": "检查 renderer.outputColorSpace、贴图 colorSpace、Scene.environment。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-color-space-and-env",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-three-color-space-and-env-thin-shot",
+      "tier": "synthetic-thin",
+      "routed": "three-color-space-and-env",
+      "confidence": 0.15,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "only screenshot; visual-only evidence",
+        "listen": "(no log)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect envMap=true metalLuma>12",
+      "first_move": "检查 renderer.outputColorSpace、贴图 colorSpace、Scene.environment。",
+      "visual_only": true,
+      "note": "shot",
+      "expected": "three-color-space-and-env",
+      "source": "generated; only shot channel"
+    },
+    {
+      "case": "syn-three-gltf-load-order-clear",
+      "tier": "synthetic-clear",
+      "routed": "three-gltf-load-order",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "asset-path",
+        "confidence": 0.15
+      },
+      "evidence": {
+        "look": "missingPatches",
+        "listen": "GLTFLoader: parse error Unexpected token < in JSON at position 0",
+        "probe": "{\"meshCount\":3,\"expectedMeshes\":8}"
+      },
+      "verify": "node scripts/probe.mjs --expect meshCount=expectedMeshes --runs 3",
+      "first_move": "先看 Network 与 GLTFLoader.onError，不要先改材质。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-gltf-load-order",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-three-gltf-load-order-thin-probe",
+      "tier": "synthetic-thin",
+      "routed": "three-gltf-load-order",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "(no log)",
+        "probe": "{\"meshCount\":3,\"expectedMeshes\":8}"
+      },
+      "verify": "node scripts/probe.mjs --expect meshCount=expectedMeshes --runs 3",
+      "first_move": "先看 Network 与 GLTFLoader.onError，不要先改材质。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "three-gltf-load-order",
+      "source": "generated; only probe channel"
+    },
+    {
+      "case": "syn-three-camera-frustum-clear",
+      "tier": "synthetic-clear",
+      "routed": "three-camera-frustum",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "targetVisible=false",
+        "listen": "camera frustum culled 12 objects; near/far may be wrong",
+        "probe": "{\"culled\":12}"
+      },
+      "verify": "node scripts/probe.mjs --expect culled=0 targetVisible=true",
+      "first_move": "打印目标包围盒和相机 near/far，再调构图。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-camera-frustum",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-three-camera-frustum-thin-shot",
+      "tier": "synthetic-thin",
+      "routed": "three-camera-frustum",
+      "confidence": 0.15,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "only screenshot; visual-only evidence",
+        "listen": "(no log)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect culled=0 targetVisible=true",
+      "first_move": "打印目标包围盒和相机 near/far，再调构图。",
+      "visual_only": true,
+      "note": "shot",
+      "expected": "three-camera-frustum",
+      "source": "generated; only shot channel"
+    },
+    {
+      "case": "syn-three-shadow-bias-clear",
+      "tier": "synthetic-clear",
+      "routed": "three-shadow-bias",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "shadowArtifacts",
+        "listen": "shadow acne detected: shadow.bias = 0",
+        "probe": "{\"shadowBias\":0}"
+      },
+      "verify": "node scripts/probe.mjs --expect shadowArtifacts=false",
+      "first_move": "先调 bias / normalBias，再考虑分辨率；不要用关闭阴影掩盖。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-shadow-bias",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-three-shadow-bias-thin-shot",
+      "tier": "synthetic-thin",
+      "routed": "three-shadow-bias",
+      "confidence": 0.15,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "only screenshot; visual-only evidence",
+        "listen": "(no log)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect shadowArtifacts=false",
+      "first_move": "先调 bias / normalBias，再考虑分辨率；不要用关闭阴影掩盖。",
+      "visual_only": true,
+      "note": "shot",
+      "expected": "three-shadow-bias",
+      "source": "generated; only shot channel"
+    },
+    {
+      "case": "syn-perf-batch-and-atlas-clear",
+      "tier": "synthetic-clear",
+      "routed": "perf-batch-and-atlas",
+      "confidence": 0.88,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "draw calls 412 > 300; GC spike 22ms",
+        "probe": "{\"fps\":38,\"drawCalls\":412,\"gcMs\":22}"
+      },
+      "verify": "node scripts/probe.mjs --expect fps>=55 drawCalls<200 gcMs<8 --seconds 60",
+      "first_move": "先看 draw call 与每帧分配，再谈优化算法。",
+      "visual_only": false,
+      "note": "log probe",
+      "expected": "perf-batch-and-atlas",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-perf-batch-and-atlas-thin-probe",
+      "tier": "synthetic-thin",
+      "routed": "perf-batch-and-atlas",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "(no log)",
+        "probe": "{\"fps\":38,\"drawCalls\":412,\"gcMs\":22}"
+      },
+      "verify": "node scripts/probe.mjs --expect fps>=55 drawCalls<200 gcMs<8 --seconds 60",
+      "first_move": "先看 draw call 与每帧分配，再谈优化算法。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "perf-batch-and-atlas",
+      "source": "generated; only probe channel"
+    },
+    {
+      "case": "syn-asset-path-clear",
+      "tier": "synthetic-clear",
+      "routed": "asset-path",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "three-gltf-load-order",
+        "confidence": 0.15
+      },
+      "evidence": {
+        "look": "missingPatches",
+        "listen": "GET /assets/Player.png 404 (Not Found)",
+        "probe": "{\"missingAssets\":1}"
+      },
+      "verify": "node scripts/probe.mjs --expect missingAssets=0 --runs 3",
+      "first_move": "看 Network 的完整 URL，不要只看代码里的相对路径。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "asset-path",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-asset-path-thin-log",
+      "tier": "synthetic-thin",
+      "routed": "asset-path",
+      "confidence": 0.45,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "GET /assets/Player.png 404 (Not Found)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect missingAssets=0 --runs 3",
+      "first_move": "看 Network 的完整 URL，不要只看代码里的相对路径。",
+      "visual_only": false,
+      "note": "log",
+      "expected": "asset-path",
+      "source": "generated; only log channel"
+    },
+    {
+      "case": "syn-canvas-resize-clear",
+      "tier": "synthetic-clear",
+      "routed": "canvas-resize",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "stretched",
+        "listen": "resize: canvas stretched after window resize; devicePixelRatio mismatch",
+        "probe": "{\"dprMismatch\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect dprMismatch=false --widths 390,1024,1440",
+      "first_move": "同时更新 canvas 的 width/height 与 CSS 尺寸，再更新相机投影。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "canvas-resize",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-canvas-resize-thin-probe",
+      "tier": "synthetic-thin",
+      "routed": "canvas-resize",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "(no log)",
+        "probe": "{\"dprMismatch\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect dprMismatch=false --widths 390,1024,1440",
+      "first_move": "同时更新 canvas 的 width/height 与 CSS 尺寸，再更新相机投影。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "canvas-resize",
+      "source": "generated; only probe channel"
+    },
+    {
+      "case": "syn-audio-autoplay-clear",
+      "tier": "synthetic-clear",
+      "routed": "audio-autoplay",
+      "confidence": 0.88,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "AudioContext was not allowed to start (autoplay policy)",
+        "probe": "{\"audioState\":\"suspended\"}"
+      },
+      "verify": "node scripts/probe.mjs --expect audioState=running --after-gesture",
+      "first_move": "把 AudioContext.resume() 放进真实用户手势，不要放页面加载时。",
+      "visual_only": false,
+      "note": "log probe",
+      "expected": "audio-autoplay",
+      "source": "generated from card signals; all three channels"
+    },
+    {
+      "case": "syn-audio-autoplay-thin-log",
+      "tier": "synthetic-thin",
+      "routed": "audio-autoplay",
+      "confidence": 0.45,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "(no screenshot stats)",
+        "listen": "AudioContext was not allowed to start (autoplay policy)",
+        "probe": "(no probe)"
+      },
+      "verify": "node scripts/probe.mjs --expect audioState=running --after-gesture",
+      "first_move": "把 AudioContext.resume() 放进真实用户手势，不要放页面加载时。",
+      "visual_only": false,
+      "note": "log",
+      "expected": "audio-autoplay",
+      "source": "generated; only log channel"
+    },
+    {
+      "case": "real-black-screen-undefined-add",
+      "tier": "realistic",
+      "routed": "phaser-scene-boot-order",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "asset-path",
+        "confidence": 0.45
+      },
+      "evidence": {
+        "look": "nonEmpty=0.008 · meanLuma=0",
+        "listen": "GET /assets/bg.png 404 (Not Found) | TypeError: Cannot read properties of undefined (reading 'add') at BootScene.create (boot.js:52)",
+        "probe": "{\"entities\":0,\"fps\":60,\"missingAssets\":0}"
+      },
+      "verify": "node scripts/probe.mjs --expect entities>0 --runs 3",
+      "first_move": "先查 scene 的 preload/create 顺序和 physics 插件注册，不要先改业务代码。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "phaser-scene-boot-order",
+      "source": "PLAYSMITH 实测：黑屏 + undefined.add"
+    },
+    {
+      "case": "real-walk-through-wall",
+      "tier": "realistic",
+      "routed": "phaser-arcade-physics",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.55",
+        "listen": "collider registered but overlap never fires | player x=812 wall x=800",
+        "probe": "{\"collisions\":0,\"wallPass\":true,\"fps\":60}"
+      },
+      "verify": "node scripts/probe.mjs --expect collisions>0 --seconds 10",
+      "first_move": "确认 Arcade Physics 已启用，碰撞体尺寸与 setCollideWorldBounds 配置正确。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "phaser-arcade-physics",
+      "source": "PLAYSMITH 实测：角色穿墙"
+    },
+    {
+      "case": "real-passport-click-through",
+      "tier": "realistic",
+      "routed": "phaser-input-pointer",
+      "confidence": 0.58,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.72",
+        "listen": "pointerdown at (840,512) mapped to world (771,470)",
+        "probe": "{\"clickHits\":0,\"clickOffset\":31}"
+      },
+      "verify": "node scripts/probe.mjs --expect clickHits>0 --taps 100",
+      "first_move": "先对 canvas 的 CSS 尺寸与内部 resolution，再查 setInteractive()。",
+      "visual_only": false,
+      "note": "probe shot",
+      "expected": "phaser-input-pointer",
+      "source": "对手手记：规则书点穿护照"
+    },
+    {
+      "case": "real-hud-clipped-390",
+      "tier": "realistic",
+      "routed": "phaser-ui-safe-area",
+      "confidence": 0.58,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.66 · uiOverflow",
+        "listen": "viewport 390x844; HUD width 512",
+        "probe": "{\"hScroll\":true,\"uiOutside\":true}"
+      },
+      "verify": "node scripts/probe.mjs --expect uiOutside=0 --widths 390,768,1440",
+      "first_move": "先量 getBoundingClientRect()，再改布局；不要靠目测。",
+      "visual_only": false,
+      "note": "probe shot",
+      "expected": "phaser-ui-safe-area",
+      "source": "移动端 390 宽回归"
+    },
+    {
+      "case": "real-metal-helmet-black",
+      "tier": "realistic",
+      "routed": "three-color-space-and-env",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.58 · meanLuma=48 · metalLuma=3",
+        "listen": "THREE.WebGLRenderer: texture colorSpace is NoColorSpace",
+        "probe": "{\"envMap\":false,\"fps\":60}"
+      },
+      "verify": "node scripts/probe.mjs --expect envMap=true metalLuma>12",
+      "first_move": "检查 renderer.outputColorSpace、贴图 colorSpace、Scene.environment。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-color-space-and-env",
+      "source": "对手手记：PBR 金属全黑"
+    },
+    {
+      "case": "real-glb-missing-arm",
+      "tier": "realistic",
+      "routed": "three-gltf-load-order",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "asset-path",
+        "confidence": 0.15
+      },
+      "evidence": {
+        "look": "nonEmpty=0.61 · missingPatches",
+        "listen": "GLTFLoader: mesh 'arm_L' missing after parse",
+        "probe": "{\"meshCount\":5,\"expectedMeshes\":7}"
+      },
+      "verify": "node scripts/probe.mjs --expect meshCount=expectedMeshes --runs 3",
+      "first_move": "先看 Network 与 GLTFLoader.onError，不要先改材质。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-gltf-load-order",
+      "source": "3D 模型缺件"
+    },
+    {
+      "case": "real-camera-cut-model",
+      "tier": "realistic",
+      "routed": "three-camera-frustum",
+      "confidence": 0.58,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.49 · targetVisible=false",
+        "listen": "camera near=1.2; target bbox min z=0.8",
+        "probe": "{\"culled\":4}"
+      },
+      "verify": "node scripts/probe.mjs --expect culled=0 targetVisible=true",
+      "first_move": "打印目标包围盒和相机 near/far，再调构图。",
+      "visual_only": false,
+      "note": "probe shot",
+      "expected": "three-camera-frustum",
+      "source": "相机 near 裁切"
+    },
+    {
+      "case": "real-shadow-stripes",
+      "tier": "realistic",
+      "routed": "three-shadow-bias",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.63 · shadowArtifacts",
+        "listen": "shadow acne on floor; bias 0",
+        "probe": "{\"shadowBias\":0}"
+      },
+      "verify": "node scripts/probe.mjs --expect shadowArtifacts=false",
+      "first_move": "先调 bias / normalBias，再考虑分辨率；不要用关闭阴影掩盖。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-shadow-bias",
+      "source": "阴影条纹"
+    },
+    {
+      "case": "real-38fps-412-drawcalls",
+      "tier": "realistic",
+      "routed": "perf-batch-and-atlas",
+      "confidence": 0.35,
+      "runner_up": {
+        "id": "phaser-scene-boot-order",
+        "confidence": 0
+      },
+      "evidence": {
+        "look": "nonEmpty=0.7",
+        "listen": "fps 38 after wave 8; draw calls 412",
+        "probe": "{\"fps\":38,\"drawCalls\":412,\"gcMs\":22}"
+      },
+      "verify": "node scripts/probe.mjs --expect fps>=55 drawCalls<200 gcMs<8 --seconds 60",
+      "first_move": "先看 draw call 与每帧分配，再谈优化算法。",
+      "visual_only": false,
+      "note": "probe",
+      "expected": "perf-batch-and-atlas",
+      "source": "性能回归"
+    },
+    {
+      "case": "real-case-sensitive-404",
+      "tier": "realistic",
+      "routed": "asset-path",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "three-gltf-load-order",
+        "confidence": 0.15
+      },
+      "evidence": {
+        "look": "nonEmpty=0.52 · missingPatches",
+        "listen": "GET /Assets/player.PNG 404 (Not Found)",
+        "probe": "{\"missingAssets\":2}"
+      },
+      "verify": "node scripts/probe.mjs --expect missingAssets=0 --runs 3",
+      "first_move": "看 Network 的完整 URL，不要只看代码里的相对路径。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "asset-path",
+      "source": "部署后大小写 404"
+    },
+    {
+      "case": "unknown-normal-play",
+      "tier": "unknown",
+      "routed": "unknown",
+      "confidence": 0,
+      "runner_up": null,
+      "evidence": {
+        "look": "nonEmpty=0.71 · meanLuma=92",
+        "listen": "game started; wave 3",
+        "probe": "{\"fps\":60,\"entities\":24,\"drawCalls\":80}"
+      },
+      "verify": "collect log + probe + screenshot first",
+      "first_move": "没有足够证据，不分诊。",
+      "visual_only": false,
+      "note": "no card above 0.15; refuse to route",
+      "expected": "unknown",
+      "source": "正常游戏，不应路由"
+    },
+    {
+      "case": "unknown-pause-menu",
+      "tier": "unknown",
+      "routed": "unknown",
+      "confidence": 0,
+      "runner_up": null,
+      "evidence": {
+        "look": "nonEmpty=0.64 · meanLuma=70",
+        "listen": "user pressed pause",
+        "probe": "{\"paused\":true,\"fps\":60}"
+      },
+      "verify": "collect log + probe + screenshot first",
+      "first_move": "没有足够证据，不分诊。",
+      "visual_only": false,
+      "note": "no card above 0.15; refuse to route",
+      "expected": "unknown",
+      "source": "暂停菜单，不应路由"
+    },
+    {
+      "case": "unknown-score-only",
+      "tier": "unknown",
+      "routed": "unknown",
+      "confidence": 0,
+      "runner_up": null,
+      "evidence": {
+        "look": "nonEmpty=0.8",
+        "listen": "(no log)",
+        "probe": "{\"score\":1200}"
+      },
+      "verify": "collect log + probe + screenshot first",
+      "first_move": "没有足够证据，不分诊。",
+      "visual_only": false,
+      "note": "no card above 0.15; refuse to route",
+      "expected": "unknown",
+      "source": "只有分数，不应路由"
+    },
+    {
+      "case": "unknown-localstorage",
+      "tier": "unknown",
+      "routed": "unknown",
+      "confidence": 0,
+      "runner_up": null,
+      "evidence": {
+        "look": "nonEmpty=0.62",
+        "listen": "QuotaExceededError: localStorage quota exceeded",
+        "probe": "{\"saveBytes\":5200000}"
+      },
+      "verify": "collect log + probe + screenshot first",
+      "first_move": "没有足够证据，不分诊。",
+      "visual_only": false,
+      "note": "no card above 0.15; refuse to route",
+      "expected": "unknown",
+      "source": "存档配额，不在 12 卡内"
+    },
+    {
+      "case": "conflict-fps-shadow",
+      "tier": "conflict",
+      "routed": "three-shadow-bias",
+      "confidence": 0.68,
+      "runner_up": {
+        "id": "perf-batch-and-atlas",
+        "confidence": 0.35
+      },
+      "evidence": {
+        "look": "nonEmpty=0.69 · shadowArtifacts",
+        "listen": "shadow acne detected | fps 40; draw calls 420",
+        "probe": "{\"fps\":40,\"drawCalls\":420}"
+      },
+      "verify": "node scripts/probe.mjs --expect shadowArtifacts=false",
+      "first_move": "先调 bias / normalBias，再考虑分辨率；不要用关闭阴影掩盖。",
+      "visual_only": false,
+      "note": "log shot",
+      "expected": "perf-batch-and-atlas",
+      "source": "根因是 draw call 爆炸；阴影日志是干扰项"
+    },
+    {
+      "case": "conflict-gltf-404",
+      "tier": "conflict",
+      "routed": "three-gltf-load-order",
+      "confidence": 0.98,
+      "runner_up": {
+        "id": "asset-path",
+        "confidence": 0.98
+      },
+      "evidence": {
+        "look": "nonEmpty=0.6 · missingPatches",
+        "listen": "GET /fonts/ui.woff2 404 | GLTFLoader: parse error Unexpected token <",
+        "probe": "{\"meshCount\":4,\"expectedMeshes\":8,\"missingAssets\":1}"
+      },
+      "verify": "node scripts/probe.mjs --expect meshCount=expectedMeshes --runs 3",
+      "first_move": "先看 Network 与 GLTFLoader.onError，不要先改材质。",
+      "visual_only": false,
+      "note": "log probe shot",
+      "expected": "three-gltf-load-order",
+      "source": "根因是 GLTF parse error；404 是字体资源干扰"
+    }
+  ]
+}

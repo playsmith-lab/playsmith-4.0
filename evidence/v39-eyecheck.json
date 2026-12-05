@@ -1,0 +1,152 @@
+{
+  "version": "1.5",
+  "page": "v3.9 workbench",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=377 viewport=390"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28185"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=754 viewport=768"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28250"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=1426 viewport=1440"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28358"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "skipped: desktop pointer, not a touch target"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  ],
+  "modal390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dialog": [
+      341,
+      619
+    ],
+    "iframe": [
+      308,
+      321
+    ],
+    "overflowX": false,
+    "frameVisible": true,
+    "realButton": "真实失败样例"
+  }
+}

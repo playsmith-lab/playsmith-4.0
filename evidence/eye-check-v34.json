@@ -1,0 +1,167 @@
+[
+  {
+    "vp": {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 844
+    },
+    "result": {
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.4/repo/index.html",
+      "viewport": "390x844",
+      "verdict": "BLOCK",
+      "failed": [
+        "no-text-overflow",
+        "tap-targets-32",
+        "no-offscreen-fixed"
+      ],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=377 viewport=390"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28387"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": false,
+          "detail": "button.sw 26>21"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": false,
+          "detail": "a 188x30 | a 80x19 | a 63x13 | a 63x13 | a 63x13"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": false,
+          "detail": "span.st-tick @22,3612 | span.st-tick @22,3768 | span.st-tick @22,3923 | canvas.- @36,16957 | div.ps-hud @36,16957"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    "shot": "C:/Users/Administrator/ego/play-smith-v34-20261202/shots/eye-mobile-390.png"
+  },
+  {
+    "vp": {
+      "name": "tablet-768",
+      "width": 768,
+      "height": 1024
+    },
+    "result": {
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.4/repo/index.html",
+      "viewport": "768x1024",
+      "verdict": "BLOCK",
+      "failed": [
+        "no-text-overflow",
+        "tap-targets-32",
+        "no-offscreen-fixed"
+      ],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=754 viewport=768"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28621"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": false,
+          "detail": "button.sw 26>21"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": false,
+          "detail": "a 188x30 | a 80x19 | a 63x13 | a 63x13 | a 63x13"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": false,
+          "detail": "span.st-tick @33,3044 | span.st-tick @33,3181 | span.st-tick @33,3317 | canvas.- @46,13900 | div.ps-hud @46,13900"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    "shot": "C:/Users/Administrator/ego/play-smith-v34-20261202/shots/eye-tablet-768.png"
+  },
+  {
+    "vp": {
+      "name": "desktop-1440",
+      "width": 1440,
+      "height": 900
+    },
+    "result": {
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.4/repo/index.html",
+      "viewport": "1440x900",
+      "verdict": "BLOCK",
+      "failed": [
+        "no-text-overflow",
+        "tap-targets-32",
+        "no-offscreen-fixed"
+      ],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=1426 viewport=1440"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28729"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": false,
+          "detail": "button.sw 26>21"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": false,
+          "detail": "a 188x30 | a 67x13 | a 67x13 | a 80x19 | a 63x13"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": false,
+          "detail": "span.st-tick @112,2207 | span.st-tick @513,2207 | span.st-tick @915,2207 | canvas.- @463,9169 | div.ps-hud @463,9169"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    },
+    "shot": "C:/Users/Administrator/ego/play-smith-v34-20261202/shots/eye-desktop-1440.png"
+  }
+]

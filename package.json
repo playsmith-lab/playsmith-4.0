@@ -1,36 +1,16 @@
 {
   "name": "playsmith",
-  "version": "3.0.0",
-  "description": "一句话 -> 声明式规格 -> 多画像试玩 -> 闸门 -> 单文件游戏。给 AI 做游戏用的工具与工作流，零 npm 依赖。",
-  "license": "MIT",
+  "version": "4.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=18"
-  },
+  "description": "PLAYSMITH · a deterministic foundry for small-model game specs: brief -> spec -> compile -> playtest -> gates -> repair -> ship. v4.1 adds an AI second-genre forge (local 1.5B proposes the difficulty curve, the compiler expands and clamps it) on top of the v4.0 tower-defense five-function experiment.",
+  "license": "MIT",
   "scripts": {
-    "verify": "node scripts/verify-all.mjs",
-    "playtest": "node skills/playsmith-3.0/scripts/runner.mjs --runs 27 --seed 42",
-    "gates": "node skills/playsmith-3.0/scripts/gates.mjs --selftest",
-    "td": "node skills/playsmith-3.0/scripts/gates-td.mjs --template skills/playsmith-3.0/examples/templates/towerline.html",
-    "probe": "node skills/playsmith-3.0/scripts/behavior-probe.mjs",
-    "coverage": "node skills/playsmith-3.0/scripts/behavior-coverage.mjs",
-    "bench": "node skills/playsmith-3.0/scripts/model-bench.mjs --selftest",
-    "test:physics": "node tools/physics-test.mjs",
-    "compile": "node tools/compile.mjs",
-    "probe:expect": "node tools/probe.mjs --expect entities>0",
-    "perf": "node tools/perf.mjs",
-    "headless": "node examples/templates/headless-check.mjs",
-    "test": "node tests/run-tests.mjs"
+    "test": "node tests/run.mjs",
+    "serve": "node tools/serve.mjs"
   },
-  "dependencies": {},
-  "keywords": [
-    "ai-game",
-    "agent",
-    "skill",
-    "declarative-spec",
-    "playtest",
-    "quality-gates",
-    "small-model"
-  ]
+  "engines": {
+    "node": ">=20"
+  }
 }
+

@@ -1,0 +1,5 @@
+{
+  "logTail": "00.18\nstudio ready · deterministic arena runtime\n00.18\nruntime arena@1.0 · 1280×720 · fixed step 1/60 · rng mulberry32\n00.18\nspec clamp ok · 8 waves · 6 enemy types\n00.18\nloaded neon-requiem · 100/100 · hash 92938d38\n00.18\ngate pending · 3 personas × 3 seeds · 复跑中\n00.18\npress AI 接管 / 人类试玩 to swap control\n00.61\nBOOT GATE · 100/100 · 9 runs · hash 92938d38\n06.49\nEXPORT single-file html · 59 KB · 0 dependencies\n06.50\nSELF-TEST 载入导出的单文件（离屏 iframe）· 读像素 · 收 console error\n08.26\nSELF-TEST PASS · canvas 800×450 · 53% 亮像素 · 帧间差异 6% · 0 error · 单文件自启动并在动",
+  "score": "100",
+  "checks": 10
+}

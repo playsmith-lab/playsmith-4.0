@@ -1,0 +1,146 @@
+[
+  {
+    "viewport": "mobile-390",
+    "result": {
+      "version": "1.5",
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.5/repo/index.html",
+      "viewport": "390x844",
+      "touch": true,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=377 viewport=390"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28389"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  },
+  {
+    "viewport": "tablet-768",
+    "result": {
+      "version": "1.5",
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.5/repo/index.html",
+      "viewport": "768x1024",
+      "touch": true,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=754 viewport=768"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28623"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  },
+  {
+    "viewport": "desktop-1440",
+    "result": {
+      "version": "1.5",
+      "url": "file:///C:/Users/Administrator/Desktop/%E6%96%B0%E5%BB%BA%E6%96%87%E4%BB%B6%E5%A4%B9%20(6)/03-%E8%BF%AD%E4%BB%A3/v3.5/repo/index.html",
+      "viewport": "1440x900",
+      "touch": false,
+      "verdict": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "id": "no-horizontal-scroll",
+          "ok": true,
+          "detail": "scrollWidth=1426 viewport=1440"
+        },
+        {
+          "id": "first-screen-content",
+          "ok": true,
+          "detail": "text=28731"
+        },
+        {
+          "id": "no-text-overflow",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "images-loaded",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "tap-targets-32",
+          "ok": true,
+          "detail": "skipped: desktop pointer, not a touch target"
+        },
+        {
+          "id": "no-offscreen-fixed",
+          "ok": true,
+          "detail": "none"
+        },
+        {
+          "id": "no-console-errors",
+          "ok": true,
+          "detail": "0"
+        }
+      ]
+    }
+  }
+]

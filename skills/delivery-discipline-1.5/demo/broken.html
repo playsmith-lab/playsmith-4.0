@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eye-check · broken</title>
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: #fff; color: #111; }
+  main { padding: 16px; }
+  .wide { width: 1200px; height: 24px; background: #ff6b6b; }
+  .clip { width: 120px; white-space: nowrap; overflow: visible; background: #ffe08a; }
+  .tiny { width: 20px; height: 20px; padding: 0; font-size: 8px; }
+  .toast { position: fixed; left: -220px; top: 12px; width: 200px; height: 48px; background: #333; color: #fff; }
+  img { width: 64px; height: 64px; display: block; margin: 12px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>交付纪律 · 故障样例</h1>
+  <p>这一页故意放了 6 个“人一眼能看到”的问题，用来验证 eye-check 能不能抓到。</p>
+  <div class="wide"></div>
+  <div class="clip">这一行文字故意比容器长很多，而且不换行、不滚动，应该在 30 秒检查里被抓到。</div>
+  <img alt="missing" src="./this-file-does-not-exist.png">
+  <button class="tiny" type="button">x</button>
+  <div class="toast">我停在屏幕外面</div>
+</main>
+<script>
+  console.error("demo: intentional console error");
+</script>
+</body>
+</html>

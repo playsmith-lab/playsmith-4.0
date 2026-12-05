@@ -1,6 +1,15 @@
 # 变更记录
 
-只记“行为变了 / 链路加了”的事，不记错别字。日期为本地时间；证据以 `evidence/` 与 `skills/playsmith-3.0/evidence/` 下的原始文件为准。
+只记“行为变了 / 链路加了”的事，不记错别字。日期为本地时间；证据以 `evidence/` 与 `skills/*/evidence/` 下的原始文件为准。
+
+## 2026-12-05 · v4.1 发行（仓库同步到 4.1）
+
+- **版本口径统一**：`package.json` → 4.1.0；仓库名 / 发行包 / 站点 / 创作手记统一称 v4.1，不再混用 3.0 / 4.0。
+- **新增 `examples/echo-defense/forge.html` + `forge.js`**：本地 Qwen2.5-1.5B 只提 title、经济值、6 段 `wave1..wave6` 难度曲线、3 个 tower bias 与 bossWave；编译器把曲线展开成 6 波并逐项夹取，失败时标 `FALLBACK`，不冒充 LLM 成功。
+- **生成关卡可复现**：spec 写入 `localStorage`，`index.html?custom=1` 深链重载；自检 `h2=h3`、deterministic YES、finite YES、kills 17。
+- **测试口径**：`npm test` 582 断言全 PASS（Node ≥ 20，零依赖）。
+- **仓库目录重构**：本仓库当前树 = v4.1 提交包（`README / docs / evidence / examples / skills / tests / tools` + `index.html`）。4.0 时期的 `scripts/`、`repair-trace*`、`page/`、`examples/specs/` 等仍在 git 历史里，可 `git show 571b176:<path>` 取回；不在当前树里，避免与 4.1 脚本并存造成第二条口径。
+- **口径边界不变**：闸门只证明“不至于没法玩”，不证明“好玩”；Forge 不是完整 spec 生成器；真人试玩与云端模型证据仍为 `not_run`。
 
 ## 2026-12-04 · 仓库化打包
 
