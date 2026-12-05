@@ -1,5 +1,5 @@
 PLAYSMITH version scan · 4.1-r2
-root: C:\Users\Administrator\Doubao\chats\2026-12-05\new-chat-15\评审交付_20261205\_工作区\ps42
+root: C:\Users\Administrator\Doubao\chats\2026-12-05\new-chat-15\评审交付_20261205\_工作区\gh
 
 PASS  README.md  "582"  (旧的断言数；当前是 1,342)
 PASS  README.md  "Node ≥ 20"  (当前 engines 是 >=18)

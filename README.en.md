@@ -14,6 +14,7 @@ Small models are bad at writing a whole game and good at filling a small form. P
 npm test                                              # 1,342 assertions in 3 layers
 npm run conductor -- verify --briefs briefs/td        # 20/20 tower-defense briefs
 npm run doctor                                        # 10/10 injected failures repaired
+npm run e2e                                           # 12/12 Playwright headless checks
 ```
 
 Expected:
@@ -23,9 +24,10 @@ LAYERS  STATIC 214  INVARIANT 368  BEHAVIOR 760  TOTAL 1342
 ALL PASS
 briefs 20 · passed 20 · behaviorChecks 760
 cases 10 · fixed 10 · failed 0
+E2E PASS  (12 checks)
 ```
 
-No `npm install`. Node ≥ 18. No API key.
+No `npm install`. Node ≥ 18. No API key. A local OpenAI-compatible endpoint is optional; both Qwen2.5-0.5B and 1.5B were verified on CPU (`7.1 s` / `11.6 s`), with the 1.5B-generated level passing its own 1800-step self-test.
 
 ## Two genres, two entry points
 

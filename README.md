@@ -7,7 +7,7 @@ Give a 0.5B–3B model a brief. It fills one declarative JSON object. The compil
 
 No API key is required to run the workbench. A model is optional: use ModelScope, or any OpenAI-compatible base URL (local llama.cpp / Ollama / vLLM). If no endpoint is configured, the rule-based compiler forges the same spec shape and the workbench says so on the `SOURCE` chip (`LLM` / `FALLBACK` / `RULES`).
 
-> **5 分钟评审路径（零安装）:** 直接双击 [`play.html`](play.html) — 43 KB 单文件塔防，离线可玩，右下角有 1800 步自检。线上创空间首屏加载慢时，以这个本地入口为准；需要完整工作台再开 `index.html`。
+> **5 分钟评审路径（零安装）:** 官方创空间 `https://www.modelscope.cn/studios/mmjmmj/aaaaaaa` 已 `Running`，首屏约 16 s；要更快，直接双击 [`play.html`](play.html) — 43 KB 单文件塔防，离线可玩，右下角有 1800 步自检。需要完整工作台再开 `index.html`。
 
 > **链接更正:** 仓库是 `https://github.com/playsmith-lab/playsmith-4.1`，发行 tag 是 `v4.1.2`。已发布手记正文里的 `playsmith-3.0` 与 `releases/tag/v3.0.0` 在仓库改名后返回 404，以本节为准。
 
@@ -15,9 +15,9 @@ No API key is required to run the workbench. A model is optional: use ModelScope
 - **Export:** one self-contained HTML (~59 KB) with the runtime, palette, HUD and the exact spec baked in
 - **Gate Doctor:** `examples/gate-doctor/` — drop a trace.json, get the failed gate, why, and one single-variable experiment. v4.1 embeds a visible **闸门急诊** entry in the workbench CHECKS card, plus a **真实失败样例** button that opens the real 62/100 trace in an iframe; it never writes the spec.
 - **Second genre:** `examples/echo-defense/` — a playable tower-defense experiment on the same five-function contract (own spec, deterministic, snapshot/restore); linked from the workbench CHECKS card. Since 4.1-r2 it is also wired into `tools/conductor.mjs` (a CLI genre router), but still **not** into the arena workbench compiler.
-- **AI second-genre forge:** `examples/echo-defense/forge.html` — a local Qwen2.5-1.5B proposes a title, economy values, a 6-step difficulty curve, and tower biases; the compiler expands them into 6 waves and clamps every field. LLM failure is labelled `FALLBACK`; it is **not** a full-spec generator and not cloud.
+- **AI second-genre forge:** `examples/echo-defense/forge.html` — a local Qwen2.5-0.5B / 1.5B proposes a title, economy values, a 6-step difficulty curve, and tower biases; the compiler expands them into 6 waves and clamps every field. LLM failure is labelled `FALLBACK`; it is **not** a full-spec generator and not cloud. Both sizes were run on CPU: 0.5B `7.1 s`, 1.5B `11.6 s`, with the generated level passing its own 1800-step self-test.
 - **Skills:** `gaze` (screenshot/log/probe triage for 27B-class models) and `delivery-discipline` 1.5 (a 7-item human-visible acceptance checklist + calibrated eye-check)
-- **Tests:** `npm test` → **1,342 assertions** in three layers: STATIC 214 / INVARIANT 368 / BEHAVIOR 760, zero dependencies, Node ≥ 18
+- **Tests:** `npm test` → **1,342 assertions** in three layers: STATIC 214 / INVARIANT 368 / BEHAVIOR 760, zero dependencies, Node ≥ 18. Local Playwright e2e: **12/12**, 0 console error.
 
 This repository is the submission package for **最佳 AI 原生游戏创作工具** (ModelScope creative contest).
 
@@ -34,8 +34,10 @@ This repository is the submission package for **最佳 AI 原生游戏创作工�
 - **20 条 brief 端到端**：`briefs/td/` 下 20 条，`verify` 输出 20/20 通过、760 条行为断言、六道闸门各 20/20。
 - **Gate Doctor 自动闭环**：`tools/doctor-battery.mjs` 注入 10 例失败，每轮只动一个数值变量，最多 2 轮，输出 `evidence/gate-doctor-battery.json`。当前 10/10 修复。
 - **测试分层**：`npm test` 打印 `STATIC / INVARIANT / BEHAVIOR` 三组计数，行为组 760 条全部跑模拟。
-- **CI**：Node 18/20/22 矩阵 + 单独的 Playwright headless e2e（打开 demo → 1800 步自检 → 打开导出 → 600 帧 → 0 console error）。
+- **CI**：Node 18/20/22 矩阵 + 单独的 Playwright headless e2e（打开 demo → 1800 步自检 → 打开导出 → 布 4 座塔 → 600 帧 → 0 console error）；本机同样跑通 12/12。
 - **单文件导出**：`compile --out dist/td/01.html` 产出无外部 `<script src>`、内嵌 spec 与 adapter 的可玩 HTML。
+- **1.5B 本机在环**：同一 `forge.html` 换端点即跑通，`LLM 成功 · 11600ms`，生成关卡 1800 步 `SELF-TEST PASS`、`deterministic YES`、`kills 19`；证据 `evidence/v412-15b-forge.json`，记录见 `docs/15B-LIVE-RUN.md`。
+- **官方创空间**：`https://www.modelscope.cn/studios/mmjmmj/aaaaaaa` 状态 `Running`，内层应用标题 `PLAYSMITH · 玩匠`，8 个下载链接齐全；证据 `evidence/v412-studio-live.png`。
 
 ### 5 分钟验证
 

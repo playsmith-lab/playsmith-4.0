@@ -11,7 +11,22 @@ npm run serve
 
 要求 Node ≥ 18。工作台是单文件，没有构建步骤；`serve` 只是静态服务器。
 
-## 最近一次公网隧道实测（2026-12-02 CST）
+## 官方创空间 · 2026-12-05 CST 实测
+
+| 检查 | 结果 |
+|---|---|
+| 页面 | `https://www.modelscope.cn/studios/mmjmmj/aaaaaaa` |
+| HTTP | 200 · `Status=Running` · `DeployMode=prebuild` · `SdkType=static` |
+| 内层应用 | 标题 `PLAYSMITH · 玩匠`，h1「三个技能，三类模型。」 |
+| 下载物 | 8 个 `a[download]` 全部在 DOM 里 |
+| 首次可交互 | 约 16 s（15.96 MB 单页） |
+| 控制台 error | 外层有资源加载失败；内层应用本身可操作，不把外层错误算成应用 error |
+
+证据：`evidence/v412-studio-live.png`。
+
+创空间首屏加载慢时，直接开本地 `play.html` 或 `index.html`；线上入口作为“公网可打开”的证据，不作为“秒开”的证据。
+
+## 历史公网隧道实测（2026-12-02 CST）
 
 Cloudflare Quick Tunnel，临时域名，与进程绑定。**进程停止后 URL 已失效，不要把它当作在线入口引用。**
 

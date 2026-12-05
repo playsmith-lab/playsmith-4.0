@@ -1,0 +1,59 @@
+{
+  "run": "v4.1-r2 1.5B in-the-loop forge",
+  "captured_at": "2026-12-05T19:04:47+08:00",
+  "engine": "llama.cpp 1.1.0-dev build 12900 (llama-server.exe)",
+  "model": {
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6A1A2EB6D15622BF3C96857206351BA97E1AF16C30D7A74EE38970E434E9407E"
+  },
+  "server": {
+    "base": "http://127.0.0.1:8082/v1",
+    "host": "127.0.0.1",
+    "port": 8082,
+    "ctx": 4096,
+    "threads": 8,
+    "pid": 21644,
+    "health": "ok after 2s"
+  },
+  "ui": {
+    "status": "LLM 成功 · 11600ms · qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "source": "LLM",
+    "title": "雨夜霓虹塔防",
+    "cn": "霓虹塔防 · 声波、霜冻、迫击炮",
+    "meta": "SEED 15580 · 120s · 6 WAVES · 210E / 18 LIVES",
+    "hud": "LIVES 18 · ENERGY 210 · WAVE 1/6 · T 0.0s",
+    "warnings": "曲线已排序/修正为严格递增"
+  },
+  "generated_self_test": {
+    "result": "SELF-TEST PASS",
+    "steps": 1800,
+    "hash": "e21f4fe1",
+    "checkpoint_hash": "39655c9d",
+    "restore_hash": "39655c9d",
+    "deterministic": true,
+    "finite": true,
+    "kills": 19,
+    "towers": 4,
+    "ms": 8
+  },
+  "server_timing": {
+    "prompt_tokens": 303,
+    "prompt_eval_ms": 2226.36,
+    "prompt_tokens_per_second": 136.1,
+    "eval_tokens": 179,
+    "eval_ms": 9354.64,
+    "eval_tokens_per_second": 19.03,
+    "total_ms": 11581
+  },
+  "repro": {
+    "serve": "llama-server.exe -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8082 -c 4096 --threads 8",
+    "page": "examples/echo-defense/forge.html",
+    "set_localStorage": {
+      "ps.td.base": "http://127.0.0.1:8082/v1",
+      "ps.td.model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "ps.td.token": "local"
+    },
+    "action": "click #llmBtn, then #testBtn"
+  }
+}

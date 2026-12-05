@@ -29,7 +29,7 @@
 | 别的创作者可只用 5 个函数接入 | [`../examples/five-functions/`](../examples/five-functions/) | 打开页面，跑自检；读 `adapter.js` |
 | 别人的失败 trace 也能被解释 | [`../examples/gate-doctor/`](../examples/gate-doctor/) | 打开，载入失败样例；看 4 个失败 + 14 个候选改动 |
 | 第二个品类真的能跑 | [`../examples/echo-defense/`](../examples/echo-defense/) | 打开，点「自动布防」→「运行自检」；看 `deterministic YES · finite YES · kills > 0`；8 波塔防、3 种塔 |
-| 第二品类可接 brief→曲线 | [`../examples/echo-defense/forge.html`](../examples/echo-defense/forge.html) | 本地 1.5B 生成 6 段曲线 + 塔偏好，编译器展开 6 波；看 `source=LLM`；无端点时明确 `FALLBACK` |
+| 第二品类可接 brief→曲线 | [`../examples/echo-defense/forge.html`](../examples/echo-defense/forge.html) | 本地 0.5B / 1.5B 生成 6 段曲线 + 塔偏好，编译器展开 6 波；看 `source=LLM`；1.5B 实测 11.6 s，生成关卡 1800 步自检 PASS，见 `evidence/v412-15b-forge.json`；无端点时明确 `FALLBACK` |
 | 没有 ModelScope token 也能用真实模型 | `index.html` → `⚡ LLM 推理` → Base URL | 填本地 `http://127.0.0.1:8081/v1` → 用本地端点 → 铸造；见 `evidence/v37-local-llm.json` |
 
 **诚实边界：** 主工作台仍只做单局竞技场；塔防是独立实验，forge 只让模型提曲线/偏好，wave 展开和夹取由编译器完成，不是模型逐字段写完整 spec，也不套用竞技场 10 闸门。能证明“不至于没法玩”，不能证明“好玩”；不生成剧情、关卡或美术。
@@ -42,7 +42,7 @@
 
 | 证据 | 位置 | 怎么验证 |
 |---|---|---|
-| `SOURCE` 芯片区分 `LLM / FALLBACK / RULES` | `index.html` 顶部 | 配置/不配置 endpoint 各跑一次；看 `#llmNote`；本地 1.5B 实测 `LLM 成功 · 2820ms` |
+| `SOURCE` 芯片区分 `LLM / FALLBACK / RULES` | `index.html` 顶部 | 配置/不配置 endpoint 各跑一次；看 `#llmNote`；本地 0.5B 实测 `LLM 成功 · 7075ms`、1.5B 实测 `LLM 成功 · 11600ms` |
 | 任意 OpenAI 兼容端点 | `index.html` → `⚡ LLM 推理` | Base URL 填 llama.cpp/Ollama/vLLM；`meta.intentSource="llm"`；见 `evidence/v37-local-llm-final.json` |
 | 失败回退不阻断铸造 | `#llmNote` | mock 500 时仍产出合法 spec（截图 `evidence/v32-llm-fallback.png`） |
 | 任务执行 | 9 局/轮 × 3 画像（最多 45） | 候选表逐行分数 |

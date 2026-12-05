@@ -11,8 +11,10 @@
 - **CI 升级**：Node 18/20/22 矩阵 + 独立 Playwright e2e（demo 自检 → 导出 → 600 帧 → 0 console error）。
 - **版本口径**：`package.json` → 4.1.2；新增 `docs/KNOWN-MISMATCHES.md` 与 `tools/version-scan.mjs`，旧号只允许出现在历史文档。
 - **文档**：新增 `docs/QUICKSTART-5MIN.md`、`docs/EVIDENCE-INDEX.md`、`README.en.md`、根 `SKILL.md`；重写 `docs/LIVE.md`（去掉自评分与旧版当前态）、`CONTRIBUTING.md`（对齐当前脚本）。
-- **0.5B 本机在环实跑**：Qwen2.5-0.5B-Instruct Q4_K_M + llama.cpp，CPU 8 线程，prompt 309 tok / eval 301 tok，端到端 7.075 s；页面 `source=LLM`，编译器夹 seed、修曲线，HUD 进入 `WAVE 1/6`。证据 `evidence/v412-05b-forge.json`、`evidence/v412-05b-forge.png`；记录见 `docs/05B-LIVE-RUN.md`。
-- **边界不变**：不改工作台可见 UI；1.5B 云端在环与真人试玩仍为 `not_run`。
+- **0.5B / 1.5B 本机在环实跑**：Qwen2.5-0.5B（7.075 s）与 Qwen2.5-1.5B（11.6 s）都在 CPU 8 线程上跑通，页面 `source=LLM`；1.5B 生成关卡再跑 1800 步 `SELF-TEST PASS`、`kills 19`。证据 `evidence/v412-05b-forge.*`、`evidence/v412-15b-forge.*`；记录见 `docs/05B-LIVE-RUN.md`、`docs/15B-LIVE-RUN.md`。
+- **本机 e2e 12/12**：Playwright headless 跑 demo 自检、导出 4 塔布防、600 帧战斗、0 console error；证据 `evidence/v412-e2e.log`。
+- **官方创空间 Running**：`https://www.modelscope.cn/studios/mmjmmj/aaaaaaa` 内层应用可打开，8 个下载链接齐全；证据 `evidence/v412-studio-live.png`。
+- **边界不变**：不改工作台可见 UI；云端大模型在环与真人试玩仍为 `not_run`。
 
 ## 2026-12-05 · v4.1 发行（仓库同步到 4.1）
 

@@ -1,0 +1,18 @@
+
+> playsmith@4.1.2 e2e
+> node tests/e2e.mjs
+
+PASS  demo: self-test ok
+PASS  demo: restore/replay hashes agree (h2 === h3)
+PASS  demo: towers killed enemies
+PASS  demo: state stays finite
+PASS  demo: 0 console error (got 0)
+PASS  export: canvas present
+PASS  export: adapter + spec embedded
+PASS  export: demo build placed 4 towers
+PASS  export: 600 frames stay finite
+PASS  export: 600 frames = 10 s
+PASS  export: combat happened with towers
+PASS  export: 0 console error (got 0)
+
+E2E PASS
