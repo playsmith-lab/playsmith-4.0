@@ -1,0 +1,401 @@
+{
+  "tool": "PLAYSMITH conductor",
+  "version": "4.1-r2",
+  "genre": "tower-defense",
+  "briefs": 20,
+  "passed": 20,
+  "failed": 0,
+  "passRate": 100,
+  "behaviorChecks": 760,
+  "gates": {
+    "path": 20,
+    "build": 20,
+    "economy": 20,
+    "deadlock": 20,
+    "determinism": 20,
+    "export": 20
+  },
+  "totalMs": 1382,
+  "results": [
+    {
+      "brief": "01-echo-defense.json",
+      "id": "echo-defense",
+      "title": "ECHO DEFENSE",
+      "seed": 58667,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 94
+    },
+    {
+      "brief": "02-line-held.json",
+      "id": "line-held",
+      "title": "LINE HELD",
+      "seed": 17858,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 57
+    },
+    {
+      "brief": "03-signal-lost.json",
+      "id": "signal-lost",
+      "title": "SIGNAL LOST",
+      "seed": 52621,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 82
+    },
+    {
+      "brief": "04-last-corridor.json",
+      "id": "last-corridor",
+      "title": "LAST CORRIDOR",
+      "seed": 14019,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 69
+    },
+    {
+      "brief": "05-cold-relay.json",
+      "id": "cold-relay",
+      "title": "COLD RELAY",
+      "seed": 95747,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 67
+    },
+    {
+      "brief": "06-night-watch.json",
+      "id": "night-watch",
+      "title": "NIGHT WATCH",
+      "seed": 93195,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 53
+    },
+    {
+      "brief": "07-deep-warden.json",
+      "id": "deep-warden",
+      "title": "DEEP WARDEN",
+      "seed": 49146,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 80
+    },
+    {
+      "brief": "08-pale-circuit.json",
+      "id": "pale-circuit",
+      "title": "PALE CIRCUIT",
+      "seed": 61458,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 69
+    },
+    {
+      "brief": "09-iron-tide.json",
+      "id": "iron-tide",
+      "title": "IRON TIDE",
+      "seed": 58121,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 77
+    },
+    {
+      "brief": "10-silent-gate.json",
+      "id": "silent-gate",
+      "title": "SILENT GATE",
+      "seed": 26957,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 56
+    },
+    {
+      "brief": "11-ash-relay.json",
+      "id": "ash-relay",
+      "title": "ASH RELAY",
+      "seed": 15205,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 87
+    },
+    {
+      "brief": "12-frost-line.json",
+      "id": "frost-line",
+      "title": "FROST LINE",
+      "seed": 27320,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 74
+    },
+    {
+      "brief": "13-red-beacon.json",
+      "id": "red-beacon",
+      "title": "RED BEACON",
+      "seed": 58006,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 76
+    },
+    {
+      "brief": "14-hollow-ward.json",
+      "id": "hollow-ward",
+      "title": "HOLLOW WARD",
+      "seed": 91099,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 51
+    },
+    {
+      "brief": "15-stone-signal.json",
+      "id": "stone-signal",
+      "title": "STONE SIGNAL",
+      "seed": 13394,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 78
+    },
+    {
+      "brief": "16-low-orbit.json",
+      "id": "low-orbit",
+      "title": "LOW ORBIT",
+      "seed": 45060,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 63
+    },
+    {
+      "brief": "17-dusk-array.json",
+      "id": "dusk-array",
+      "title": "DUSK ARRAY",
+      "seed": 75020,
+      "waves": 7,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 66
+    },
+    {
+      "brief": "18-neon-rampart.json",
+      "id": "neon-rampart",
+      "title": "NEON RAMPART",
+      "seed": 68544,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 47
+    },
+    {
+      "brief": "19-quiet-siege.json",
+      "id": "quiet-siege",
+      "title": "QUIET SIEGE",
+      "seed": 38714,
+      "waves": 6,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 75
+    },
+    {
+      "brief": "20-final-ward.json",
+      "id": "final-ward",
+      "title": "FINAL WARD",
+      "seed": 89214,
+      "waves": 8,
+      "ok": true,
+      "gates": {
+        "path": true,
+        "build": true,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "failed": [],
+      "checks": 38,
+      "ms": 61
+    }
+  ]
+}

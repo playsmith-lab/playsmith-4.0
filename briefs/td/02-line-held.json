@@ -1,0 +1,14 @@
+{
+  "title": "LINE HELD",
+  "cn": "死守走廊",
+  "tagline": "一条走廊，四个塔位，别让最后一波过去。",
+  "difficulty": 0.9,
+  "duration": 150,
+  "waves": 6,
+  "path": 1,
+  "energy": 200,
+  "lives": 22,
+  "pulseBias": 0.94,
+  "frostBias": 0.97,
+  "mortarBias": 0.92
+}

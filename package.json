@@ -1,16 +1,19 @@
 {
   "name": "playsmith",
-  "version": "4.1.0",
+  "version": "4.1.2",
   "private": true,
   "type": "module",
-  "description": "PLAYSMITH · a deterministic foundry for small-model game specs: brief -> spec -> compile -> playtest -> gates -> repair -> ship. v4.1 adds an AI second-genre forge (local 1.5B proposes the difficulty curve, the compiler expands and clamps it) on top of the v4.0 tower-defense five-function experiment.",
+  "description": "PLAYSMITH · a deterministic foundry for small-model game specs: brief -> spec -> compile -> playtest -> gates -> repair -> ship. 4.1-r2 adds a second-genre conductor (tower defense), six simulation gates, an auto gate doctor and a layered test suite on top of the v4.1 forge.",
   "license": "MIT",
   "scripts": {
     "test": "node tests/run.mjs",
+    "test:behavior": "node tests/behavior.mjs",
+    "conductor": "node tools/conductor.mjs",
+    "doctor": "node tools/doctor-battery.mjs",
+    "e2e": "node tests/e2e.mjs",
     "serve": "node tools/serve.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=18"
   }
 }
-

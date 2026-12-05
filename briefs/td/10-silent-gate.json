@@ -1,0 +1,14 @@
+{
+  "title": "SILENT GATE",
+  "cn": "静默之门",
+  "tagline": "没有提示音，只有生命值在掉。",
+  "difficulty": 1.0,
+  "duration": 180,
+  "waves": 7,
+  "path": 1,
+  "energy": 220,
+  "lives": 20,
+  "pulseBias": 0.95,
+  "frostBias": 0.95,
+  "mortarBias": 0.91
+}

@@ -1,0 +1,14 @@
+{
+  "title": "STONE SIGNAL",
+  "cn": "石信号",
+  "tagline": "石头不会说话，但会挡住路。",
+  "difficulty": 0.9,
+  "duration": 150,
+  "waves": 6,
+  "path": 2,
+  "energy": 195,
+  "lives": 24,
+  "pulseBias": 0.93,
+  "frostBias": 0.95,
+  "mortarBias": 0.97
+}

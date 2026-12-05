@@ -1,0 +1,14 @@
+{
+  "title": "SIGNAL LOST",
+  "cn": "信号丢失",
+  "tagline": "信标熄灭之后，走廊只剩敌人的脚步声。",
+  "difficulty": 1.15,
+  "duration": 200,
+  "waves": 8,
+  "path": 2,
+  "energy": 240,
+  "lives": 18,
+  "pulseBias": 0.95,
+  "frostBias": 0.97,
+  "mortarBias": 0.94
+}

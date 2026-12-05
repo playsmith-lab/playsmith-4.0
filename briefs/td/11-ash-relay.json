@@ -1,0 +1,14 @@
+{
+  "title": "ASH RELAY",
+  "cn": "灰烬中继",
+  "tagline": "被打穿三次之后重建的中继站。",
+  "difficulty": 1.1,
+  "duration": 190,
+  "waves": 7,
+  "path": 2,
+  "energy": 230,
+  "lives": 18,
+  "pulseBias": 0.96,
+  "frostBias": 0.96,
+  "mortarBias": 0.92
+}

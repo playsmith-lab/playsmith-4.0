@@ -1,0 +1,14 @@
+{
+  "title": "FINAL WARD",
+  "cn": "最后守卫",
+  "tagline": "最后一波之后，走廊会安静下来。",
+  "difficulty": 1.3,
+  "duration": 240,
+  "waves": 8,
+  "path": 3,
+  "energy": 290,
+  "lives": 14,
+  "pulseBias": 0.98,
+  "frostBias": 0.95,
+  "mortarBias": 0.92
+}

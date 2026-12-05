@@ -1,0 +1,14 @@
+{
+  "title": "HOLLOW WARD",
+  "cn": "空洞守卫",
+  "tagline": "地图中间是空的，塔位只有外圈。",
+  "difficulty": 1.05,
+  "duration": 175,
+  "waves": 7,
+  "path": 1,
+  "energy": 215,
+  "lives": 20,
+  "pulseBias": 0.92,
+  "frostBias": 0.98,
+  "mortarBias": 0.96
+}

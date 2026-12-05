@@ -1,0 +1,14 @@
+{
+  "title": "LAST CORRIDOR",
+  "cn": "最后走廊",
+  "tagline": "所有退路都封死了，只剩这一条。",
+  "difficulty": 1.25,
+  "duration": 220,
+  "waves": 8,
+  "path": 3,
+  "energy": 260,
+  "lives": 16,
+  "pulseBias": 0.96,
+  "frostBias": 0.98,
+  "mortarBias": 0.95
+}

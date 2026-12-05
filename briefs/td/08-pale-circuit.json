@@ -1,0 +1,14 @@
+{
+  "title": "PALE CIRCUIT",
+  "cn": "苍白回路",
+  "tagline": "一条几乎贴着地图边缘的回路。",
+  "difficulty": 0.95,
+  "duration": 160,
+  "waves": 6,
+  "path": 3,
+  "energy": 200,
+  "lives": 22,
+  "pulseBias": 0.93,
+  "frostBias": 0.97,
+  "mortarBias": 1.0
+}

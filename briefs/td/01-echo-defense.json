@@ -1,0 +1,14 @@
+{
+  "title": "ECHO DEFENSE",
+  "cn": "回声防线",
+  "tagline": "把回声塔插进走廊，让漏过去的敌人变成下一次警报。",
+  "difficulty": 1.0,
+  "duration": 180,
+  "waves": 7,
+  "path": 0,
+  "energy": 220,
+  "lives": 20,
+  "pulseBias": 0.93,
+  "frostBias": 0.96,
+  "mortarBias": 0.91
+}

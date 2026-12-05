@@ -1,0 +1,14 @@
+{
+  "title": "NIGHT WATCH",
+  "cn": "夜巡",
+  "tagline": "夜班守卫只有一次布防机会。",
+  "difficulty": 1.05,
+  "duration": 170,
+  "waves": 7,
+  "path": 1,
+  "energy": 210,
+  "lives": 20,
+  "pulseBias": 0.98,
+  "frostBias": 0.96,
+  "mortarBias": 0.97
+}

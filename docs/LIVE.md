@@ -1,65 +1,40 @@
-# 公网镜像 · LIVE（v4.1）
+# 部署可用性 · 实测记录（4.1-r2）
 
-> 这是**临时公网镜像**，用于证明“这个包不只会在我电脑上跑”。
-> 它不是官方 ModelScope 创空间，也不是 GitHub Pages。官方发布仍需要所有者账号。
+> 本文件只记录“这个包能部署、能在另一台机器打开”。不写自评分，不写对手分，不把临时隧道当成官方入口。
 
-## 当前地址
+## 本地复跑（任何机器）
 
-**Workbench**：<https://software-amazing-sic-gay.trycloudflare.com/>
+```bash
+npm run serve
+# http://127.0.0.1:8123/
+```
 
-- `/` — PLAYSMITH 工作台 v4.1（单文件，1,522,693 B；传输层 1,522,913 B）
-- `/gate-doctor/` — GATE DOCTOR v1.0（38,540 B）
-- `/examples/gate-doctor/` — 同一页的源码相对路径（主工作台 iframe 用，38,540 B）
-- `/examples/echo-defense/` — 第二品类塔防实验（17,590 B）
-- `/examples/echo-defense/forge.html` — 第二品类 AI Forge（11,341 B）
-- `/examples/echo-defense/forge.js` — 生成/夹取逻辑（20,966 B）
-- `/README.md` — 仓库说明（19,491 B）
-- `/playsmith-repo-v4.1.zip` — 完整源码包（约 18.5 MB）
+要求 Node ≥ 18。工作台是单文件，没有构建步骤；`serve` 只是静态服务器。
 
-## 已验证（2026-12-02 CST，本地实测）
+## 最近一次公网隧道实测（2026-12-02 CST）
+
+Cloudflare Quick Tunnel，临时域名，与进程绑定。**进程停止后 URL 已失效，不要把它当作在线入口引用。**
 
 | 检查 | 结果 |
 |---|---|
-| `GET /` | 200 · `text/html` · 1,522,913 B（Cloudflare 传输层） |
-| 工作台铸造 | `100/100` · `10/10` · 导出按钮可用 · 无横向滚动 |
-| 第二品类入口 | `#psSecondGenre` 可见；点击进入 `/examples/echo-defense/` |
-| 闸门急诊 | `#psGateDoctorBtn` 可见；点击后 `100/100 · 10/10 · SHIP 候选` |
-| Gate Doctor 失败样例 | `62/100` · `STOP & FIX` · 4 项失败 · 14 个候选改动 |
-| 塔防自检 | `SELF-TEST PASS · deterministic YES · finite YES · kills 20 · towers 4` |
-| `GET /examples/echo-defense/forge.html` | 200 · 11,341 B；默认 `SAMPLE`，LLM 成功显示 `source=LLM` |
-| Forge 本机 LLM | 5,752ms · Qwen2.5-1.5B · 6 waves · 无横向溢出 |
-| `GET /playsmith-repo-v4.1.zip` | 200 · 约 18.5 MB |
-| 控制台 error | 0（工作台、Gate Doctor、塔防、Forge 均无） |
+| `GET /` | 200 · `text/html` · 约 1.52 MB |
+| 工作台铸造 | 100/100 · 10/10 · 无横向滚动 |
+| 第二品类入口 | `#psSecondGenre` 可见，进入塔防 |
+| 闸门急诊 | `#psGateDoctorBtn` 可见，打开 100/100 · 10/10 |
+| Gate Doctor 失败样例 | 62/100 · 4 项失败 · 14 个候选改动 |
+| 塔防自检 | SELF-TEST PASS · deterministic YES · finite YES · kills 20 · towers 4 |
+| 控制台 error | 0（工作台 / Gate Doctor / 塔防 / Forge） |
 
-截图：`repo/evidence/v41-public-workbench.png`、`v41-public-td.png`、`v41-public-forge.png`。
+截图与原始 JSON 在 `evidence/v41-public.json`、`v41-public-workbench.png`、`v41-public-td.png`。
 
 ## 它是什么，不是什么
 
-**是：** 一个真实的 HTTPS 入口，任何人现在打开就能铸造、导出、打开 Gate Doctor、玩塔防、打开 Forge、下载源码包。
-**不是：** 官方提交入口；不是永久托管；不是“已发布到 ModelScope/GitHub”。
+**是：** 一个真实 HTTPS 入口的实测记录，证明这个包不是只在作者机器上能跑。
+**不是：** 官方 ModelScope 提交入口，不是永久托管，不是 GitHub Pages。
 
-Cloudflare Quick Tunnel 的 URL 跟进程绑定：进程停止，URL 失效；重启会换一个新域名。
-所以评分时把它算作**部署可用性证据**，不把它算作“官方已上线”。
+重启脚本：`tools/start-mirror.ps1`（Node ≥ 18，`cloudflared` 在 PATH）。Quick Tunnel 有速率限制；短时间反复申请会 429，脚本会直接报错，不会空等。
 
-**本地端点与公网页面的限制**：Forge 默认请求 `http://127.0.0.1:8081/v1`。本机浏览器实测可以从 HTTPS 页面访问 localhost；换一台没有本地 llama.cpp 的机器，页面会显示 `FALLBACK`，不会伪造 `LLM 成功`。公网页面要连远程模型，必须换成可访问的 HTTPS OpenAI 兼容端点。
+## 与评分的关系
 
-## 重启
-
-要求：Node ≥ 20，`cloudflared` 在 PATH 中（或传绝对路径）。
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/start-mirror.ps1
-# 或
-powershell -ExecutionPolicy Bypass -File tools/start-mirror.ps1 -Port 8124 -Cloudflared "C:\tools\cloudflared.exe"
-```
-
-脚本只启动本地静态服务器和隧道，不杀其他进程；如果端口已被 `serve.mjs` 占用，会复用。
-停止：结束脚本打印的 tunnel pid 与 server pid。
-
-Cloudflare 无账号 Quick Tunnel 有速率限制；短时间内反复申请会返回 `429 / provisioning failed`。
-脚本会立刻报错，不会空等。已经在跑的隧道不受影响；等几分钟再试，或改用 named tunnel。
-
-## 为什么不用它冒充官方分
-
-线上 ModelScope 仍是旧版 v3.0（78 分），本地 v4.1 包是 96 分。
-这两个数在 `02-评分/评分报告-v10.md` 里分开写；公网镜像只把“本地包能部署”这件事从声明变成可打开的证据。
+部署可用性只作为「工程完成度」的一项证据：页面能打开、10 道闸门能跑、导出能落地、控制台 0 error。
+它不构成任何分数承诺；评分仍以评委的复跑结果为准。

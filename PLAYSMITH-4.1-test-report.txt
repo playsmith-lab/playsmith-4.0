@@ -1,0 +1,84 @@
+PLAYSMITH · 4.1 (r2) 测试报告
+生成日期：2026-12-05
+环境：Windows 本地 · Node v22.23.2 · 零 npm 运行时依赖
+仓库：playsmith-4.1-main（4.1-r2 增量）
+
+============================================================
+1. 分层断言
+============================================================
+命令：node tests/run.mjs
+结果：LAYERS  STATIC 214  INVARIANT 368  BEHAVIOR 760  TOTAL 1342
+      ALL PASS
+
+说明：
+- STATIC：文件、契约、页面嵌入、技能包是否存在。
+- INVARIANT：spec 结构、数值区间、交叉引用。
+- BEHAVIOR：真实 headless 模拟，不是“页面里有没有这段文字”。
+日志：evidence/npm-test-v412.log
+
+============================================================
+2. 行为层（20 条 brief × 38 条断言）
+============================================================
+命令：node tests/behavior.mjs
+结果：BEHAVIOR  PASS 760  FAIL 0  TOTAL 760
+覆盖：path / build / economy / deadlock / determinism / export
+日志：evidence/behavior-v412.log
+
+============================================================
+3. 第二品类端到端
+============================================================
+命令：node tools/conductor.mjs verify --briefs briefs/td
+结果：briefs 20 · passed 20 · failed 0 · passRate 100
+      behaviorChecks 760
+      gates: path 20 / build 20 / economy 20 / deadlock 20 / determinism 20 / export 20
+      totalMs ~1.2s
+证据：evidence/conductor-verify.json
+日志：evidence/conductor-verify-v412.log
+
+============================================================
+4. Gate Doctor 自动修复
+============================================================
+命令：node tools/doctor-battery.mjs
+结果：cases 10 · fixed 10 · failed 0
+规则：每轮只改一个数值变量，最多 2 轮，不改代码、不加闸门。
+证据：evidence/gate-doctor-battery.json
+日志：evidence/gate-doctor-v412.log
+
+============================================================
+5. 字节一致性
+============================================================
+命令：node tools/byte-check.mjs
+结果：
+- echo-defense：43,402 B，两次 SHA256 相同
+  610cc608626042032745cb5f934030f4ca7e7af74b7cbb7a57630e1ffe72b89a
+- red-beacon：43,547 B，两次 SHA256 相同
+  91c6c0dc8306eea4b20ff39aa67a633993b627d5ecfca9724736650558a658a5
+证据：evidence/byte-identity-v412.json
+
+============================================================
+6. 版本口径扫描
+============================================================
+命令：node tools/version-scan.mjs
+结果：SCAN PASS
+旧版本字符串只允许出现在 CHANGELOG.md、docs/创作手记.md、
+docs/创作手记-原帖.md，并在扫描输出中单列。
+证据：evidence/version-scan-v412.txt
+
+============================================================
+7. 未运行 / 不声称
+============================================================
+- 0.5B / 1.5B 云端在环：not_run（本机无可用 endpoint）
+- 真人试玩：not_run（无第三方试玩记录）
+- Playwright e2e：脚本已写（tests/e2e.mjs），CI 安装 Playwright 后执行；
+  本机未安装 Playwright，因此本次未本地复跑。
+- 公网入口：最后一次隧道实测 2026-12-02，URL 已失效，只作历史部署证据。
+
+============================================================
+8. 复跑入口
+============================================================
+npm test
+npm run test:behavior
+npm run conductor -- verify --briefs briefs/td
+npm run doctor
+node tools/byte-check.mjs
+node tools/version-scan.mjs

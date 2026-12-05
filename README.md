@@ -10,14 +10,45 @@ No API key is required to run the workbench. A model is optional: use ModelScope
 - **Workbench:** one self-contained `index.html` (1,522,693 B, no build step, no dependencies; embeds skill 1.5)
 - **Export:** one self-contained HTML (~59 KB) with the runtime, palette, HUD and the exact spec baked in
 - **Gate Doctor:** `examples/gate-doctor/` — drop a trace.json, get the failed gate, why, and one single-variable experiment. v4.1 embeds a visible **闸门急诊** entry in the workbench CHECKS card, plus a **真实失败样例** button that opens the real 62/100 trace in an iframe; it never writes the spec.
-- **Second genre:** `examples/echo-defense/` — a playable tower-defense experiment on the same five-function contract (own spec, deterministic, snapshot/restore); linked from the workbench CHECKS card. It is **not** wired into the arena compiler.
+- **Second genre:** `examples/echo-defense/` — a playable tower-defense experiment on the same five-function contract (own spec, deterministic, snapshot/restore); linked from the workbench CHECKS card. Since 4.1-r2 it is also wired into `tools/conductor.mjs` (a CLI genre router), but still **not** into the arena workbench compiler.
 - **AI second-genre forge:** `examples/echo-defense/forge.html` — a local Qwen2.5-1.5B proposes a title, economy values, a 6-step difficulty curve, and tower biases; the compiler expands them into 6 waves and clamps every field. LLM failure is labelled `FALLBACK`; it is **not** a full-spec generator and not cloud.
 - **Skills:** `gaze` (screenshot/log/probe triage for 27B-class models) and `delivery-discipline` 1.5 (a 7-item human-visible acceptance checklist + calibrated eye-check)
-- **Tests:** `npm test` → 582 assertions, zero dependencies, Node ≥ 20
+- **Tests:** `npm test` → **1,342 assertions** in three layers: STATIC 214 / INVARIANT 368 / BEHAVIOR 760, zero dependencies, Node ≥ 18
 
 This repository is the submission package for **最佳 AI 原生游戏创作工具** (ModelScope creative contest).
 
 **Judging?** Start with [`docs/judging-map.md`](docs/judging-map.md) — every scoring dimension mapped to a runnable check.
+
+---
+
+## 4.1-r2 · 增量（2026-12-05）
+
+页面标签仍是 **4.1**：这一版是 4.1 的增量修订，不改任何可见 UI，只把“第二品类”从实验接进可执行的编排层。
+
+- **`tools/conductor.mjs`**：一条命令跑完 `brief → spec → compile → 6 gates → export`。arena 仍由工作台编译；塔防走 conductor 自己的闸门包。
+- **6 道塔防硬闸门**：`path` / `build` / `economy` / `deadlock` / `determinism` / `export`。每条都是对真实 headless 模拟的断言，不是页面里有没有某段文字。
+- **20 条 brief 端到端**：`briefs/td/` 下 20 条，`verify` 输出 20/20 通过、760 条行为断言、六道闸门各 20/20。
+- **Gate Doctor 自动闭环**：`tools/doctor-battery.mjs` 注入 10 例失败，每轮只动一个数值变量，最多 2 轮，输出 `evidence/gate-doctor-battery.json`。当前 10/10 修复。
+- **测试分层**：`npm test` 打印 `STATIC / INVARIANT / BEHAVIOR` 三组计数，行为组 760 条全部跑模拟。
+- **CI**：Node 18/20/22 矩阵 + 单独的 Playwright headless e2e（打开 demo → 1800 步自检 → 打开导出 → 600 帧 → 0 console error）。
+- **单文件导出**：`compile --out dist/td/01.html` 产出无外部 `<script src>`、内嵌 spec 与 adapter 的可玩 HTML。
+
+### 5 分钟验证
+
+```bash
+npm test                                              # 分层计数 + 1342 条断言
+npm run conductor -- verify --briefs briefs/td        # 20/20, 760 behavior checks
+npm run doctor                                        # 10/10 injected failures repaired
+```
+
+预期输出：
+
+```
+LAYERS  STATIC 214  INVARIANT 368  BEHAVIOR 760  TOTAL 1342
+ALL PASS
+briefs 20 · passed 20 · behaviorChecks 760
+cases 10 · fixed 10 · failed 0
+```
 
 ---
 
@@ -56,6 +87,7 @@ Open **⚡ LLM 推理 · 可选** in the left rail:
 - The adapter rewrites only the ModelScope request; the compiler, gates and repair loop are untouched.
 - Verified: Qwen2.5-1.5B-Instruct Q4_K_M via llama.cpp, 2.8–3.6 s intent parse, `meta.intentSource="llm"`, baseline 60 → 100 after one bounded repair, 18 runs, 0 console errors. Evidence: [`evidence/v37-local-llm.json`](evidence/v37-local-llm.json).
 - Verified second genre: same local model returns a 6-step curve JSON; compiler expands to 6 waves, page shows `source=LLM`, then a generated `霓虹雨夜守护者` level passes `1800 + 600 + restore 600` with `h2=h3`. Evidence: [`evidence/v41-forge.json`](evidence/v41-forge.json), [`evidence/v41-custom.json`](evidence/v41-custom.json).
+- Verified 0.5B on CPU: Qwen2.5-0.5B-Instruct Q4_K_M via llama.cpp returns a parseable 6-wave spec in **7.075 s** (prompt 309 tok / eval 301 tok at 49.4 tok/s); the compiler clamps the seed and repairs the curve, the page shows `source=LLM`, HUD enters `WAVE 1/6`. Evidence: [`evidence/v412-05b-forge.json`](evidence/v412-05b-forge.json), screenshot [`evidence/v412-05b-forge.png`](evidence/v412-05b-forge.png). This does **not** prove 1.5B quality, GPU speed, or every-run success.
 
 ---
 

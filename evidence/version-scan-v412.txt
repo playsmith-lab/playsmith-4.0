@@ -1,0 +1,19 @@
+PLAYSMITH version scan · 4.1-r2
+root: C:\Users\Administrator\Doubao\chats\2026-12-05\new-chat-15\评审交付_20261205\_工作区\ps42
+
+PASS  README.md  "582"  (旧的断言数；当前是 1,342)
+PASS  README.md  "Node ≥ 20"  (当前 engines 是 >=18)
+PASS  README.md  "不 wired into the arena"  (拼写/口径残留)
+PASS  CONTRIBUTING.md  "playsmith-3.0"  (旧目录路径)
+PASS  docs/LIVE.md  "96 分"  (自评分，不应出现在部署证据里)
+PASS  docs/LIVE.md  "78 分"  (对手/旧版分数，不应出现)
+PASS  docs/LIVE.md  "v3.0"  (旧版本当前态描述)
+PASS  package.json  ""version": "4.1.0""  (版本未升到 4.1.2)
+
+HISTORICAL (allowed, not current-facing)
+  - CHANGELOG.md: "3.0" × 2
+  - CHANGELOG.md: "4.0" × 2
+  - docs/创作手记.md: "3.0" × 2
+  - docs/创作手记.md: "4.0" × 4
+
+SCAN PASS

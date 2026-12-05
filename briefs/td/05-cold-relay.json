@@ -1,0 +1,14 @@
+{
+  "title": "COLD RELAY",
+  "cn": "冷继电器",
+  "tagline": "低温让炮塔变慢，也让敌人更耐打。",
+  "difficulty": 0.85,
+  "duration": 140,
+  "waves": 6,
+  "path": 0,
+  "energy": 190,
+  "lives": 24,
+  "pulseBias": 0.97,
+  "frostBias": 0.95,
+  "mortarBias": 0.96
+}

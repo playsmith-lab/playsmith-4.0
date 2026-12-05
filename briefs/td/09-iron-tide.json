@@ -1,0 +1,14 @@
+{
+  "title": "IRON TIDE",
+  "cn": "铁潮",
+  "tagline": "重甲单位会告诉你什么叫经济崩盘。",
+  "difficulty": 1.2,
+  "duration": 210,
+  "waves": 8,
+  "path": 0,
+  "energy": 250,
+  "lives": 18,
+  "pulseBias": 0.94,
+  "frostBias": 0.98,
+  "mortarBias": 0.9
+}

@@ -1,0 +1,14 @@
+{
+  "title": "QUIET SIEGE",
+  "cn": "静默围城",
+  "tagline": "没有解说，没有音乐，只有倒计时。",
+  "difficulty": 0.85,
+  "duration": 140,
+  "waves": 6,
+  "path": 2,
+  "energy": 185,
+  "lives": 24,
+  "pulseBias": 0.97,
+  "frostBias": 0.98,
+  "mortarBias": 0.91
+}

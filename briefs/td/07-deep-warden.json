@@ -1,0 +1,14 @@
+{
+  "title": "DEEP WARDEN",
+  "cn": "深渊守望",
+  "tagline": "越深的地方，波次越不讲道理。",
+  "difficulty": 1.3,
+  "duration": 240,
+  "waves": 8,
+  "path": 2,
+  "energy": 280,
+  "lives": 14,
+  "pulseBias": 0.92,
+  "frostBias": 0.97,
+  "mortarBias": 0.98
+}

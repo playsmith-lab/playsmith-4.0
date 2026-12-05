@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-12-05T18:32:40+08:00",
+  "what": "0.5B local model in the loop: brief -> model proposes spec -> compiler expands/clamps -> playable level",
+  "model": {
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "bytes": 491400032,
+    "sha256": "74A4DA8C9FDBCD15BD1F6D01D621410D31C6FC00986F5EB687824E7B93D7A9DB"
+  },
+  "server": {
+    "binary": "C:\\Users\\Administrator\\ego\\llama\\llama-server.exe",
+    "version": "1.1.0-dev (build 12900, commit 441d04598)",
+    "endpoint": "http://127.0.0.1:8081/v1",
+    "health": "ok",
+    "context": 4096,
+    "threads": 8
+  },
+  "request": {
+    "brief": "做一个雨夜霓虹的塔防：敌人从地铁口分批涌出，玩家用声波、霜冻和迫击炮守住一条长走廊，前期缺能量，后期敌人变硬。",
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "max_tokens": 420,
+    "response_format": "json_object"
+  },
+  "result": {
+    "status": "LLM 成功 · 7075ms · qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "source": "LLM",
+    "title": "雨夜霓虹塔防2-18",
+    "meta": "SEED 90210 · 240s · 6 WAVES · 300E / 12 LIVES",
+    "hud": "LIVES 12 · ENERGY 300 · WAVE 1/6 · T 0.0s",
+    "log": "LLM 成功 · 7075ms · source=LLM\ntitle 雨夜霓虹塔防2-18 · seed 90210 · 6 waves\n降级：seed 已夹到 1–99999 · 曲线已排序/修正为严格递增\n原始响应 458 字符 · 已保存在页面内（未上传）"
+  },
+  "serverTiming": {
+    "promptTokens": 309,
+    "promptEvalMs": 991.78,
+    "promptTokensPerSecond": 311.56,
+    "evalTokens": 301,
+    "evalMs": 6073.43,
+    "evalTokensPerSecond": 49.4
+  },
+  "proves": [
+    "本机 CPU 上 0.5B 模型真实返回了可解析 JSON，页面来源标记为 LLM，不是规则回退",
+    "模型只提出参数，seed 被编译器夹到 1-99999，波次曲线被修正为严格递增",
+    "从点击到可玩关卡 7.075 秒，生成后 HUD 进入 WAVE 1/6"
+  ],
+  "doesNotProve": [
+    "没有证明 1.5B 的效果；本次只跑 0.5B",
+    "没有证明模型每次都能成功；单次样本，失败会回退规则",
+    "没有证明 GPU 加速；本次为 CPU 8 线程"
+  ]
+}

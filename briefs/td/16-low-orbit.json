@@ -1,0 +1,14 @@
+{
+  "title": "LOW ORBIT",
+  "cn": "低轨",
+  "tagline": "低轨道空间站，走廊是唯一的通道。",
+  "difficulty": 1.15,
+  "duration": 200,
+  "waves": 8,
+  "path": 3,
+  "energy": 245,
+  "lives": 18,
+  "pulseBias": 0.94,
+  "frostBias": 0.96,
+  "mortarBias": 0.98
+}

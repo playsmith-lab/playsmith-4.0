@@ -3,14 +3,39 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
+    name: node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Layered unit + behaviour suite
+        run: npm test
+      - name: Conductor · 20 tower-defense briefs
+        run: npm run conductor -- verify --briefs briefs/td
+      - name: Gate doctor · 10 injected failures
+        run: npm run doctor
+
+  e2e:
+    name: headless browser
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate specs, gates and skills
-        run: npm test
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Open the demo, run the self-test, open the export
+        run: npm run e2e

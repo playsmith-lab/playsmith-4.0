@@ -2,6 +2,18 @@
 
 只记“行为变了 / 链路加了”的事，不记错别字。日期为本地时间；证据以 `evidence/` 与 `skills/*/evidence/` 下的原始文件为准。
 
+## 2026-12-05 · v4.1.2（4.1-r2 增量）
+
+- **新增 `tools/conductor.mjs`**：第二品类编排层，`compile / verify / doctor` 三条命令。arena 仍由工作台编译；塔防走自己的 spec 编译器、六道闸门与单文件导出器。
+- **新增 `lib/td-brief.mjs` / `lib/td-gates.mjs` / `lib/td-export.mjs`**：brief→spec 纯函数、6 道模拟闸门（path/build/economy/deadlock/determinism/export）、无外部 `<script src>` 的单文件导出。
+- **新增 `briefs/td/` 20 条 brief + `tests/behavior.mjs`**：20 × 38 = 760 条行为断言，全部跑 headless 模拟；`npm test` 现在分层输出 `STATIC / INVARIANT / BEHAVIOR`，总计 1,342 条。
+- **新增 `tools/doctor-battery.mjs`**：10 例注入故障，每轮只改一个数值变量，最多 2 轮；当前 10/10 修复，证据 `evidence/gate-doctor-battery.json`。
+- **CI 升级**：Node 18/20/22 矩阵 + 独立 Playwright e2e（demo 自检 → 导出 → 600 帧 → 0 console error）。
+- **版本口径**：`package.json` → 4.1.2；新增 `docs/KNOWN-MISMATCHES.md` 与 `tools/version-scan.mjs`，旧号只允许出现在历史文档。
+- **文档**：新增 `docs/QUICKSTART-5MIN.md`、`docs/EVIDENCE-INDEX.md`、`README.en.md`、根 `SKILL.md`；重写 `docs/LIVE.md`（去掉自评分与旧版当前态）、`CONTRIBUTING.md`（对齐当前脚本）。
+- **0.5B 本机在环实跑**：Qwen2.5-0.5B-Instruct Q4_K_M + llama.cpp，CPU 8 线程，prompt 309 tok / eval 301 tok，端到端 7.075 s；页面 `source=LLM`，编译器夹 seed、修曲线，HUD 进入 `WAVE 1/6`。证据 `evidence/v412-05b-forge.json`、`evidence/v412-05b-forge.png`；记录见 `docs/05B-LIVE-RUN.md`。
+- **边界不变**：不改工作台可见 UI；1.5B 云端在环与真人试玩仍为 `not_run`。
+
 ## 2026-12-05 · v4.1 发行（仓库同步到 4.1）
 
 - **版本口径统一**：`package.json` → 4.1.0；仓库名 / 发行包 / 站点 / 创作手记统一称 v4.1，不再混用 3.0 / 4.0。

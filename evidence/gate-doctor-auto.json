@@ -1,0 +1,48 @@
+{
+  "tool": "PLAYSMITH gate doctor (auto)",
+  "version": "4.1-r2",
+  "brief": "briefs\\td\\13-red-beacon.json",
+  "injectedFailure": true,
+  "before": {
+    "ok": false,
+    "gates": {
+      "path": true,
+      "build": false,
+      "economy": true,
+      "deadlock": true,
+      "determinism": true,
+      "export": true
+    },
+    "failed": [
+      "build/start energy covers the cheapest tower",
+      "build/empty cell accepts a tower",
+      "build/tower count increments",
+      "build/energy is deducted exactly once"
+    ]
+  },
+  "after": {
+    "ok": true,
+    "gates": {
+      "path": true,
+      "build": true,
+      "economy": true,
+      "deadlock": true,
+      "determinism": true,
+      "export": true
+    },
+    "failed": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "gate": "build",
+      "accepted": true,
+      "variable": "economy.start",
+      "from": 0,
+      "to": 80,
+      "gatesBefore": 5,
+      "gatesAfter": 6
+    }
+  ],
+  "numericOnly": true
+}

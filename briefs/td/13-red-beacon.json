@@ -1,0 +1,14 @@
+{
+  "title": "RED BEACON",
+  "cn": "红信标",
+  "tagline": "红色信标亮起时，Boss 已经在路上。",
+  "difficulty": 1.35,
+  "duration": 240,
+  "waves": 8,
+  "path": 0,
+  "energy": 300,
+  "lives": 12,
+  "pulseBias": 0.98,
+  "frostBias": 0.97,
+  "mortarBias": 0.95
+}

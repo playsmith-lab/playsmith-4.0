@@ -1,0 +1,14 @@
+{
+  "title": "DUSK ARRAY",
+  "cn": "暮色阵列",
+  "tagline": "黄昏之后，阵列开始过载。",
+  "difficulty": 1.0,
+  "duration": 180,
+  "waves": 7,
+  "path": 0,
+  "energy": 220,
+  "lives": 20,
+  "pulseBias": 0.95,
+  "frostBias": 0.97,
+  "mortarBias": 1.0
+}

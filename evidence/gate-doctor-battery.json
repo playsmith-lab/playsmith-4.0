@@ -1,0 +1,284 @@
+{
+  "tool": "PLAYSMITH gate doctor · battery",
+  "version": "4.1-r2",
+  "cases": 10,
+  "fixed": 10,
+  "failed": 0,
+  "numericOnly": true,
+  "maxRounds": 2,
+  "results": [
+    {
+      "brief": "01-echo-defense.json",
+      "injected": {
+        "energy": 0
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "03-signal-lost.json",
+      "injected": {
+        "energy": 0
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "05-cold-relay.json",
+      "injected": {
+        "energy": 10
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 10,
+          "to": 90,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "07-deep-warden.json",
+      "injected": {
+        "energy": 0,
+        "lives": 1
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "09-iron-tide.json",
+      "injected": {
+        "energy": 0
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "11-ash-relay.json",
+      "injected": {
+        "energy": 10
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 10,
+          "to": 90,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "13-red-beacon.json",
+      "injected": {
+        "energy": 0,
+        "lives": 1
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "15-stone-signal.json",
+      "injected": {
+        "energy": 0
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "17-dusk-array.json",
+      "injected": {
+        "energy": 10
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 10,
+          "to": 90,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    },
+    {
+      "brief": "19-quiet-siege.json",
+      "injected": {
+        "energy": 0,
+        "lives": 1
+      },
+      "beforeOk": false,
+      "beforeGates": {
+        "path": true,
+        "build": false,
+        "economy": true,
+        "deadlock": true,
+        "determinism": true,
+        "export": true
+      },
+      "afterOk": true,
+      "rounds": [
+        {
+          "round": 1,
+          "gate": "build",
+          "variable": "economy.start",
+          "from": 0,
+          "to": 80,
+          "gatesBefore": 5,
+          "gatesAfter": 6
+        }
+      ]
+    }
+  ]
+}

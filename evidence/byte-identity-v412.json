@@ -1,0 +1,25 @@
+{
+  "tool": "PLAYSMITH byte check",
+  "version": "4.1-r2",
+  "rows": [
+    {
+      "brief": "briefs/td/01-echo-defense.json",
+      "id": "echo-defense",
+      "bytesA": 43402,
+      "bytesB": 43402,
+      "sha256A": "610cc608626042032745cb5f934030f4ca7e7af74b7cbb7a57630e1ffe72b89a",
+      "sha256B": "610cc608626042032745cb5f934030f4ca7e7af74b7cbb7a57630e1ffe72b89a",
+      "identical": true
+    },
+    {
+      "brief": "briefs/td/13-red-beacon.json",
+      "id": "red-beacon",
+      "bytesA": 43547,
+      "bytesB": 43547,
+      "sha256A": "91c6c0dc8306eea4b20ff39aa67a633993b627d5ecfca9724736650558a658a5",
+      "sha256B": "91c6c0dc8306eea4b20ff39aa67a633993b627d5ecfca9724736650558a658a5",
+      "identical": true
+    }
+  ],
+  "identical": true
+}

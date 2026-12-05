@@ -19,8 +19,10 @@ import { spawnSync } from "node:child_process";
 
 const root = path.resolve(import.meta.dirname, "..");
 let failures = 0;
-const ok = (msg) => console.log(`PASS  ${msg}`);
-const bad = (msg) => { failures++; console.log(`FAIL  ${msg}`); };
+const counts = { STATIC: 0, INVARIANT: 0, BEHAVIOR: 0 };
+let layer = "STATIC";
+const ok = (msg) => { counts[layer]++; console.log(`PASS  ${msg}`); };
+const bad = (msg) => { failures++; counts[layer]++; console.log(`FAIL  ${msg}`); };
 const assert = (cond, msg) => (cond ? ok(msg) : bad(msg));
 
 function readJson(file) {
@@ -74,7 +76,8 @@ function validateSpec(spec, label) {
   }
 }
 
-// 1. specs
+// 1. specs (structural invariants)
+layer = "INVARIANT";
 const examplesDir = path.join(root, "examples");
 const exampleNames = fs.readdirSync(examplesDir).filter((name) => fs.existsSync(path.join(examplesDir, name, "spec.json")));
 assert(exampleNames.length >= 3, "examples: at least 3 specs");
@@ -91,6 +94,7 @@ for (const name of exampleNames) {
 }
 
 // 2. index.html
+layer = "STATIC";
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert(html.includes("PLAYSMITH_PLAYER"), "index.html: contains PLAYSMITH_PLAYER");
 assert(html.includes("SELF-TEST"), "index.html: contains SELF-TEST");
@@ -424,5 +428,23 @@ if (fs.existsSync(v41Public)) {
   assert(ev.repoZip && ev.repoZip.status === 200, "v4.1 public: source zip 200");
 }
 
+// 9. behaviour layer: real simulations, not page strings
+layer = "BEHAVIOR";
+const beh = spawnSync(process.execPath, [path.join(root, "tests", "behavior.mjs"), "--json"], {
+  encoding: "utf8",
+});
+let behavior = { pass: 0, fail: 0, checks: 0 };
+try {
+  behavior = JSON.parse((beh.stdout || "").trim().split("\n").pop());
+} catch {
+  behavior = { pass: 0, fail: 1, checks: 1 };
+}
+counts.BEHAVIOR += behavior.checks || 0;
+if (beh.status !== 0) failures += behavior.fail || 1;
+
+const total = counts.STATIC + counts.INVARIANT + counts.BEHAVIOR;
+console.log(
+  `\nLAYERS  STATIC ${counts.STATIC}  INVARIANT ${counts.INVARIANT}  BEHAVIOR ${counts.BEHAVIOR}  TOTAL ${total}`,
+);
 console.log(`\n${failures === 0 ? "ALL PASS" : failures + " FAILURE(S)"}`);
 process.exit(failures === 0 ? 0 : 1);

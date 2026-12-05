@@ -1,0 +1,14 @@
+{
+  "title": "NEON RAMPART",
+  "cn": "霓虹壁垒",
+  "tagline": "霓虹灯下，炮塔的射程显得很短。",
+  "difficulty": 1.25,
+  "duration": 220,
+  "waves": 8,
+  "path": 1,
+  "energy": 265,
+  "lives": 16,
+  "pulseBias": 0.96,
+  "frostBias": 0.97,
+  "mortarBias": 0.9
+}

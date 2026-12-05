@@ -1,0 +1,14 @@
+{
+  "title": "FROST LINE",
+  "cn": "霜线",
+  "tagline": "减速塔是唯一能拖住它们的理由。",
+  "difficulty": 0.8,
+  "duration": 130,
+  "waves": 6,
+  "path": 3,
+  "energy": 180,
+  "lives": 26,
+  "pulseBias": 0.97,
+  "frostBias": 0.97,
+  "mortarBias": 0.94
+}
