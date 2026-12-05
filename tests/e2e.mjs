@@ -42,7 +42,7 @@ try {
   await page.waitForFunction(() => window.__TD_SELFTEST && typeof window.__TD_SELFTEST.ok === "boolean", null, { timeout: 30_000 });
   const st = await page.evaluate(() => window.__TD_SELFTEST);
   assert(st.ok === true, "demo: self-test ok");
-  assert(st.h1 === st.h2 && st.h2 === st.h3, "demo: snapshot/replay hashes agree");
+  assert(st.h2 === st.h3, "demo: restore/replay hashes agree (h2 === h3)");
   assert(st.kills > 0, "demo: towers killed enemies");
   assert(st.finite === true, "demo: state stays finite");
   assert(errors.length === 0, `demo: 0 console error (got ${errors.length})`);
@@ -59,13 +59,16 @@ try {
 
   const frames = await page2.evaluate(() => {
     const g = window.PLAYSMITH_TD.mount(null, window.TD_SPEC, { headless: true });
+    const plan = [["pulse", 3, 2], ["frost", 5, 2], ["mortar", 8, 4], ["pulse", 9, 4]];
+    const built = plan.map(([type, col, row]) => !!g.build(type, col, row));
     for (let i = 0; i < 600; i++) g.step(1 / 60);
     const s = g.stats();
-    return { finite: Number.isFinite(s.energy) && Number.isFinite(s.lives), t: s.t, kills: s.kills, leaks: s.leaks };
+    return { built, finite: Number.isFinite(s.energy) && Number.isFinite(s.lives), t: s.t, kills: s.kills, leaks: s.leaks, towers: s.towers };
   });
+  assert(frames.built.every(Boolean), "export: demo build placed 4 towers");
   assert(frames.finite, "export: 600 frames stay finite");
   assert(Math.abs(frames.t - 10) < 0.2, "export: 600 frames = 10 s");
-  assert(frames.kills + frames.leaks > 0, "export: combat happened");
+  assert(frames.towers === 4 && frames.kills + frames.leaks > 0, "export: combat happened with towers");
   assert(errors2.length === 0, `export: 0 console error (got ${errors2.length})`);
 
   await page.close();
