@@ -1,7 +1,7 @@
 PLAYSMITH · 4.1 (r2) 测试报告
 生成日期：2026-12-05
 环境：Windows 本地 · Node v22.23.2 · 零 npm 运行时依赖
-仓库：playsmith-4.1-main（4.1-r2 增量）
+仓库：playsmith-4.1（4.1-r2 增量）
 
 ============================================================
 1. 分层断言
@@ -56,7 +56,54 @@ PLAYSMITH · 4.1 (r2) 测试报告
 证据：evidence/byte-identity-v412.json
 
 ============================================================
-6. 版本口径扫描
+6. 本机 Playwright e2e
+============================================================
+命令：npm run e2e
+环境：Playwright 1.49.1 + Chromium Headless Shell 131
+结果：PASS  demo: self-test ok
+      PASS  demo: restore/replay hashes agree (h2 === h3)
+      PASS  demo: towers killed enemies
+      PASS  demo: state stays finite
+      PASS  demo: 0 console error (got 0)
+      PASS  export: canvas present
+      PASS  export: adapter + spec embedded
+      PASS  export: demo build placed 4 towers
+      PASS  export: 600 frames stay finite
+      PASS  export: 600 frames = 10 s
+      PASS  export: combat happened with towers
+      PASS  export: 0 console error (got 0)
+      E2E PASS
+证据：evidence/v412-e2e.log
+
+============================================================
+7. 本机 1.5B 在环
+============================================================
+模型：qwen2.5-1.5b-instruct-q4_k_m.gguf，1,117,320,736 B
+SHA256：6A1A2EB6D15622BF3C96857206351BA97E1AF16C30D7A74EE38970E434E9407E
+推理：llama-server 1.1.0-dev build 12900，CPU 8 线程，context 4096
+结果：LLM 成功 · 11600ms · qwen2.5-1.5b-instruct-q4_k_m.gguf
+      source=LLM，SEED 15580 · 120s · 6 WAVES · 210E / 18 LIVES
+      生成关卡 1800 步 SELF-TEST PASS
+      hash e21f4fe1 / restore hash 39655c9d / deterministic YES
+      finite YES / kills 19 / towers 4 / 8ms
+服务端：prompt 303 tok / 2226.36 ms / 136.10 tok/s
+        eval 179 tok / 9354.64 ms / 19.03 tok/s
+        total 11,581 ms
+证据：evidence/v412-15b-forge.json、.png、-selftest.png、-server.log
+记录：docs/15B-LIVE-RUN.md
+
+============================================================
+8. 官方创空间
+============================================================
+页面：https://www.modelscope.cn/studios/mmjmmj/aaaaaaa
+状态：HTTP 200 · Status=Running · DeployMode=prebuild · SdkType=static
+内层：PLAYSMITH · 玩匠，4 个 canvas，8 个 a[download]
+首屏：约 16 s（15.96 MB 单页）
+证据：evidence/v412-studio-live.png
+说明：外层有资源加载失败日志；内层应用本身可操作，不把外层错误算成应用 error。
+
+============================================================
+9. 版本口径扫描
 ============================================================
 命令：node tools/version-scan.mjs
 结果：SCAN PASS
@@ -65,20 +112,20 @@ docs/创作手记-原帖.md，并在扫描输出中单列。
 证据：evidence/version-scan-v412.txt
 
 ============================================================
-7. 未运行 / 不声称
+10. 未运行 / 不声称
 ============================================================
-- 0.5B / 1.5B 云端在环：not_run（本机无可用 endpoint）
+- 云端大模型在环：not_run（没有云端 endpoint）
 - 真人试玩：not_run（无第三方试玩记录）
-- Playwright e2e：脚本已写（tests/e2e.mjs），CI 安装 Playwright 后执行；
-  本机未安装 Playwright，因此本次未本地复跑。
-- 公网入口：最后一次隧道实测 2026-12-02，URL 已失效，只作历史部署证据。
+- 创空间“秒开”：不成立，实测约 16 s
+- 官方评分：本报告只列事实，自评表见 docs/SCORECARD-98.md
 
 ============================================================
-8. 复跑入口
+11. 复跑入口
 ============================================================
 npm test
 npm run test:behavior
 npm run conductor -- verify --briefs briefs/td
 npm run doctor
+npm run e2e
 node tools/byte-check.mjs
 node tools/version-scan.mjs
