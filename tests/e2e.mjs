@@ -10,8 +10,10 @@
  * the self-test hook runs 1800 steps, the exported single file boots with no
  * external request, and 600 extra frames leave no console error.
  */
+import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 let chromium;
@@ -24,6 +26,21 @@ try {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const url = (p) => pathToFileURL(path.join(root, p)).href;
+
+// The exported single-file build under dist/td is a generated artifact and is
+// intentionally not committed. Generate it here so a fresh CI checkout can
+// exercise the real export path instead of navigating to a missing file.
+const exportPath = path.join(root, "dist", "td", "01.html");
+if (!fs.existsSync(exportPath)) {
+  const gen = spawnSync(process.execPath,
+    [path.join(root, "tools", "conductor.mjs"), "compile",
+      "--brief", "briefs/td/01-echo-defense.json", "--out", "dist/td/01.html"],
+    { cwd: root, encoding: "utf8" });
+  if (gen.status !== 0 || !fs.existsSync(exportPath)) {
+    console.error("failed to generate dist/td/01.html for e2e:", gen.stderr || gen.stdout);
+    process.exit(2);
+  }
+}
 let failures = 0;
 const ok = (msg) => console.log(`PASS  ${msg}`);
 const bad = (msg) => { failures++; console.log(`FAIL  ${msg}`); };
